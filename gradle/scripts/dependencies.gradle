@@ -1,0 +1,164 @@
+apply from: 'gradle/scripts/helpers.gradle'
+
+repositories {
+    // Other repositories described by default:
+    // CleanroomMC: https://maven.cleanroommc.com
+    exclusiveContent {
+        forRepository {
+            maven {
+                name 'Modrinth'
+                url 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                url = "https://cursemaven.com"
+            }
+        }
+        filter {
+            includeGroup "curse.maven"
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                url = "https://modmaven.dev/"
+            }
+        }
+        filter {
+            includeGroup "team.chisel.ctm"
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                url = "https://dvs1.progwml6.com/files/maven"
+            }
+        }
+        filter {
+            includeGroup "mezz.jei"
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                url = "https://maven.ic2.player.to"
+            }
+        }
+        filter {
+            includeGroup "net.industrial-craft"
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                url = "https://mod-buildcraft.com/maven"
+            }
+        }
+        filter {
+            includeGroup "com.mod-buildcraft"
+        }
+    }
+    maven {
+        name = "Modrinth Maven"
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
+    maven {
+        name = "CleanroomMC Maven"
+        url = "https://maven.cleanroommc.com"
+    }
+    flatDir {
+        dirs "libs"
+    }
+    mavenLocal()
+}
+
+configurations {
+    shade
+    implementation.extendsFrom shade
+}
+
+dependencies {
+    // Include StripLatestForgeRequirements by default for the dev env, saves everyone a hassle
+    runtimeOnly 'com.cleanroommc:strip-latest-forge-requirements:1.0'
+    // Include OSXNarratorBlocker by default for the dev env, for M1+ Macs
+    runtimeOnly 'com.cleanroommc:osxnarratorblocker:1.0'
+
+    // Example - Dependency descriptor:
+    // 'com.google.code.gson:gson:2.8.6' << group: com.google.code.gson, name:gson, version:2.8.6
+    // 'group:name:version:classifier' where classifier is optional
+
+    // Example - Deobfuscating dependencies:
+    // rfg.deobf('curse.maven:had-enough-items-557549:4543375')
+    // By wrapping a dependency descriptor in rfg.deobf() method call, the dependency is queued for deobfuscation
+    // When deobfuscating, RFG respects the mapping_channel + mapping_version stated in gradle.properties
+
+    // Example - Shading dependencies:
+    // Using the shadow plugin, by using the "shade" configuration, the dependency will be shaded into your output jar
+    // shade 'mezz:jei:4.31.2' << will shade HadEnoughItems 4.31.2 directly into your jar
+    // For more configuration options: see the bottom of this file and: https://gradleup.com/shadow/configuration/
+
+    // Example - CurseMaven dependencies:
+    // 'curse.maven:had-enough-items-557549:4543375' << had-enough-items = project slug, 557549 = project id, 4543375 = file id
+    // Full documentation: https://cursemaven.com/
+
+    // Example - Modrinth dependencies:
+    // 'maven.modrinth:jei:4.16.1.1000' << jei = project name, 4.16.1.1000 = file version
+    // Full documentation: https://docs.modrinth.com/docs/tutorials/maven/
+
+    // Common dependency types (configuration):
+    // implementation = dependency available at both compile time and runtime
+    // runtimeOnly = runtime dependency
+    // compileOnly = compile time dependency
+    // annotationProcessor = annotation processing dependencies
+    // shade = includes dependency in output
+
+    // Transitive dependencies:
+    // (Dependencies that your dependency depends on)
+    // If you wish to exclude transitive dependencies in the described dependencies
+    // Use a closure as such:
+    // implementation ('com.google.code.gson:gson:2.8.6') {
+    //     transitive = false
+    // }
+
+    implementation(":Galacticraft-1.12.2-${galacticraft_version}-deobf")
+
+    //rfg.deobf("com.stevekung.lib:stevekung-lib:mc1.12.2-v${required_stevekung_lib_version}")
+    implementation(rfg.deobf("curse.maven:stevekung-lib-296019:${stevekung_lib_version}"))
+
+    implementation(rfg.deobf("curse.maven:hwyla-253449:2568751"))
+    implementation(rfg.deobf("curse.maven:codechicken-lib-1-8-242818:2779848"))
+    implementation("mezz.jei:jei_1.12.2:${jei_version}")
+    implementation(rfg.deobf("curse.maven:baubles-227083:2518667"))
+    implementation("maven.modrinth:sound-device-options:1.0.4")
+    api("curse.maven:mekanism-268560:2835176")
+    api("com.mod-buildcraft:buildcraft-api:7.99.8.2")
+    api("net.industrial-craft:industrialcraft-2:2.8.222-ex112:api")
+    api("team.chisel.ctm:CTM:MC1.12.2-${ctm_version}")
+}
+
+// Need reobfJar to use uber jars, so dependencies that are shaded in are present
+// Only redirect reobfJar through shadowJar when there's actually something to shade
+if (!configurations.shade.dependencies.empty) {
+    tasks.named('reobfJar').configure {
+        inputJar.set(tasks.named('shadowJar').flatMap({ it.archiveFile }))
+    }
+}
+
+// By default, it will use a "uberdev" suffix, and only pack shade configuration dependencies
+// Uberdev: dev jar w/ dependencies, NOT a reobfuscated artifact!
+// The end result (reobfJar) will have a non-suffixed name, as unlike normal shading envs, reobfJar is the end task
+tasks.shadowJar {
+    // Shadow wires shadowJar into the assemble task, so it runs even when nothing is shaded
+    enabled = !project.configurations.shade.dependencies.empty
+    archiveClassifier = 'uberdev'
+    configurations = [ project.configurations.shade ]
+}

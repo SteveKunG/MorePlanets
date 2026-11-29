@@ -49,6 +49,6 @@ public class MorePlanetsPlugin implements IFMLLoadingPlugin, IEarlyMixinLoader
     @Override
     public List<String> getMixinConfigs()
     {
-        return ImmutableList.of("mixins.more_planets.json");
+        return ImmutableList.of("mixins.moreplanets.json");
     }
 }

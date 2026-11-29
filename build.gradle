@@ -1,232 +1,262 @@
+/**
+ * It is advised that you do not edit anything in the build.gradle; unless you are sure of what you are doing
+ */
 import com.gtnewhorizons.retrofuturagradle.mcp.InjectTagsTask
+import net.darkhax.curseforgegradle.TaskPublishCurseForge
+import org.jetbrains.changelog.Changelog
 import org.jetbrains.gradle.ext.Gradle
-import org.codehaus.groovy.runtime.MethodClosure
-import groovy.text.SimpleTemplateEngine
 
 plugins {
-    id "org.jetbrains.gradle.plugin.idea-ext" version "1.4.1"
-    id "com.gtnewhorizons.retrofuturagradle" version "2.0.2"
-    id "io.github.CDAGaming.cursegradle" version "1.6.1"
-    id "com.modrinth.minotaur" version "2.+"
+    id 'java'
+    id 'java-library'
+    id 'maven-publish'
+    id 'org.jetbrains.gradle.plugin.idea-ext' version '1.4.1'
+    id 'com.gtnewhorizons.retrofuturagradle' version '2.0.3'
+    id 'net.darkhax.curseforgegradle' version '1.+' apply false
+    id 'com.modrinth.minotaur' version '2.+' apply false
+    id 'org.jetbrains.changelog' version '2.5.0'
+    id 'com.gradleup.shadow' version '9.6.+'
 }
 
-ext.interpolate = this.&interpolate as MethodClosure
+apply from: 'gradle/scripts/helpers.gradle'
 
-String interpolate(String value) {
-    if (value.startsWith('${{') && value.endsWith('}}')) {
-        value = value.substring(3, value.length() - 2)
-        Binding newBinding = new Binding(this.binding.getVariables())
-        newBinding.setProperty('it', this)
-        return new GroovyShell(this.getClass().getClassLoader(), newBinding).evaluate(value)
-    }
-    if (value.contains('${')) {
-        return new SimpleTemplateEngine().createTemplate(value).make(project.properties).toString()
-    }
-    return value
-}
+// Early Assertions
+assertProperty 'mod_version'
+assertProperty 'root_package'
+assertProperty 'mod_id'
+assertProperty 'mod_name'
 
-version = "${mod_version}"
-group = "${maven_group}"
+assertSubProperties 'use_tags', 'tag_class_name'
+assertSubProperties 'use_access_transformer', 'access_transformer_locations'
+assertSubProperties 'use_mixins', 'mixin_booter_version', 'mixin_refmap'
+assertSubProperties 'is_coremod', 'coremod_includes_mod', 'coremod_plugin_class_name'
+assertSubProperties 'use_asset_mover', 'asset_mover_version'
+
+setDefaultProperty 'use_modern_java_syntax', false, false
+setDefaultProperty 'use_jetbrains_annotations', false, false
+setDefaultProperty 'generate_sources_jar', true, false
+setDefaultProperty 'generate_javadocs_jar', true, false
+setDefaultProperty 'mapping_channel', true, 'stable'
+setDefaultProperty 'mapping_version', true, '39'
+setDefaultProperty 'use_dependency_at_files', true, true
+setDefaultProperty 'minecraft_username', true, 'Developer'
+setDefaultProperty 'extra_jvm_args', false, ''
+setDefaultProperty 'extra_tweak_classes', false, ''
+setDefaultProperty 'change_minecraft_sources', false, false
+setDefaultProperty 'publish_to_curseforge', true, false
+setDefaultProperty 'mixin_connector_class', false, ''
+
+version = propertyString('mod_version')
+group = propertyString('root_package')
 
 base {
-    archivesName = archives_base_name
+    archivesName.set(propertyString('mod_id'))
 }
+
+tasks.decompressDecompiledSources.enabled !propertyBool('change_minecraft_sources') || !layout.buildDirectory.dir('rfg/minecraft-src').get().asFile.exists()
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(8))
+        languageVersion.set(JavaLanguageVersion.of(propertyBool('use_modern_java_syntax') ? 16 : 8))
+        // Azul covers the most platforms for Java 8 toolchains, crucially including MacOS arm64
         vendor.set(JvmVendorSpec.AZUL)
+    }
+    if (propertyBool('generate_sources_jar')) {
+        withSourcesJar()
+    }
+    if (propertyBool('generate_javadocs_jar')) {
+        withJavadocJar()
     }
 }
 
 configurations {
-    embed
-    implementation.extendsFrom(embed)
+    mixinAgent {
+        canBeConsumed = false
+        canBeResolved = true
+        visible = false
+    }
 }
 
 minecraft {
-    mcVersion.set(minecraft_version)
+    mcVersion.set('1.12.2')
 
-    mcpMappingChannel.set(mapping_channel)
-    mcpMappingVersion.set(mapping_version)
+    mcpMappingChannel.set(propertyString('mapping_channel'))
+    mcpMappingVersion.set(propertyString('mapping_version'))
 
-    useDependencyAccessTransformers.set(true)
+    useDependencyAccessTransformers.set(propertyBool('use_dependency_at_files'))
 
-    if (project.hasProperty("username")) {
-        username.set(project.username)
-    } else {
-        username.set("Developer")
-    }
+    username.set(propertyString('minecraft_username'))
+    
+    // Add any additional tweaker classes here
+    extraTweakClasses.addAll(propertyStringList('extra_tweak_classes'))
 
     // Add various JVM arguments here for runtime
-    def args = ["-ea:" + group]
-
-    if (project.hasProperty("use_mixin") && use_mixin.toBoolean()) {
+    def args = ['-ea:' + group]
+    if (propertyBool('use_mixins')) {
         args << "-Dmixin.debug=true"
         args << "-Dmixin.debug.verbose=true"
-        args << "-Dmixin.hotSwap=true"
-        args << "-Dmixin.checks.interfaces=true"
-        args << "-Dmixin.debug.export=true"
-        args << "-Dfml.coreMods.load=micdoodle8.mods.miccore.MicdoodlePlugin"
+        args << '-Dmixin.checks.interfaces=true'
+        args << '-Dmixin.debug.export=true'
+         args << "-Dfml.coreMods.load=micdoodle8.mods.miccore.MicdoodlePlugin"
     }
     extraRunJvmArguments.addAll(args)
+    extraRunJvmArguments.addAll(propertyStringList('extra_jvm_args'))
 
-    if (file("tags.properties").exists()) {
-        Properties props = new Properties().tap {  it.load(file("tags.properties").newInputStream()); it }
-        if (!props.isEmpty()) {
-            injectedTags.set(props.collectEntries { k, v -> [(k): interpolate(v)] })
+    if (propertyBool('use_tags')) {
+        if (file('tags.properties').exists()) {
+            Properties props = new Properties().tap { it.load(file('tags.properties').newInputStream()); it }
+            if (!props.isEmpty()) {
+                injectedTags.set(props.collectEntries { k, v ->
+                        def interpolated = interpolate(v)
+                        if (interpolated == null || interpolated.isEmpty()) throw new GradleException("Empty tag value found for key: $k")
+                        [(k): interpolated]
+                })
+            }
+        }
+    }
+}
+
+repositories {
+    maven {
+        name = "CleanroomMC Maven"
+        url = "https://maven.cleanroommc.com"
+    }
+}
+
+dependencies {
+    if (propertyBool('use_modern_java_syntax')) {
+        annotationProcessor 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
+        // Workaround for https://github.com/bsideup/jabel/issues/174
+        annotationProcessor 'net.java.dev.jna:jna-platform:5.13.0'
+        compileOnly ('com.github.bsideup.jabel:jabel-javac-plugin:1.0.0') {
+            transitive = false
+        }
+        // Allow jdk.unsupported classes like sun.misc.Unsafe, workaround for JDK-8206937 and fixes crashes in tests
+        patchedMinecraft 'me.eigenraven.java8unsupported:java-8-unsupported-shim:1.0.0'
+        // Include for tests
+        testAnnotationProcessor 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
+        testCompileOnly('com.github.bsideup.jabel:jabel-javac-plugin:1.0.0') {
+            transitive = false // We only care about the 1 annotation class
+        }
+    }
+    if (propertyBool('use_jetbrains_annotations')) {
+        compileOnly 'org.jetbrains:annotations:26.1.0'
+    }
+    if (propertyBool('use_asset_mover')) {
+        implementation "com.cleanroommc:assetmover:${propertyString('asset_mover_version')}"
+    }
+    if (propertyBool('use_mixins')) {
+        String mixin = modUtils.enableMixins("zone.rong:mixinbooter:${propertyString('mixin_booter_version')}", propertyString('mixin_refmap'))
+        implementation (mixin) {
+            transitive = false
+        }
+        annotationProcessor mixin
+        add ('mixinAgent', mixin) {
+            transitive = false
+        }
+    }
+    if (propertyBool('enable_junit_testing')) {
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.7.1'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+}
+
+apply from: 'gradle/scripts/dependencies.gradle'
+
+if (propertyBool('use_mixins')) {
+    ['runClient', 'runServer', 'runObfClient', 'runObfServer'].each { taskName ->
+        tasks.named(taskName, JavaExec).configure { JavaExec task ->
+            task.doFirst {
+                if (task.debug) {
+                    task.jvmArgs("-javaagent:${configurations.mixinAgent.singleFile.absolutePath}")
+                }
+            }
         }
     }
 }
 
 // Adds Access Transformer files to tasks
-def fileLocation = file("${projectDir}/src/main/resources/META-INF/moreplanets_at.cfg")
-if (fileLocation.exists()) {
-    tasks.deobfuscateMergedJarToSrg.accessTransformerFiles.from(fileLocation)
-    tasks.srgifyBinpatchedJar.accessTransformerFiles.from(fileLocation)
-} else {
-    throw new GradleException("Access Transformer file [$fileLocation] does not exist!")
-}
-
-repositories {
-    exclusiveContent {
-        forRepository {
-            maven {
-                url = "https://cursemaven.com"
-            }
+if (propertyBool('use_access_transformer')) {
+    def atFiles = propertyStringList('access_transformer_locations').collect { location ->
+        def fileLocation = file("src/main/resources/${location}")
+        if (!fileLocation.exists()) {
+            throw new GradleException("Access Transformer file [$fileLocation] does not exist!")
         }
-        filter {
-            includeGroup "curse.maven"
-        }
-    }
-    exclusiveContent {
-        forRepository {
-            maven {
-                url = "https://modmaven.dev/"
-            }
-        }
-        filter {
-            includeGroup "team.chisel.ctm"
-        }
-    }
-    exclusiveContent {
-        forRepository {
-            maven {
-                url = "https://dvs1.progwml6.com/files/maven"
-            }
-        }
-        filter {
-            includeGroup "mezz.jei"
-        }
-    }
-    exclusiveContent {
-        forRepository {
-            maven {
-                url = "https://maven.ic2.player.to"
-            }
-        }
-        filter {
-            includeGroup "net.industrial-craft"
-        }
-    }
-    exclusiveContent {
-        forRepository {
-            maven {
-                url = "https://mod-buildcraft.com/maven"
-            }
-        }
-        filter {
-            includeGroup "com.mod-buildcraft"
-        }
-    }
-    maven {
-        name = "Modrinth Maven"
-        url = "https://api.modrinth.com/maven"
-        content {
-            includeGroup "maven.modrinth"
-        }
-    }
-    maven {
-        name = "CleanroomMC Maven"
-        url = "https://maven.cleanroommc.com"
-    }
-    flatDir {
-        dirs "libs"
-    }
-    mavenLocal()
-}
-
-dependencies {
-    if (project.hasProperty("use_mixin") && use_mixin.toBoolean()) {
-        String mixin = "zone.rong:mixinbooter:${mixin_booter_version}"
-    
-        implementation (mixin) {
-            transitive = false
-        }
-        annotationProcessor mixin
-
-        // RetroFuturaGradle for refmap generation:
-        modUtils.enableMixins(mixin)
+        return fileLocation
     }
 
-    implementation(":Galacticraft-${minecraft_version}-${galacticraft_version}-deobf")
-
-    //implementation(modUtils.deobfuscate("com.stevekung.lib:stevekung-lib:mc${minecraft_version}-v${required_stevekung_lib_version}").toString())
-    implementation(modUtils.deobfuscate("curse.maven:stevekung-lib-296019:${stevekung_lib_version}").toString())
-
-    implementation "curse.maven:hwyla-253449:2568751"
-    implementation(modUtils.deobfuscate("curse.maven:codechicken-lib-1-8-242818:2779848").toString())
-    implementation "mezz.jei:jei_${minecraft_version}:${jei_version}"
-    implementation "curse.maven:baubles-227083:2518667"
-    implementation "maven.modrinth:sound-device-options:1.0.4"
-    api "curse.maven:mekanism-268560:2835176"
-    api "com.mod-buildcraft:buildcraft-api:7.99.8.2"
-    api "net.industrial-craft:industrialcraft-2:2.8.222-ex112:api"
-    api "team.chisel.ctm:CTM:MC${minecraft_version}-${ctm_version}"
+    // Apply ATs to both Minecraft and Forge sources/runtime patched jar
+    tasks.named('applyJST').configure {
+        accessTransformerFiles.from(atFiles)
+    }
 }
 
 processResources {
-    inputs.property "mod_id", mod_id
-    inputs.property "mod_version", mod_version
-    inputs.property "display_name", display_name
-    inputs.property "required_galacticraft_version", required_galacticraft_version
-    inputs.property "stevekung_lib_version", stevekung_lib_version
-    inputs.property "mixin_booter_version", mixin_booter_version
-}
 
-String fileName = "${archives_base_name}-mc${minecraft_version}"
+    inputs.property 'mod_id', propertyString('mod_id')
+    inputs.property 'mod_name', propertyString('mod_name')
+    inputs.property 'mod_version', propertyString('mod_version')
+    inputs.property 'mod_description', propertyString('mod_description')
+    inputs.property 'mod_authors', "${propertyStringList('mod_authors', ',').join(', ')}"
+    inputs.property 'mod_credits', propertyString('mod_credits')
+    inputs.property 'mod_url', propertyString('mod_url')
+    inputs.property 'mod_update_json', propertyString('mod_update_json')
+    inputs.property 'mod_logo_path', propertyString('mod_logo_path')
+    inputs.property 'mixin_refmap', propertyString('mixin_refmap')
+    inputs.property 'mixin_package', propertyString('mixin_package')
+    inputs.property 'mixin_configs', propertyStringList('mixin_configs').join(' ')
+
+    def filterList = ['mcmod.info', 'pack.mcmeta']
+    filterList.addAll(propertyStringList('mixin_configs'))
+
+    filesMatching(filterList) { fcd ->
+        fcd.expand(
+                'mod_id': propertyString('mod_id'),
+                'mod_name': propertyString('mod_name'),
+                'mod_version': propertyString('mod_version'),
+                'mod_description': propertyString('mod_description'),
+                'mod_authors': "${propertyStringList('mod_authors', ',').join(', ')}",
+                'mod_credits': propertyString('mod_credits'),
+                'mod_url': propertyString('mod_url'),
+                'mod_update_json': propertyString('mod_update_json'),
+                'mod_logo_path': propertyString('mod_logo_path'),
+                'mixin_refmap': propertyString('mixin_refmap'),
+                'mixin_package': propertyString('mixin_package')
+        )
+    }
+    
+    if (propertyBool('use_access_transformer')) {
+        rename '(.+_at.cfg)', 'META-INF/$1'
+    }
+
+}
 
 jar {
-    if (project.hasProperty("use_mixin") && use_mixin.toBoolean()) {
-        manifest {
-            attributes "FMLCorePlugin": "com.stevekung.moreplanets.core.MorePlanetsPlugin"
-            attributes "FMLCorePluginContainsFMLMod": true
-            attributes "FMLAT": "moreplanets_at.cfg"
+    manifest {
+        def attribute_map = [:]
+        if (propertyBool('is_coremod')) {
+            attribute_map['FMLCorePlugin'] = propertyString('coremod_plugin_class_name')
+            if (propertyBool('coremod_includes_mod')) {
+                attribute_map['FMLCorePluginContainsFMLMod'] = true
+                def currentTasks = gradle.startParameter.taskNames
+                if (currentTasks[0] == 'build' || currentTasks[0] == 'prepareObfModsFolder' || currentTasks[0] == 'runObfClient') {
+                    attribute_map['ForceLoadAsMod'] = true
+                }
+            }
         }
+        if (propertyBool('use_access_transformer')) {
+            attribute_map['FMLAT'] = propertyString('access_transformer_locations')
+        }
+        def mixinConfigs = propertyStringList('mixin_configs')
+        if (!mixinConfigs.isEmpty()) {
+            attribute_map['MixinConfigs'] = mixinConfigs.join(',')
+        }
+        def mixinConnectorClass = propertyString('mixin_connector_class')
+        if (!mixinConnectorClass.isEmpty()) {
+            attribute_map['MixinConnector'] = mixinConnectorClass
+        }
+        attributes(attribute_map)
     }
-
-    archiveVersion = "v${version}"
-    archiveBaseName = fileName
-    from sourceSets.main.output
-}
-
-processResources {
-    // this will ensure that this task is redone when the versions change.
-    inputs.property "version", mod_version
-    inputs.property "mcversion", minecraft_version
-    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-
-    // copy everything else, thats not the mcmod.info
-    from(sourceSets.main.resources.srcDirs) {
-        exclude "mcmod.info"
-    }
-}
-
-tasks.named("injectTags", InjectTagsTask).configure {
-    onlyIf {
-        return !it.getTags().get().isEmpty()
-    }
-    it.outputClassName.set("${maven_group}.core.Tags")
 }
 
 idea {
@@ -236,11 +266,20 @@ idea {
     project {
         settings {
             runConfigurations {
+                "0. Setup Decomp Workspace"(Gradle) {
+                    taskNames = ["setupDecompWorkspace"]
+                }
                 "1. Run Client"(Gradle) {
                     taskNames = ["runClient"]
                 }
                 "2. Run Server"(Gradle) {
                     taskNames = ["runServer"]
+                }
+                "3. Run Obfuscated Client"(Gradle) {
+                    taskNames = ["runObfClient"]
+                }
+                "4. Run Obfuscated Server"(Gradle) {
+                    taskNames = ["runObfServer"]
                 }
             }
             compiler.javac {
@@ -255,93 +294,114 @@ idea {
     }
 }
 
-curseforge {
-    apiKey = project.hasProperty("curseforge_api_token") ? curseforge_api_token : ""
-    project {
-        id = curseforge_project_id
-        changelog = rootProject.file("CHANGE_LOG.md")
-        changelogType = "markdown"
-        releaseType = release_type
-        addGameVersion "Forge"
-        addGameVersion minecraft_version
+compileTestJava {
+    sourceCompatibility = targetCompatibility = 8
+}
 
-        if (project.hasProperty("curseforge_additional_game_versions") && !curseforge_additional_game_versions.isEmpty()) {
-            curseforge_additional_game_versions.split(",").each {
-                String gameVersion -> addGameVersion gameVersion
-            }
+test {
+    useJUnitPlatform()
+    javaLauncher.set(javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(8)
+    })
+    if (propertyBool('show_testing_output')) {
+        testLogging {
+            showStandardStreams = true
         }
-
-        mainArtifact(reobfJar) {
-            it.displayName = "[Forge ${minecraft_version}] ${display_name} v${mod_version}"
-        }
-
-        if (project.hasProperty("curseforge_forge_required_dependencies") && !curseforge_forge_required_dependencies.isEmpty()
-                || project.hasProperty("curseforge_forge_optional_dependencies") && !curseforge_forge_optional_dependencies.isEmpty()
-                || project.hasProperty("curseforge_forge_embedded_dependencies") && !curseforge_forge_embedded_dependencies.isEmpty()
-        ) {
-            relations {
-                if (project.hasProperty("curseforge_forge_required_dependencies") && !curseforge_forge_required_dependencies.isEmpty()) {
-                    curseforge_forge_required_dependencies.split(",").each {
-                        String dep -> it.requiredDependency dep
-                    }
-                }
-                if (project.hasProperty("curseforge_forge_optional_dependencies") && !curseforge_forge_optional_dependencies.isEmpty()) {
-                    curseforge_forge_optional_dependencies.split(",").each {
-                        String dep -> it.optionalDependency dep
-                    }
-                }
-                if (project.hasProperty("curseforge_forge_embedded_dependencies") && !curseforge_forge_embedded_dependencies.isEmpty()) {
-                    curseforge_forge_embedded_dependencies.split(",").each {
-                        String dep -> it.embeddedLibrary dep
-                    }
-                }
-            }
-        }
-
-        afterEvaluate {
-            uploadTask.dependsOn(reobfJar)
-        }
-    }
-    options {
-        debug = upload_debug.toBoolean()
-        forgeGradleIntegration = false
     }
 }
 
-modrinth {
-    debugMode = upload_debug.toBoolean()
-    token = project.hasProperty("modrinth_api_token") ? modrinth_api_token : ""
-    projectId = modrinth_project_id
-    changelog = rootProject.file("CHANGE_LOG.md").text
-    syncBodyFrom = rootProject.file("README.md").text
-    versionName = "[Forge ${minecraft_version}] ${display_name} v${mod_version}"
-    versionNumber = mod_version + "-forge"
-    versionType = release_type
-    uploadFile = reobfJar
-    gameVersions = ["${minecraft_version}"]
-    loaders = ["forge"]
+String parserChangelog() {
+    if (!file('CHANGELOG.md').exists()) {
+        throw new GradleException('publish_with_changelog is true, but CHANGELOG.md does not exist in the workspace!')
+    }
+    String parsedChangelog = changelog.renderItem(
+            changelog.get(propertyString('mod_version')).withHeader(false).withEmptySections(false),
+            Changelog.OutputType.MARKDOWN)
+    if (parsedChangelog.isEmpty()) {
+        throw new GradleException('publish_with_changelog is true, but the changelog for the latest version is empty!')
+    }
+    return parsedChangelog
+}
 
-    if (project.hasProperty("modrinth_additional_game_versions") && !modrinth_additional_game_versions.isEmpty()) {
-        modrinth_additional_game_versions.split(",").each {
-            gameVersions.add it
+tasks.register('generateMixinJson') {
+    group 'cleanroom helpers'
+    def missingConfig = propertyStringList('mixin_configs').findAll(config -> !file("src/main/resources/${config}").exists())
+    onlyIf {
+        if (propertyBool('use_mixins') && propertyBool('generate_mixins_json')) {
+            return !missingConfig.empty
+        }
+        return false
+    }
+    doLast {
+        for (String mixinConfig : missingConfig) {
+            def file = file("src/main/resources/${mixinConfig}")
+            file << """{\n\t"package": "",\n\t"required": true,\n\t"refmap": "${propertyString('mixin_refmap')}",\n\t"target": "@env(DEFAULT)",\n\t"minVersion": "0.8.5",\n\t"compatibilityLevel": "JAVA_8",\n\t"mixins": [],\n\t"server": [],\n\t"client": []\n}"""
         }
     }
+}
 
-    dependencies {
-        if (project.hasProperty("modrinth_forge_required_dependencies") && !modrinth_forge_required_dependencies.isEmpty()) {
-            modrinth_forge_required_dependencies.split(",").each {
-                required.project it
-            }
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    if (propertyBool('use_modern_java_syntax')) {
+        if (it.name in ['compileMcLauncherJava', 'compilePatchedMcJava']) {
+            return
         }
-        if (project.hasProperty("modrinth_forge_optional_dependencies") && !modrinth_forge_optional_dependencies.isEmpty()) {
-            modrinth_forge_optional_dependencies.split(",").each {
-                optional.project it
-            }
-        }
-        if (project.hasProperty("modrinth_forge_embedded_dependencies") && !modrinth_forge_embedded_dependencies.isEmpty()) {
-            modrinth_forge_embedded_dependencies.split(",").each {
-                embedded.project it
+        sourceCompatibility = 17
+        options.release.set(8)
+        javaCompiler.set(javaToolchains.compilerFor {
+            languageVersion.set(JavaLanguageVersion.of(16))
+            vendor.set(JvmVendorSpec.AZUL)
+        })
+    }
+}
+
+tasks.register('cleanroomAfterSync') {
+    group 'cleanroom helpers'
+    dependsOn 'injectTags', 'generateMixinJson'
+}
+
+if (propertyBool('use_modern_java_syntax')) {
+    tasks.withType(Javadoc).configureEach {
+        sourceCompatibility = 17
+    }
+}
+
+tasks.named('injectTags', InjectTagsTask).configure {
+    onlyIf {
+        return propertyBool('use_tags') && !it.getTags().get().isEmpty()
+    }
+    it.outputClassName.set(propertyString('tag_class_name'))
+}
+
+tasks.named('prepareObfModsFolder').configure {
+    finalizedBy 'prioritizeCoremods'
+}
+
+tasks.register('prioritizeCoremods') {
+    dependsOn 'prepareObfModsFolder'
+    doLast {
+        fileTree('run/obfuscated').forEach {
+            if (it.isFile() && it.name =~ '(mixinbooter|configanytime)(-)([0-9])+\\.+([0-9])+(.jar)') {
+                it.renameTo(new File(it.parentFile, "!${it.name}"))
             }
         }
     }
 }
+
+idea.project.settings {
+    taskTriggers {
+        afterSync 'cleanroomAfterSync'
+    }
+}
+
+if (propertyBool('publish_to_curseforge')) {
+    assertProperty 'curseforge_project_id'
+    apply plugin: 'net.darkhax.curseforgegradle'
+    tasks.register('curseforge', TaskPublishCurseForge) {
+        group 'publishing'
+        description "Uploads CurseForge project ${propertyString('curseforge_project_id')}"
+    }
+}
+
+apply from: 'gradle/scripts/publishing.gradle'
+apply from: 'gradle/scripts/extra.gradle'
