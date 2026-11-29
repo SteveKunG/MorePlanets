@@ -1,13 +1,8 @@
 package com.stevekung.moreplanets.core;
 
-import java.util.List;
-import java.util.Set;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
-import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 public class MPMixinConfigPlugin implements IMixinConfigPlugin
 {
@@ -17,16 +12,6 @@ public class MPMixinConfigPlugin implements IMixinConfigPlugin
     static
     {
         foundMagmaServer = findAndDetectModClass("org.magmafoundation.magma.Magma", "Magma Server");
-    }
-
-    @Override
-    public void onLoad(String mixinPackage)
-    {}
-
-    @Override
-    public String getRefMapperConfig()
-    {
-        return null;
     }
 
     @Override
@@ -42,24 +27,6 @@ public class MPMixinConfigPlugin implements IMixinConfigPlugin
         }
         return true;
     }
-
-    @Override
-    public void acceptTargets(Set<String> myTargets, Set<String> otherTargets)
-    {}
-
-    @Override
-    public List<String> getMixins()
-    {
-        return null;
-    }
-
-    @Override
-    public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo)
-    {}
-
-    @Override
-    public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo)
-    {}
 
     static boolean findAndDetectModClass(String classPath, String modName)
     {
