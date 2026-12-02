@@ -19,7 +19,7 @@ boolean propertyBool(String key) {
 }
 
 Collection<String> propertyStringList(String key) {
-    return propertyStringList(key, ' ')
+    return propertyStringList(key, " ")
 }
 
 Collection<String> propertyStringList(String key, String delimit) {
@@ -38,11 +38,11 @@ String interpolate(String value) {
     if (value.startsWith('${{') && value.endsWith('}}')) {
         value = value.substring(3, value.length() - 2)
         Binding newBinding = new Binding(this.binding.getVariables())
-        newBinding.setProperty('it', this)
+        newBinding.setProperty("it", this)
         return new GroovyShell(this.getClass().getClassLoader(), newBinding).evaluate(value)
     }
     if (value.contains('${')) {
-        return new SimpleTemplateEngine().createTemplate(value).make(project.properties).toString()
+        return new SimpleTemplateEngine().createTemplate(value).make(project.properties as Map).toString()
     }
     return value
 }

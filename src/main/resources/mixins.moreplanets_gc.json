@@ -3,7 +3,7 @@
     "minVersion": "0.7.11",
     "compatibilityLevel": "JAVA_8",
     "package": "com.stevekung.moreplanets.core.mixin.gc",
-    "refmap": "mixins.more_planets.refmap.json",
+    "refmap": "mixins.moreplanets.refmap.json",
     "target": "@env(DEFAULT)",
     "mixins": [
     	"MixinEventHandlerGC",

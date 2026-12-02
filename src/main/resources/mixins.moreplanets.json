@@ -4,7 +4,7 @@
     "compatibilityLevel": "JAVA_8",
     "package": "com.stevekung.moreplanets.core.mixin",
     "plugin": "com.stevekung.moreplanets.core.MPMixinConfigPlugin",
-    "refmap": "mixins.more_planets.refmap.json",
+    "refmap": "mixins.moreplanets.refmap.json",
     "target": "@env(DEFAULT)",
     "mixins": [
         "MixinCommandLocate",
