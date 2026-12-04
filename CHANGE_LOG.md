@@ -1,3 +1,8 @@
+# Changelog
+
+## [2.4.1] - 2026-12-04
+
+### Added
 * More backend cleanup and optimizations
 * Reduced all texture file size
 * Performance improvement by caching all nibiru infected blocks when breaking block

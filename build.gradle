@@ -196,6 +196,9 @@ processResources {
     inputs.property "mixin_refmap", propertyString("mixin_refmap")
     inputs.property "mixin_package", propertyString("mixin_package")
     inputs.property "mixin_configs", propertyStringList("mixin_configs").join(" ")
+    inputs.property "required_galacticraft_version", required_galacticraft_version
+    inputs.property "stevekung_lib_version", stevekung_lib_version
+    inputs.property "mixin_booter_version", mixin_booter_version
 
     def filterList = ["mcmod.info", "pack.mcmeta"]
     filterList.addAll(propertyStringList("mixin_configs"))
@@ -221,7 +224,12 @@ processResources {
     }
 }
 
+String fileName = "${mod_id}-mc1.12.2"
+
 jar {
+    archiveVersion = "v${version}"
+    archiveBaseName = fileName
+
     manifest {
         def attribute_map = [:]
         if (propertyBool("is_coremod")) {
@@ -302,9 +310,13 @@ test {
     }
 }
 
+changelog {
+    path = file("CHANGE_LOG.md").canonicalPath
+}
+
 String parserChangelog() {
-    if (!file("CHANGELOG.md").exists()) {
-        throw new GradleException("publish_with_changelog is true, but CHANGELOG.md does not exist in the workspace!")
+    if (!file("CHANGE_LOG.md").exists()) {
+        throw new GradleException("publish_with_changelog is true, but CHANGE_LOG.md does not exist in the workspace!")
     }
     String parsedChangelog = changelog.renderItem(
             changelog.get(propertyString("mod_version")).withHeader(false).withEmptySections(false),

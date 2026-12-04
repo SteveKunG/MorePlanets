@@ -43,7 +43,7 @@ if (propertyBool("publish_to_curseforge")) {
         throw new GradleException("At least one of client_side and server_side must be true!")
     }
     tasks.named("curseforge") {
-        apiToken = System.getenv("CURSEFORGE_TOKEN") == null ? "" : System.getenv("CURSEFORGE_TOKEN")
+        apiToken = project.hasProperty("curseforge_api_token") ? curseforge_api_token : ""
         debugMode = propertyBool("curseforge_debug")
         dependsOn tasks.reobfJar
         def mainFile = upload(propertyString("curseforge_project_id"), tasks.reobfJar)
@@ -79,7 +79,7 @@ if (propertyBool("publish_to_modrinth")) {
     assertProperty("release_type")
     setDefaultProperty("modrinth_debug", false, false)
     modrinth {
-        token = System.getenv("MODRINTH_TOKEN") == null ? "" : System.getenv("MODRINTH_TOKEN")
+        token = project.hasProperty("modrinth_api_token") ? modrinth_api_token : ""
         projectId = propertyString("modrinth_project_id")
         versionNumber = propertyString("mod_version")
         versionType = propertyString("release_type")
