@@ -1,6 +1,7 @@
 package com.stevekung.moreplanets.utils.itemblocks;
 
 import java.util.List;
+import javax.annotation.Nullable;
 
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.lib.utils.client.ClientUtils;
@@ -21,8 +22,6 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
 import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseElectricBlock;
 import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseUniversalElectrical;
-
-import javax.annotation.Nullable;
 
 public class ItemBlockDescriptionTESR extends ItemBlockTESRMP
 {
@@ -60,7 +59,7 @@ public class ItemBlockDescriptionTESR extends ItemBlockTESRMP
                     {
                         if (itemStack.hasTagCompound() && itemStack.getTagCompound().hasKey("EnergyStored"))
                         {
-                            int power = (int)itemStack.getTagCompound().getFloat("EnergyStored");
+                            float power = itemStack.getTagCompound().getFloat("EnergyStored");
                             list.add(TextFormatting.GREEN + LangUtils.translate("desc.energy_stored.name", EnergyDisplayHelper.getEnergyDisplayS(power)));
                         }
                     }

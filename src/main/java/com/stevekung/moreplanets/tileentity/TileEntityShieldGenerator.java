@@ -1,10 +1,5 @@
 package com.stevekung.moreplanets.tileentity;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Set;
-
 import com.google.common.collect.Sets;
 import com.stevekung.lib.utils.BlockStateProperty;
 import com.stevekung.lib.utils.LangUtils;
@@ -13,7 +8,14 @@ import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPSounds;
 import com.stevekung.moreplanets.utils.EnumParticleTypesMP;
-
+import io.netty.buffer.ByteBuf;
+import micdoodle8.mods.galacticraft.api.vector.BlockVec3Dim;
+import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.core.blocks.BlockMulti.EnumBlockMultiType;
+import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
+import micdoodle8.mods.galacticraft.core.entities.IBubbleProvider;
+import micdoodle8.mods.galacticraft.core.tile.IMultiBlock;
+import micdoodle8.mods.miccore.Annotations.NetworkedField;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -43,14 +45,10 @@ import net.minecraftforge.fml.client.FMLClientHandler;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import io.netty.buffer.ByteBuf;
-import micdoodle8.mods.galacticraft.api.vector.BlockVec3Dim;
-import micdoodle8.mods.galacticraft.core.Constants;
-import micdoodle8.mods.galacticraft.core.blocks.BlockMulti.EnumBlockMultiType;
-import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
-import micdoodle8.mods.galacticraft.core.entities.IBubbleProvider;
-import micdoodle8.mods.galacticraft.core.tile.IMultiBlock;
-import micdoodle8.mods.miccore.Annotations.NetworkedField;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Set;
 
 public class TileEntityShieldGenerator extends TileEntityDummy implements IMultiBlock, IBubbleProvider
 {
@@ -277,7 +275,7 @@ public class TileEntityShieldGenerator extends TileEntityDummy implements IMulti
 
             if (this.shieldSize <= this.maxShieldSize)
             {
-                this.shieldSize = Math.min(Math.max(this.shieldSize, 0.0F), this.maxShieldSize);
+                this.shieldSize = Math.min(Math.max(this.shieldSize, 0.0F), (float) this.maxShieldSize);
             }
             else
             {
@@ -560,15 +558,11 @@ public class TileEntityShieldGenerator extends TileEntityDummy implements IMulti
         return dx * dx + dz * dz <= this.shieldSize * this.shieldSize && dy <= this.shieldSize;
     }
 
-    private boolean destroyBlock()
+    private void destroyBlock()
     {
         IBlockState state = this.world.getBlockState(this.pos);
 
-        if (state.getMaterial() == Material.AIR)
-        {
-            return false;
-        }
-        else
+        if (state.getMaterial() != Material.AIR)
         {
             this.world.playEvent(2001, this.pos, Block.getStateId(state));
             ItemStack machine = new ItemStack(MPBlocks.SHIELD_GENERATOR);
@@ -592,7 +586,7 @@ public class TileEntityShieldGenerator extends TileEntityDummy implements IMulti
             ItemStackHelper.saveAllItems(nbt, shield.inventory);
             machine.setTagCompound(nbt);
             Block.spawnAsEntity(this.world, this.pos, machine);
-            return this.world.setBlockState(this.pos, Blocks.AIR.getDefaultState(), 3);
+            this.world.setBlockState(this.pos, Blocks.AIR.getDefaultState(), 3);
         }
     }
 }

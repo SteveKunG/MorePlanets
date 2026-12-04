@@ -1,13 +1,9 @@
 package com.stevekung.moreplanets.planets.nibiru.client.renderer.tileentity;
 
-import java.awt.*;
-import java.util.Random;
-
 import com.stevekung.lib.client.event.ClientEventHandler;
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.moreplanets.planets.nibiru.tileentity.TileEntityMultalicCrystal;
 import com.stevekung.moreplanets.utils.client.model.ModelCrystal;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;
@@ -18,9 +14,13 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
+import java.awt.*;
+import java.util.Random;
+
 @SideOnly(Side.CLIENT)
 public class TileEntityMultalicCrystalRenderer extends TileEntitySpecialRenderer<TileEntityMultalicCrystal>
 {
+    private static final int[] COLOR_LIST = { ColorUtils.rgbToDecimal(76, 132, 255), ColorUtils.rgbToDecimal(50, 101, 236), ColorUtils.rgbToDecimal(75, 131, 255), ColorUtils.rgbToDecimal(28, 60, 146) };
     private static final ResourceLocation TEXTURE = new ResourceLocation("moreplanets:textures/model/crystal.png");
     private final ModelCrystal model = new ModelCrystal();
     public static final TileEntityMultalicCrystalRenderer INSTANCE = new TileEntityMultalicCrystalRenderer();
@@ -43,19 +43,17 @@ public class TileEntityMultalicCrystalRenderer extends TileEntitySpecialRenderer
 
         for (int i = 0; i < 4; i++)
         {
-            int[] colorList = new int[] { ColorUtils.rgbToDecimal(76, 132, 255), ColorUtils.rgbToDecimal(50, 101, 236), ColorUtils.rgbToDecimal(75, 131, 255), ColorUtils.rgbToDecimal(28, 60, 146) };
-
             for (int spike = 0; spike < 2; spike++)
             {
-                int angle1 = rand.nextInt(16) + 160 * spike;
-                int angle2 = 8 + rand.nextInt(16);
-                this.drawCrystal(tile, (float)x, (float)y, (float)z, angle1, angle2, rand, colorList[i], 1.15F, meta);
+                float angle1 = rand.nextInt(16) + 160f * spike;
+                float angle2 = 8f + rand.nextInt(16);
+                this.drawCrystal(tile, (float)x, (float)y, (float)z, angle1, angle2, rand, COLOR_LIST[i], 1.15F, meta);
             }
             for (int spike = 0; spike < 2; spike++)
             {
-                int angle1 = rand.nextInt(74) + 232 * spike;
-                int angle2 = 3 + rand.nextInt(24);
-                this.drawCrystal(tile, (float)x, (float)y, (float)z, angle1, angle2, rand, colorList[i], 1.15F, meta);
+                float angle1 = rand.nextInt(74) + 232f * spike;
+                float angle2 = 3f + rand.nextInt(24);
+                this.drawCrystal(tile, (float)x, (float)y, (float)z, angle1, angle2, rand, COLOR_LIST[i], 1.15F, meta);
             }
         }
     }
@@ -138,19 +136,17 @@ public class TileEntityMultalicCrystalRenderer extends TileEntitySpecialRenderer
 
         for (int i = 0; i < 4; i++)
         {
-            int[] colorList = new int[] { ColorUtils.rgbToDecimal(76, 132, 255), ColorUtils.rgbToDecimal(50, 101, 236), ColorUtils.rgbToDecimal(75, 131, 255), ColorUtils.rgbToDecimal(28, 60, 146) };
-
             for (int spike = 0; spike < 2; spike++)
             {
-                int angle1 = rand.nextInt(16) + 160 * spike;
-                int angle2 = 8 + rand.nextInt(16);
-                this.drawCrystal(angle1, angle2, rand, colorList[i], 1.15F);
+                float angle1 = rand.nextInt(16) + 160f * spike;
+                float angle2 = 8f + rand.nextInt(16);
+                this.drawCrystal(angle1, angle2, rand, COLOR_LIST[i], 1.15F);
             }
             for (int spike = 0; spike < 2; spike++)
             {
-                int angle1 = rand.nextInt(74) + 232 * spike;
-                int angle2 = 3 + rand.nextInt(24);
-                this.drawCrystal(angle1, angle2, rand, colorList[i], 1.15F);
+                float angle1 = rand.nextInt(74) + 232f * spike;
+                float angle2 = 3f + rand.nextInt(24);
+                this.drawCrystal(angle1, angle2, rand, COLOR_LIST[i], 1.15F);
             }
         }
     }

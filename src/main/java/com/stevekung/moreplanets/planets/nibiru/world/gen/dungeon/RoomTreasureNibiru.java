@@ -1,12 +1,9 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.dungeon;
 
-import java.util.Random;
-
 import com.stevekung.lib.utils.BlockStateProperty;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.planets.nibiru.tileentity.TileEntityNibiruTreasureChest;
 import com.stevekung.moreplanets.utils.world.gen.dungeon.DungeonConfigurationMP;
-
 import net.minecraft.init.Blocks;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
@@ -14,16 +11,18 @@ import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
 
+import java.util.Random;
+
 public class RoomTreasureNibiru extends SizedPieceNibiru
 {
     public RoomTreasureNibiru() {}
 
     public RoomTreasureNibiru(DungeonConfigurationMP configuration, Random rand, int blockPosX, int blockPosZ, EnumFacing entranceDir)
     {
-        this(configuration, rand, blockPosX, blockPosZ, rand.nextInt(4) + 6, configuration.getRoomHeight(), rand.nextInt(4) + 6, entranceDir);
+        this(configuration, blockPosX, blockPosZ, rand.nextInt(4) + 6, configuration.getRoomHeight(), rand.nextInt(4) + 6, entranceDir);
     }
 
-    public RoomTreasureNibiru(DungeonConfigurationMP configuration, Random rand, int blockPosX, int blockPosZ, int sizeX, int sizeY, int sizeZ, EnumFacing entranceDir)
+    public RoomTreasureNibiru(DungeonConfigurationMP configuration, int blockPosX, int blockPosZ, int sizeX, int sizeY, int sizeZ, EnumFacing entranceDir)
     {
         super(configuration, sizeX, sizeY, sizeZ, entranceDir.getOpposite());
         this.setCoordBaseMode(EnumFacing.SOUTH);
@@ -51,11 +50,7 @@ public class RoomTreasureNibiru extends SizedPieceNibiru
 
                             if (i > start && i <= end && j < 3 && j > 0)
                             {
-                                if (this.getDirection() == EnumFacing.SOUTH && k == 0)
-                                {
-                                    placeBlock = false;
-                                }
-                                else if (this.getDirection() == EnumFacing.NORTH && k == this.sizeZ)
+                                if (this.getDirection() == EnumFacing.SOUTH && k == 0 || this.getDirection() == EnumFacing.NORTH && k == this.sizeZ)
                                 {
                                     placeBlock = false;
                                 }
@@ -68,11 +63,7 @@ public class RoomTreasureNibiru extends SizedPieceNibiru
 
                             if (k > start && k <= end && j < 3 && j > 0)
                             {
-                                if (this.getDirection() == EnumFacing.EAST && i == 0)
-                                {
-                                    placeBlock = false;
-                                }
-                                else if (this.getDirection() == EnumFacing.WEST && i == this.sizeX)
+                                if (this.getDirection() == EnumFacing.EAST && i == 0 || this.getDirection() == EnumFacing.WEST && i == this.sizeX)
                                 {
                                     placeBlock = false;
                                 }

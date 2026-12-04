@@ -1,12 +1,15 @@
 package com.stevekung.moreplanets.planets.nibiru.tileentity;
 
-import java.util.*;
-
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.core.event.ClientEventHandler;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPSounds;
-
+import micdoodle8.mods.galacticraft.api.tile.IDisableableMachine;
+import micdoodle8.mods.galacticraft.api.transmission.NetworkType;
+import micdoodle8.mods.galacticraft.api.transmission.tile.IConnector;
+import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
+import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseUniversalElectricalSource;
+import micdoodle8.mods.miccore.Annotations.NetworkedField;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -19,16 +22,11 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fml.relauncher.Side;
 
-import micdoodle8.mods.galacticraft.api.tile.IDisableableMachine;
-import micdoodle8.mods.galacticraft.api.transmission.NetworkType;
-import micdoodle8.mods.galacticraft.api.transmission.tile.IConnector;
-import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
-import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseUniversalElectricalSource;
-import micdoodle8.mods.miccore.Annotations.NetworkedField;
+import java.util.*;
 
 public class TileEntityNuclearWasteGenerator extends TileBaseUniversalElectricalSource implements IConnector, IDisableableMachine
 {
-    public final int maxGenerate = 50000;
+    public static final int MAX_GENERATE = 50000;
     @NetworkedField(targetSide = Side.CLIENT)
     public float generateTick;
     @NetworkedField(targetSide = Side.CLIENT)
@@ -75,7 +73,7 @@ public class TileEntityNuclearWasteGenerator extends TileBaseUniversalElectrical
         this.initMultiBlock = true;
         this.setTierGC(4);
         this.storage.setCapacity(100000000.0F);
-        this.storage.setMaxExtract(this.maxGenerate);
+        this.storage.setMaxExtract(MAX_GENERATE);
     }
 
     @Override
@@ -159,7 +157,7 @@ public class TileEntityNuclearWasteGenerator extends TileBaseUniversalElectrical
 
                 if (this.hasValidSource())
                 {
-                    this.generateTick = Math.min(this.generateTick + Math.max(this.generateTick * 0.005F, 1.0F), this.maxGenerate);
+                    this.generateTick = Math.min(this.generateTick + Math.max(this.generateTick * 0.005F, 1.0F), MAX_GENERATE);
                 }
                 else
                 {

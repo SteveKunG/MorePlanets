@@ -1,7 +1,5 @@
 package com.stevekung.moreplanets.planets.diona.blocks;
 
-import java.util.Random;
-
 import com.stevekung.lib.utils.BlockStateProperty;
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.lib.utils.enums.CachedEnum;
@@ -11,7 +9,6 @@ import com.stevekung.moreplanets.planets.diona.tileentity.TileEntityInfectedPurl
 import com.stevekung.moreplanets.utils.blocks.BlockDirectionalMP;
 import com.stevekung.moreplanets.utils.blocks.MPBlockCategory;
 import com.stevekung.moreplanets.utils.itemblocks.ItemRarity;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.ITileEntityProvider;
 import net.minecraft.block.SoundType;
@@ -33,6 +30,8 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+
+import java.util.Random;
 
 public class BlockInfectedPurloniteCrystal extends BlockDirectionalMP implements ITileEntityProvider
 {
@@ -98,17 +97,14 @@ public class BlockInfectedPurloniteCrystal extends BlockDirectionalMP implements
     @Override
     public void onEntityCollision(World world, BlockPos pos, IBlockState state, Entity entity)
     {
-        if (entity instanceof EntityLivingBase)
+        if (entity instanceof EntityPlayer)
         {
-            if (entity instanceof EntityPlayer)
-            {
-                EntityPlayer player = (EntityPlayer) entity;
+            EntityPlayer player = (EntityPlayer) entity;
 
-                if (!player.capabilities.isCreativeMode)
-                {
-                    EntityLivingBase living = (EntityLivingBase) entity;
-                    living.addPotionEffect(new PotionEffect(MPPotions.INFECTED_PURLONITE, 60));
-                }
+            if (!player.capabilities.isCreativeMode)
+            {
+                EntityLivingBase living = (EntityLivingBase) entity;
+                living.addPotionEffect(new PotionEffect(MPPotions.INFECTED_PURLONITE, 60));
             }
         }
     }

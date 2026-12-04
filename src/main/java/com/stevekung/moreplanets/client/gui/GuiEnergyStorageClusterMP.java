@@ -4,19 +4,19 @@ import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.inventory.ContainerEnergyStorageCluster;
 import com.stevekung.moreplanets.utils.client.gui.GuiContainerMP;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityEnergyStorageClusterMP;
-
+import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
+import java.util.function.Function;
 
 @SideOnly(Side.CLIENT)
 public class GuiEnergyStorageClusterMP extends GuiContainerMP
 {
-    private static ResourceLocation TEXTURE;
+    private static final Function<String, ResourceLocation> TEXTURE = containerName -> new ResourceLocation("moreplanets:textures/gui/" + containerName + ".png");
     private final TileEntityEnergyStorageClusterMP tile;
 
     public GuiEnergyStorageClusterMP(InventoryPlayer invPlayer, TileEntityEnergyStorageClusterMP tile)
@@ -24,7 +24,6 @@ public class GuiEnergyStorageClusterMP extends GuiContainerMP
         super(new ContainerEnergyStorageCluster(invPlayer, tile));
         this.tile = tile;
         this.ySize = 171;
-        GuiEnergyStorageClusterMP.TEXTURE = new ResourceLocation("moreplanets:textures/gui/" + tile.containerName + ".png");
     }
 
     @Override
@@ -50,7 +49,7 @@ public class GuiEnergyStorageClusterMP extends GuiContainerMP
     @Override
     protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY)
     {
-        this.mc.renderEngine.bindTexture(GuiEnergyStorageClusterMP.TEXTURE);
+        this.mc.renderEngine.bindTexture(GuiEnergyStorageClusterMP.TEXTURE.apply(this.tile.containerName));
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         int x = (this.width - this.xSize) / 2;
         int y = (this.height - this.ySize) / 2;

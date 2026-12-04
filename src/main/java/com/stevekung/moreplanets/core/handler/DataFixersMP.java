@@ -1,15 +1,14 @@
 package com.stevekung.moreplanets.core.handler;
 
-import java.util.Map;
-
 import com.google.common.collect.ImmutableMap;
 import com.stevekung.moreplanets.core.MorePlanetsMod;
-
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.datafix.FixTypes;
 import net.minecraft.util.datafix.IFixableData;
 import net.minecraftforge.common.util.ModFixs;
 import net.minecraftforge.fml.common.FMLCommonHandler;
+
+import java.util.Map;
 
 public class DataFixersMP
 {
@@ -23,14 +22,11 @@ public class DataFixersMP
 
     private static class TileEntityIDFixer implements IFixableData
     {
-        private final Map<String, String> tileEntityNames;
-        {
-            ImmutableMap.Builder<String, String> nameMap = ImmutableMap.builder();
-            nameMap.put("moreplanets:large_infected_crystallized", "moreplanets:infected_crystallized_crystal");
-            nameMap.put("moreplanets:infected_crystallized_crystal", "moreplanets:infected_purlonite_crystal");
-            nameMap.put("moreplanets:infected_crystallized_ender_core", "moreplanets:infected_purlonite_ender_core");
-            this.tileEntityNames = nameMap.build();
-        }
+        private final Map<String, String> tileEntityNames = ImmutableMap.of(
+                "moreplanets:large_infected_crystallized", "moreplanets:infected_crystallized_crystal",
+                "moreplanets:infected_crystallized_crystal", "moreplanets:infected_purlonite_crystal",
+                "moreplanets:infected_crystallized_ender_core", "moreplanets:infected_purlonite_ender_core"
+        );
 
         @Override
         public int getFixVersion()

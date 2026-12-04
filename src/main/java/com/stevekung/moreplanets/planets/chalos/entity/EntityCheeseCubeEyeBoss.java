@@ -1,10 +1,5 @@
 package com.stevekung.moreplanets.planets.chalos.entity;
 
-import java.util.List;
-import java.util.Locale;
-import java.util.Random;
-import java.util.UUID;
-
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.lib.utils.JsonUtils;
 import com.stevekung.lib.utils.LangUtils;
@@ -17,7 +12,14 @@ import com.stevekung.moreplanets.utils.BossType;
 import com.stevekung.moreplanets.utils.IMorePlanetsBoss;
 import com.stevekung.moreplanets.utils.entity.EntityFlyingBossMP;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityTreasureChestMP;
-
+import io.netty.buffer.ByteBuf;
+import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+import micdoodle8.mods.galacticraft.core.network.PacketSimple;
+import micdoodle8.mods.galacticraft.core.network.PacketSimple.EnumSimplePacket;
+import micdoodle8.mods.galacticraft.core.tile.TileEntityDungeonSpawner;
+import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
+import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -48,14 +50,10 @@ import net.minecraftforge.fml.common.network.NetworkRegistry.TargetPoint;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import io.netty.buffer.ByteBuf;
-import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
-import micdoodle8.mods.galacticraft.core.GalacticraftCore;
-import micdoodle8.mods.galacticraft.core.network.PacketSimple;
-import micdoodle8.mods.galacticraft.core.network.PacketSimple.EnumSimplePacket;
-import micdoodle8.mods.galacticraft.core.tile.TileEntityDungeonSpawner;
-import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
-import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
+import java.util.List;
+import java.util.Locale;
+import java.util.Random;
+import java.util.UUID;
 
 public class EntityCheeseCubeEyeBoss extends EntityFlyingBossMP implements IEntityBreathable, IMorePlanetsBoss
 {
@@ -303,52 +301,50 @@ public class EntityCheeseCubeEyeBoss extends EntityFlyingBossMP implements IEnti
 
         if (this.spawnCount > 0 && this.getHealth() <= this.getMaxHealth() / 2)
         {
-            if (this.spawner != null)
+            if (this.spawner != null && this.ticksExisted % 100 == 0)
             {
-                if (this.ticksExisted % 100 == 0)
+                EntityCheeseFloater tentacle1 = new EntityCheeseFloater(this.world);
+                tentacle1.setLocationAndAngles(this.posX + 2.0F, this.posY, this.posZ + 2.0F, 0.0F, 0.0F);
+                tentacle1.setAbsorptionAmount(25.0F);
+                tentacle1.setMinion(true);
+
+                if (tentacle1.getCanSpawnHere() && tentacle1.isNotColliding())
                 {
-                    EntityCheeseFloater tentacle1 = new EntityCheeseFloater(this.world);
-                    tentacle1.setLocationAndAngles(this.posX + 2.0F, this.posY, this.posZ + 2.0F, 0.0F, 0.0F);
-                    tentacle1.setAbsorptionAmount(25.0F);
-                    tentacle1.setMinion(true);
-
-                    if (tentacle1.getCanSpawnHere() && tentacle1.isNotColliding())
-                    {
-                        this.world.spawnEntity(tentacle1);
-                    }
-
-                    EntityCheeseFloater tentacle2 = new EntityCheeseFloater(this.world);
-                    tentacle2.setLocationAndAngles(this.posX - 2.0F, this.posY, this.posZ - 2.0F, 0.0F, 0.0F);
-                    tentacle2.setAbsorptionAmount(25.0F);
-                    tentacle2.setMinion(true);
-
-                    if (tentacle2.getCanSpawnHere() && tentacle2.isNotColliding())
-                    {
-                        this.world.spawnEntity(tentacle2);
-                    }
-
-                    EntityCheeseFloater tentacle3 = new EntityCheeseFloater(this.world);
-                    tentacle3.setLocationAndAngles(this.posX + 2.0F, this.posY, this.posZ - 2.0F, 0.0F, 0.0F);
-                    tentacle3.setAbsorptionAmount(25.0F);
-                    tentacle3.setMinion(true);
-
-                    if (tentacle3.getCanSpawnHere() && tentacle3.isNotColliding())
-                    {
-                        this.world.spawnEntity(tentacle3);
-                    }
-
-                    EntityCheeseFloater tentacle4 = new EntityCheeseFloater(this.world);
-                    tentacle4.setLocationAndAngles(this.posX - 2.0F, this.posY, this.posZ + 2.0F, 0.0F, 0.0F);
-                    tentacle4.setAbsorptionAmount(25.0F);
-                    tentacle4.setMinion(true);
-
-                    if (tentacle4.getCanSpawnHere() && tentacle4.isNotColliding())
-                    {
-                        this.world.spawnEntity(tentacle4);
-                    }
-                    this.spawnCount--;
+                    this.world.spawnEntity(tentacle1);
                 }
+
+                EntityCheeseFloater tentacle2 = new EntityCheeseFloater(this.world);
+                tentacle2.setLocationAndAngles(this.posX - 2.0F, this.posY, this.posZ - 2.0F, 0.0F, 0.0F);
+                tentacle2.setAbsorptionAmount(25.0F);
+                tentacle2.setMinion(true);
+
+                if (tentacle2.getCanSpawnHere() && tentacle2.isNotColliding())
+                {
+                    this.world.spawnEntity(tentacle2);
+                }
+
+                EntityCheeseFloater tentacle3 = new EntityCheeseFloater(this.world);
+                tentacle3.setLocationAndAngles(this.posX + 2.0F, this.posY, this.posZ - 2.0F, 0.0F, 0.0F);
+                tentacle3.setAbsorptionAmount(25.0F);
+                tentacle3.setMinion(true);
+
+                if (tentacle3.getCanSpawnHere() && tentacle3.isNotColliding())
+                {
+                    this.world.spawnEntity(tentacle3);
+                }
+
+                EntityCheeseFloater tentacle4 = new EntityCheeseFloater(this.world);
+                tentacle4.setLocationAndAngles(this.posX - 2.0F, this.posY, this.posZ + 2.0F, 0.0F, 0.0F);
+                tentacle4.setAbsorptionAmount(25.0F);
+                tentacle4.setMinion(true);
+
+                if (tentacle4.getCanSpawnHere() && tentacle4.isNotColliding())
+                {
+                    this.world.spawnEntity(tentacle4);
+                }
+                this.spawnCount--;
             }
+
         }
     }
 
@@ -373,13 +369,11 @@ public class EntityCheeseCubeEyeBoss extends EntityFlyingBossMP implements IEnti
             {
                 Entity entity = source.getTrueSource();
 
-                if (this.getPassengers().contains(entity) && this.getRidingEntity() != entity)
+                if (this.getPassengers().contains(entity) && this.getRidingEntity() != entity && entity != this)
                 {
-                    if (entity != this)
-                    {
-                        this.targetedEntity = entity;
-                    }
+                    this.targetedEntity = entity;
                 }
+
                 return true;
             }
             else

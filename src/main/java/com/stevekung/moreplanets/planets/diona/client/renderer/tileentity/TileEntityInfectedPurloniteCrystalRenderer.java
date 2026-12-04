@@ -1,13 +1,9 @@
 package com.stevekung.moreplanets.planets.diona.client.renderer.tileentity;
 
-import java.awt.*;
-import java.util.Random;
-
 import com.stevekung.lib.client.event.ClientEventHandler;
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.moreplanets.planets.diona.tileentity.TileEntityInfectedPurloniteCrystal;
 import com.stevekung.moreplanets.utils.client.model.ModelCrystal;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;
@@ -18,10 +14,14 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
+import java.awt.*;
+import java.util.Random;
+
 @SideOnly(Side.CLIENT)
 public class TileEntityInfectedPurloniteCrystalRenderer extends TileEntitySpecialRenderer<TileEntityInfectedPurloniteCrystal>
 {
     private final ModelCrystal model = new ModelCrystal();
+    private static final int[] COLOR_LIST = { ColorUtils.rgbToDecimal(148, 114, 214), ColorUtils.rgbToDecimal(106, 75, 165), ColorUtils.rgbToDecimal(120, 86, 188), ColorUtils.rgbToDecimal(111, 78, 172), ColorUtils.rgbToDecimal(112, 80, 174), ColorUtils.rgbToDecimal(82, 58, 128) };
     private static final ResourceLocation TEXTURE = new ResourceLocation("moreplanets:textures/model/infected_purlonite_crystal.png");
     public static final TileEntityInfectedPurloniteCrystalRenderer INSTANCE = new TileEntityInfectedPurloniteCrystalRenderer();
 
@@ -43,13 +43,11 @@ public class TileEntityInfectedPurloniteCrystalRenderer extends TileEntitySpecia
 
         for (int i = 0; i < 6; i++)
         {
-            int[] colorList = new int[] { ColorUtils.rgbToDecimal(148, 114, 214), ColorUtils.rgbToDecimal(106, 75, 165), ColorUtils.rgbToDecimal(120, 86, 188), ColorUtils.rgbToDecimal(111, 78, 172), ColorUtils.rgbToDecimal(112, 80, 174), ColorUtils.rgbToDecimal(82, 58, 128) };
-
             for (int spike = 0; spike < 6; spike++)
             {
-                int angle1 = rand.nextInt(32) + 72 * spike;
-                int angle2 = 16 + rand.nextInt(16);
-                this.drawCrystal(tile, (float)x, (float)y, (float)z, angle1, angle2, rand, colorList[i], 1.15F, meta);
+                float angle1 = rand.nextInt(32) + 72f * spike;
+                float angle2 = 16f + rand.nextInt(16);
+                this.drawCrystal(tile, (float)x, (float)y, (float)z, angle1, angle2, rand, COLOR_LIST[i], 1.15F, meta);
             }
         }
     }
@@ -132,15 +130,13 @@ public class TileEntityInfectedPurloniteCrystalRenderer extends TileEntitySpecia
 
         for (int i = 0; i < 6; i++)
         {
-            int[] colorList = new int[] { ColorUtils.rgbToDecimal(148, 114, 214), ColorUtils.rgbToDecimal(106, 75, 165), ColorUtils.rgbToDecimal(120, 86, 188), ColorUtils.rgbToDecimal(111, 78, 172), ColorUtils.rgbToDecimal(112, 80, 174), ColorUtils.rgbToDecimal(82, 58, 128) };
-
             for (int spike = 0; spike < 6; spike++)
             {
                 float shade = MathHelper.sin((ClientEventHandler.renderPartialTicks + rand.nextInt(1)) / (16.0F + rand.nextFloat())) * 0.075F + 0.925F;
                 int angle1 = rand.nextInt(32) + 72 * spike;
                 int angle2 = 16 + rand.nextInt(16);
                 float size = 1.15F;
-                Color c = new Color(colorList[i]);
+                Color c = new Color(COLOR_LIST[i]);
                 float r = c.getRed() / 220.0F;
                 float g = c.getGreen() / 200.0F;
                 float b = c.getBlue() / 200.0F;

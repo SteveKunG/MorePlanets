@@ -1,21 +1,20 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.dungeon;
 
-import java.lang.reflect.Constructor;
-import java.util.Random;
-
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.utils.world.gen.dungeon.DungeonConfigurationMP;
-
 import net.minecraft.init.Blocks;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 
+import java.lang.reflect.Constructor;
+import java.util.Random;
+
 public class CorridorNibiru extends SizedPieceNibiru
 {
     public CorridorNibiru() {}
 
-    public CorridorNibiru(DungeonConfigurationMP configuration, Random rand, int blockPosX, int blockPosZ, int sizeX, int sizeY, int sizeZ, EnumFacing direction)
+    public CorridorNibiru(DungeonConfigurationMP configuration, int blockPosX, int blockPosZ, int sizeX, int sizeY, int sizeZ, EnumFacing direction)
     {
         super(configuration, sizeX, sizeY, sizeZ, direction);
         this.setCoordBaseMode(EnumFacing.SOUTH);
@@ -140,17 +139,17 @@ public class CorridorNibiru extends SizedPieceNibiru
 
                 if (!(lastPiece instanceof RoomSpawnerNibiru))
                 {
-                    return new RoomSpawnerNibiru(this.configuration, rand, blockX, blockZ, sizeX, sizeY, sizeZ, this.getDirection().getOpposite());
+                    return new RoomSpawnerNibiru(this.configuration, blockX, blockZ, sizeX, sizeY, sizeZ, this.getDirection().getOpposite());
                 }
                 else
                 {
                     if (rand.nextInt(2) == 0)
                     {
-                        return new RoomEmptyNibiru(this.configuration, rand, blockX, blockZ, sizeX, sizeY, sizeZ, this.getDirection().getOpposite());
+                        return new RoomEmptyNibiru(this.configuration, blockX, blockZ, sizeX, sizeY, sizeZ, this.getDirection().getOpposite());
                     }
                     else
                     {
-                        return new RoomChestNibiru(this.configuration, rand, blockX, blockZ, sizeX, sizeY, sizeZ, this.getDirection().getOpposite());
+                        return new RoomChestNibiru(this.configuration, blockX, blockZ, sizeX, sizeY, sizeZ, this.getDirection().getOpposite());
                     }
                 }
             }

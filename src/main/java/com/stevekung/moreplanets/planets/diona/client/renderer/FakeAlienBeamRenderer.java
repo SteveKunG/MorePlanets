@@ -37,14 +37,11 @@ public class FakeAlienBeamRenderer
 
         float beamTime = prevTime + (this.time - prevTime) * partialTicks;
 
-        if (beamTime > 0.0F)
+        if (beamTime > 0.0F && beamTime < 1.0F)
         {
-            if (beamTime < 1.0F)
-            {
-                beamTime = beamTime * beamTime;
-                beamTime = beamTime * beamTime;
-                beamTime = beamTime * 0.8F + 0.2F;
-            }
+            beamTime = beamTime * beamTime;
+            beamTime = beamTime * beamTime;
+            beamTime = beamTime * 0.8F + 0.2F;
         }
 
         int k = 256;
@@ -59,7 +56,7 @@ public class FakeAlienBeamRenderer
         GlStateManager.depthMask(true);
         GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240.0F, 240.0F);
-        double d0 = (double)Minecraft.getMinecraft().world.getTotalWorldTime() + (double)partialTicks;
+        double d0 = (double)Minecraft.getMinecraft().world.getTotalWorldTime() + partialTicks;
         double d1 = MathHelper.frac(-d0 * 0.2D - MathHelper.floor(-d0 * 0.1D));
         float red = 0.4F;
         float green = 0.6F;

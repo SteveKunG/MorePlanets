@@ -1,9 +1,5 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.structure;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-
 import com.stevekung.moreplanets.init.MPBiomes;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPLootTables;
@@ -11,7 +7,8 @@ import com.stevekung.moreplanets.planets.nibiru.entity.EntityNibiruVillager;
 import com.stevekung.moreplanets.utils.blocks.BlockChestMP;
 import com.stevekung.moreplanets.utils.blocks.BlockCropsMP;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityChestMP;
-
+import micdoodle8.mods.galacticraft.core.GCBlocks;
+import micdoodle8.mods.galacticraft.core.blocks.BlockUnlitTorch;
 import net.minecraft.block.*;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -30,8 +27,9 @@ import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.template.TemplateManager;
 
-import micdoodle8.mods.galacticraft.core.GCBlocks;
-import micdoodle8.mods.galacticraft.core.blocks.BlockUnlitTorch;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 public class StructureNibiruVillagePieces
 {
@@ -298,13 +296,13 @@ public class StructureNibiruVillagePieces
 
         public Field2() {}
 
-        public Field2(Start start, int type, Random rand, StructureBoundingBox box, EnumFacing facing)
+        public Field2(Start start, int type, StructureBoundingBox box, EnumFacing facing)
         {
             super(start, type);
             this.setCoordBaseMode(facing);
             this.boundingBox = box;
-            this.cropTypeA = this.getRandomCropType(rand);
-            this.cropTypeB = this.getRandomCropType(rand);
+            this.cropTypeA = this.getRandomCropType();
+            this.cropTypeB = this.getRandomCropType();
         }
 
         @Override
@@ -323,7 +321,7 @@ public class StructureNibiruVillagePieces
             this.cropTypeB = Block.getBlockById(nbt.getInteger("CB"));
         }
 
-        private Block getRandomCropType(Random rand)
+        private Block getRandomCropType()
         {
             return this.structureType == 2 ? MPBlocks.TERRABERRY : MPBlocks.INFECTED_WHEAT;
         }
@@ -1122,7 +1120,7 @@ public class StructureNibiruVillagePieces
             }
         }
 
-        public static StructureBoundingBox findPieceBox(Start start, List<StructureComponent> list, Random rand, int x, int y, int z, EnumFacing facing)
+        public static StructureBoundingBox findPieceBox(List<StructureComponent> list, Random rand, int x, int y, int z, EnumFacing facing)
         {
             for (int i = 7 * MathHelper.getInt(rand, 3, 5); i >= 7; i -= 7)
             {
@@ -1194,7 +1192,7 @@ public class StructureNibiruVillagePieces
             this.villagePiecesLimit = limit;
         }
 
-        public boolean canSpawnMoreVillagePiecesOfType(int type)
+        public boolean canSpawnMoreVillagePiecesOfType()
         {
             return this.villagePiecesLimit == 0 || this.villagePiecesSpawned < this.villagePiecesLimit;
         }
@@ -1260,7 +1258,7 @@ public class StructureNibiruVillagePieces
             this.boundingBox = box;
         }
 
-        public static StructureBoundingBox findPieceBox(Start start, List<StructureComponent> list, int x, int y, int z, EnumFacing facing)
+        public static StructureBoundingBox findPieceBox(List<StructureComponent> list, int x, int y, int z, EnumFacing facing)
         {
             StructureBoundingBox box = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, 3, 4, 2, facing);
             return StructureComponent.findIntersecting(list, box) != null ? null : box;
@@ -1657,7 +1655,7 @@ public class StructureNibiruVillagePieces
             }
             else if (oclass == Field2.class)
             {
-                village = this.createField2Piece(start, component, rand, x, y, z, facing, type);
+                village = this.createField2Piece(start, component, x, y, z, facing, type);
             }
             else if (oclass == House2.class)
             {
@@ -1693,7 +1691,7 @@ public class StructureNibiruVillagePieces
 
                         if (k < 0)
                         {
-                            if (!piece.canSpawnMoreVillagePiecesOfType(type) || piece == start.structVillagePieceWeight && start.structureVillageWeightedPieceList.size() > 1)
+                            if (!piece.canSpawnMoreVillagePiecesOfType() || piece == start.structVillagePieceWeight && start.structureVillageWeightedPieceList.size() > 1)
                             {
                                 break;
                             }
@@ -1715,7 +1713,7 @@ public class StructureNibiruVillagePieces
                     }
                 }
 
-                StructureBoundingBox box = Torch.findPieceBox(start, component, x, y, z, facing);
+                StructureBoundingBox box = Torch.findPieceBox(component, x, y, z, facing);
 
                 if (box != null)
                 {
@@ -1763,7 +1761,7 @@ public class StructureNibiruVillagePieces
             }
             else if (Math.abs(x - start.getBoundingBox().minX) <= 112 && Math.abs(z - start.getBoundingBox().minZ) <= 112)
             {
-                StructureBoundingBox box = Path.findPieceBox(start, list, rand, x, y, z, facing);
+                StructureBoundingBox box = Path.findPieceBox(list, rand, x, y, z, facing);
 
                 if (box != null && box.minY > 10)
                 {
@@ -1819,10 +1817,10 @@ public class StructureNibiruVillagePieces
             return this.canVillageGoDeeper(box) && StructureComponent.findIntersecting(list, box) == null ? new Field1(start, type, rand, box, facing) : null;
         }
 
-        private Field2 createField2Piece(Start start, List<StructureComponent> list, Random rand, int x, int y, int z, EnumFacing facing, int type)
+        private Field2 createField2Piece(Start start, List<StructureComponent> list, int x, int y, int z, EnumFacing facing, int type)
         {
             StructureBoundingBox box = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, 7, 4, 9, facing);
-            return this.canVillageGoDeeper(box) && StructureComponent.findIntersecting(list, box) == null ? new Field2(start, type, rand, box, facing) : null;
+            return this.canVillageGoDeeper(box) && StructureComponent.findIntersecting(list, box) == null ? new Field2(start, type, box, facing) : null;
         }
 
         private House2 createHouse2Piece(Start start, List<StructureComponent> list, int x, int y, int z, EnumFacing facing, int type)

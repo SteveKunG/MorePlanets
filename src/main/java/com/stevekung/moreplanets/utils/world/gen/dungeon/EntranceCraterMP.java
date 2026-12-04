@@ -14,7 +14,7 @@ import net.minecraft.world.gen.structure.StructureBoundingBox;
 
 public class EntranceCraterMP extends SizedPieceMP
 {
-    private final int range = 16;
+    private static final int RANGE = 16;
 
     public EntranceCraterMP() {}
 
@@ -22,7 +22,7 @@ public class EntranceCraterMP extends SizedPieceMP
     {
         super(configuration, rand.nextInt(4) + 6, 12, rand.nextInt(4) + 6, EnumFacing.Plane.HORIZONTAL.random(rand));
         this.setCoordBaseMode(EnumFacing.SOUTH);
-        this.boundingBox = new StructureBoundingBox(blockPosX - this.range, configuration.getYPosition() + 11, blockPosZ - this.range, blockPosX + this.range, 150, blockPosZ + this.range);
+        this.boundingBox = new StructureBoundingBox(blockPosX - RANGE, configuration.getYPosition() + 11, blockPosZ - RANGE, blockPosX + RANGE, 150, blockPosZ + RANGE);
     }
 
     @Override
@@ -30,13 +30,13 @@ public class EntranceCraterMP extends SizedPieceMP
     {
         int maxLevel = 0;
 
-        for (int i = -this.range; i <= this.range; i++)
+        for (int i = -RANGE; i <= RANGE; i++)
         {
-            for (int k = -this.range; k <= this.range; k++)
+            for (int k = -RANGE; k <= RANGE; k++)
             {
                 int j = 150;
-                int x = this.getXWithOffset(i + this.range, k + this.range);
-                int z = this.getZWithOffset(i + this.range, k + this.range);
+                int x = this.getXWithOffset(i + RANGE, k + RANGE);
+                int z = this.getZWithOffset(i + RANGE, k + RANGE);
 
                 while (j >= 0)
                 {
@@ -77,9 +77,9 @@ public class EntranceCraterMP extends SizedPieceMP
             }
         }
 
-        for (int i = -this.range; i < this.range; i++)
+        for (int i = -RANGE; i < RANGE; i++)
         {
-            for (int k = -this.range; k < this.range; k++)
+            for (int k = -RANGE; k < RANGE; k++)
             {
                 double xDev = i / 20D;
                 double zDev = k / 20D;
@@ -89,7 +89,7 @@ public class EntranceCraterMP extends SizedPieceMP
 
                 for (int j = maxLevel; j > 1 && helper <= depth; j--)
                 {
-                    BlockPos blockpos = new BlockPos(this.getXWithOffset(i + this.range, k + this.range), this.getYWithOffset(j), this.getZWithOffset(i + this.range, k + this.range));
+                    BlockPos blockpos = new BlockPos(this.getXWithOffset(i + RANGE, k + RANGE), this.getYWithOffset(j), this.getZWithOffset(i + RANGE, k + RANGE));
                     IBlockState state = Blocks.AIR.getDefaultState();
 
                     if (mirror != Mirror.NONE)

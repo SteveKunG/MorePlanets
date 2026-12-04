@@ -1,15 +1,10 @@
 package com.stevekung.moreplanets.planets.diona.world.gen.structure;
 
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Random;
-
 import com.stevekung.lib.utils.BlockStateProperty;
 import com.stevekung.moreplanets.entity.EntitySpaceMinecartChest;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPLootTables;
 import com.stevekung.moreplanets.planets.diona.entity.EntityInfectedPurloniteSpider;
-
 import net.minecraft.block.BlockRail;
 import net.minecraft.block.BlockRailBase;
 import net.minecraft.block.BlockTorch;
@@ -31,6 +26,9 @@ import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.template.TemplateManager;
 
 import javax.annotation.Nullable;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Random;
 
 public class StructureDionaMineshaftPieces
 {
@@ -139,6 +137,7 @@ public class StructureDionaMineshaftPieces
                         {
                             this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX - 3, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.maxZ + 1, EnumFacing.SOUTH, i);
                         }
+                        break;
                     case NORTH:
                     default:
                         if (j <= 1)
@@ -389,6 +388,7 @@ public class StructureDionaMineshaftPieces
                     this.generateAndAddPiece(component, list, rand, this.boundingBox.minX + 1, this.boundingBox.minY, this.boundingBox.minZ - 1, EnumFacing.NORTH, i);
                     this.generateAndAddPiece(component, list, rand, this.boundingBox.minX + 1, this.boundingBox.minY, this.boundingBox.maxZ + 1, EnumFacing.SOUTH, i);
                     this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY, this.boundingBox.minZ + 1, EnumFacing.EAST, i);
+                    break;
                 case NORTH:
                 default:
                     this.generateAndAddPiece(component, list, rand, this.boundingBox.minX + 1, this.boundingBox.minY, this.boundingBox.minZ - 1, EnumFacing.NORTH, i);
@@ -546,7 +546,7 @@ public class StructureDionaMineshaftPieces
             }
             else if (i >= 70)
             {
-                StructureBoundingBox box = this.findStairs(component, rand, x, y, z, facing);
+                StructureBoundingBox box = this.findStairs(component, x, y, z, facing);
 
                 if (box != null)
                 {
@@ -583,6 +583,7 @@ public class StructureDionaMineshaftPieces
                     case EAST:
                         box.maxX = x + j - 1;
                         box.maxZ = z + 2;
+                        break;
                     case NORTH:
                     default:
                         box.maxX = x + 2;
@@ -618,6 +619,7 @@ public class StructureDionaMineshaftPieces
                     box.maxX = x + 3 + 1;
                     box.minZ = z - 1;
                     box.maxZ = z + 3;
+                    break;
                 case NORTH:
                 default:
                     box.minX = x - 1;
@@ -628,7 +630,7 @@ public class StructureDionaMineshaftPieces
             return StructureComponent.findIntersecting(list, box) != null ? null : box;
         }
 
-        private StructureBoundingBox findStairs(List<StructureComponent> list, Random rand, int x, int y, int z, EnumFacing facing)
+        private StructureBoundingBox findStairs(List<StructureComponent> list, int x, int y, int z, EnumFacing facing)
         {
             StructureBoundingBox box = new StructureBoundingBox(x, y - 5, z, x, y + 2, z);
 

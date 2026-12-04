@@ -1,9 +1,5 @@
 package com.stevekung.moreplanets.tileentity;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import com.stevekung.lib.utils.JsonUtils;
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.lib.utils.client.ClientUtils;
@@ -19,7 +15,11 @@ import com.stevekung.moreplanets.planets.diona.entity.EntityDarkLightningBolt;
 import com.stevekung.moreplanets.planets.diona.tileentity.TileEntityInfectedPurloniteEnderCore;
 import com.stevekung.moreplanets.planets.diona.tileentity.TileEntityZeliusEgg;
 import com.stevekung.moreplanets.utils.EnumParticleTypesMP;
-
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+import micdoodle8.mods.galacticraft.core.blocks.BlockMulti.EnumBlockMultiType;
+import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
+import micdoodle8.mods.galacticraft.core.tile.IMultiBlock;
+import micdoodle8.mods.miccore.Annotations.NetworkedField;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -43,11 +43,9 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.core.GalacticraftCore;
-import micdoodle8.mods.galacticraft.core.blocks.BlockMulti.EnumBlockMultiType;
-import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
-import micdoodle8.mods.galacticraft.core.tile.IMultiBlock;
-import micdoodle8.mods.miccore.Annotations.NetworkedField;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class TileEntityDarkEnergyReceiver extends TileEntityDummy implements IMultiBlock
 {
@@ -596,15 +594,11 @@ public class TileEntityDarkEnergyReceiver extends TileEntityDummy implements IMu
         return TextFormatting.DARK_GREEN + LangUtils.translate("gui.status.active.name");
     }
 
-    private boolean destroyBlock(BlockPos pos, boolean dropBlock)
+    private void destroyBlock(BlockPos pos, boolean dropBlock)
     {
         IBlockState iblockstate = this.world.getBlockState(pos);
 
-        if (iblockstate.getMaterial() == Material.AIR)
-        {
-            return false;
-        }
-        else
+        if (iblockstate.getMaterial() != Material.AIR)
         {
             this.world.playEvent(2001, pos, Block.getStateId(iblockstate));
 
@@ -623,7 +617,7 @@ public class TileEntityDarkEnergyReceiver extends TileEntityDummy implements IMu
                     Block.spawnAsEntity(this.world, pos, machine);
                 }
             }
-            return this.world.setBlockState(pos, Blocks.AIR.getDefaultState(), 3);
+            this.world.setBlockState(pos, Blocks.AIR.getDefaultState(), 3);
         }
     }
 }

@@ -97,8 +97,7 @@ public class DungeonConfigurationMP
         }
         catch (Exception e)
         {
-            LoggerMP.error("Failed to read dungeon configuration from NBT");
-            e.printStackTrace();
+            LoggerMP.error("Failed to read dungeon configuration from NBT", e);
         }
     }
 

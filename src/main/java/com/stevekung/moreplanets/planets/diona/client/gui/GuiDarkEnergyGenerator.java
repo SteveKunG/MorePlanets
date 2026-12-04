@@ -1,16 +1,15 @@
 package com.stevekung.moreplanets.planets.diona.client.gui;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.planets.diona.inventory.ContainerDarkEnergyGenerator;
 import com.stevekung.moreplanets.planets.diona.tileentity.TileEntityDarkEnergyGenerator;
 import com.stevekung.moreplanets.utils.client.gui.GuiContainerMP;
 import com.stevekung.moreplanets.utils.client.gui.GuiElementInfoRegionMP;
-
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
+import micdoodle8.mods.galacticraft.core.network.PacketSimple;
+import micdoodle8.mods.galacticraft.core.network.PacketSimple.EnumSimplePacket;
+import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -19,11 +18,10 @@ import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.core.GalacticraftCore;
-import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
-import micdoodle8.mods.galacticraft.core.network.PacketSimple;
-import micdoodle8.mods.galacticraft.core.network.PacketSimple.EnumSimplePacket;
-import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 @SideOnly(Side.CLIENT)
 public class GuiDarkEnergyGenerator extends GuiContainerMP
@@ -63,7 +61,7 @@ public class GuiDarkEnergyGenerator extends GuiContainerMP
         this.infoRegions.add(this.electricInfoRegion);
         this.infoRegions.add(new GuiElementInfoRegionMP(x + 7, y + 84, 18, 18, Arrays.asList(LangUtils.translate("gui.battery_slot.desc.0"), LangUtils.translate("gui.battery_slot.desc.1")), this.width, this));
         this.infoRegions.add(new GuiElementInfoRegionMP(x + 25, y + 84, 18, 18, Arrays.asList(LangUtils.translate("gui.battery_slot.desc.0"), LangUtils.translate("gui.battery_slot.desc.1")), this.width, this));
-        this.buttonList.add(this.buttonEnable = new GuiButton(0, this.width / 2 + 5, this.height / 2 - 18, 72, 20, !this.tile.getDisabled(0) ? LangUtils.translate("gui.button.disable.name") : LangUtils.translate("gui.button.enable.name")));
+        this.buttonList.add(this.buttonEnable = new GuiButton(0, this.width / 2 + 5, this.height / 2 - 18, 72, 20, this.tile.getDisabled(0) ? LangUtils.translate("gui.button.enable.name") : LangUtils.translate("gui.button.disable.name")));
         this.buttonEnable.enabled = this.tile.disableCooldown == 0;
     }
 
@@ -72,7 +70,7 @@ public class GuiDarkEnergyGenerator extends GuiContainerMP
     {
         int offsetY = 33;
         this.buttonEnable.enabled = this.tile.disableCooldown == 0;
-        this.buttonEnable.displayString = !this.tile.getDisabled(0) ? LangUtils.translate("gui.button.disable.name") : LangUtils.translate("gui.button.enable.name");
+        this.buttonEnable.displayString = this.tile.getDisabled(0) ? LangUtils.translate("gui.button.enable.name") : LangUtils.translate("gui.button.disable.name");
         String displayString = this.tile.getName();
         this.fontRenderer.drawString(displayString, this.xSize / 2 - this.fontRenderer.getStringWidth(displayString) / 2, 7, 4210752);
         displayString = LangUtils.translate("gui.message.status.name") + ": " + this.getStatus();
@@ -108,7 +106,7 @@ public class GuiDarkEnergyGenerator extends GuiContainerMP
         }
         if (this.tile.darkEnergyFuel > 0)
         {
-            int i = this.getFuelBurnLeftScaled(19);
+            int i = this.getFuelBurnLeftScaled();
             this.drawTexturedModalRect(x + 119, y + 37 - i, 176, 19 - i + 10, 32, i);
         }
         this.drawTexturedModalRect(x + 51, y + 25, 187, 0, Math.min(this.tile.getScaledElecticalLevel(54), 54), 7);
@@ -127,7 +125,7 @@ public class GuiDarkEnergyGenerator extends GuiContainerMP
         return TextFormatting.GOLD + LangUtils.translate("gui.status.unknown.name");
     }
 
-    private int getFuelBurnLeftScaled(int pixels)
+    private int getFuelBurnLeftScaled()
     {
         int i = this.tile.prevDarkEnergyFuel;
 
@@ -135,6 +133,6 @@ public class GuiDarkEnergyGenerator extends GuiContainerMP
         {
             i = 1000;
         }
-        return this.tile.darkEnergyFuel * pixels / i;
+        return this.tile.darkEnergyFuel * 19 / i;
     }
 }

@@ -1,10 +1,7 @@
 package com.stevekung.moreplanets.planets.chalos.world.gen;
 
-import java.util.Random;
-
 import com.stevekung.moreplanets.init.MPBiomes;
 import com.stevekung.moreplanets.planets.chalos.world.gen.structure.ComponentCheeseSporeHutPieces;
-
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
@@ -12,9 +9,11 @@ import net.minecraft.world.gen.structure.MapGenStructure;
 import net.minecraft.world.gen.structure.MapGenStructureIO;
 import net.minecraft.world.gen.structure.StructureStart;
 
+import java.util.Random;
+
 public class MapGenCheeseSporeHutFeature extends MapGenStructure
 {
-    private final int maxDistance = 32;
+    private static final int MAX_DISTANCE = 32;
 
     static
     {
@@ -36,21 +35,21 @@ public class MapGenCheeseSporeHutFeature extends MapGenStructure
 
         if (chunkX < 0)
         {
-            chunkX -= this.maxDistance - 1;
+            chunkX -= MAX_DISTANCE - 1;
         }
 
         if (chunkZ < 0)
         {
-            chunkZ -= this.maxDistance - 1;
+            chunkZ -= MAX_DISTANCE - 1;
         }
 
-        int k = chunkX / this.maxDistance;
-        int l = chunkZ / this.maxDistance;
+        int k = chunkX / MAX_DISTANCE;
+        int l = chunkZ / MAX_DISTANCE;
         Random random = this.world.setRandomSeed(k, l, 14357617);
-        k = k * this.maxDistance;
-        l = l * this.maxDistance;
-        k = k + random.nextInt(this.maxDistance - 8);
-        l = l + random.nextInt(this.maxDistance - 8);
+        k = k * MAX_DISTANCE;
+        l = l * MAX_DISTANCE;
+        k = k + random.nextInt(MAX_DISTANCE - 8);
+        l = l + random.nextInt(MAX_DISTANCE - 8);
 
         if (i == k && j == l)
         {
@@ -70,7 +69,7 @@ public class MapGenCheeseSporeHutFeature extends MapGenStructure
     public BlockPos getNearestStructurePos(World world, BlockPos pos, boolean findUnexplored)
     {
         this.world = world;
-        return findNearestStructurePosBySpacing(world, this, pos, this.maxDistance, 8, 14357617, false, 100, findUnexplored);
+        return findNearestStructurePosBySpacing(world, this, pos, MAX_DISTANCE, 8, 14357617, false, 100, findUnexplored);
     }
 
     @Override

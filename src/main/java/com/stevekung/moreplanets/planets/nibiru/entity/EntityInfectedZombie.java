@@ -1,12 +1,10 @@
 package com.stevekung.moreplanets.planets.nibiru.entity;
 
-import java.util.Calendar;
-import java.util.List;
-
 import com.stevekung.moreplanets.init.MPPotions;
 import com.stevekung.moreplanets.utils.EntityEffectUtils;
 import com.stevekung.moreplanets.utils.entity.ISpaceMob;
-
+import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
+import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -23,8 +21,8 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeModContainer;
 
-import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
-import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
+import java.util.Calendar;
+import java.util.List;
 
 public class EntityInfectedZombie extends EntityZombie implements IEntityBreathable, ISpaceMob
 {
@@ -115,7 +113,7 @@ public class EntityInfectedZombie extends EntityZombie implements IEntityBreatha
                         this.startRiding(entitychicken);
                     }
                 }
-                else if (this.world.rand.nextFloat() < 0.05D)
+                else if (this.world.rand.nextFloat() < 0.01D)
                 {
                     EntityInfectedChicken entitychicken1 = new EntityInfectedChicken(this.world);
                     entitychicken1.setLocationAndAngles(this.posX, this.posY, this.posZ, this.rotationYaw, 0.0F);

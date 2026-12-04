@@ -86,9 +86,9 @@ public class ModelInfectedPurloniteTentacle extends ModelBase
     {
         this.body3.offsetY = 0.05F;
         this.body4.offsetY = 0.05F;
-        this.body1.rotateAngleX = MathHelper.cos(ageInTicks * 0.9F + 3 * 0.15F * (float)Math.PI) * (float)Math.PI * 0.05F * (-1.5F + Math.abs(2));
-        this.body2.rotateAngleX = MathHelper.cos(ageInTicks * 0.9F + 3 * 0.15F * (float)Math.PI) * (float)Math.PI * 0.05F * Math.abs(1);
-        this.body3.rotateAngleX = MathHelper.cos(ageInTicks * 0.9F + 3 * 0.15F * (float)Math.PI) * (float)Math.PI * 0.05F * (2 + Math.abs(2));
-        this.body4.rotateAngleX = MathHelper.cos(ageInTicks * 0.9F + 3 * 0.15F * (float)Math.PI) * (float)Math.PI * 0.05F * (4 + Math.abs(4));
+        this.body1.rotateAngleX = MathHelper.cos(ageInTicks * 0.9F + 3 * 0.15F * (float)Math.PI) * (float)Math.PI * 0.05F * 0.5f;
+        this.body2.rotateAngleX = MathHelper.cos(ageInTicks * 0.9F + 3 * 0.15F * (float)Math.PI) * (float)Math.PI * 0.05F * 1;
+        this.body3.rotateAngleX = MathHelper.cos(ageInTicks * 0.9F + 3 * 0.15F * (float)Math.PI) * (float)Math.PI * 0.05F * 4;
+        this.body4.rotateAngleX = MathHelper.cos(ageInTicks * 0.9F + 3 * 0.15F * (float)Math.PI) * (float)Math.PI * 0.05F * 8;
     }
 }

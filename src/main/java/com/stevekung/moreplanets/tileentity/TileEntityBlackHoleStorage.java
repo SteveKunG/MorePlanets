@@ -320,7 +320,7 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
         return 1000000;
     }
 
-    public boolean drainExp(EntityPlayer player)
+    public void drainExp(EntityPlayer player)
     {
         FluidStack fluid = this.fluidTank.getFluid();
         boolean isXP;
@@ -349,11 +349,9 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
                     int actualDrain = this.xpToLiquidRatio(xp);
                     this.addPlayerXP(player, xp);
                     this.fluidTank.drain(actualDrain, true);
-                    return true;
                 }
             }
         }
-        return false;
     }
 
     private int liquidToXpRatio(int liquid)
@@ -372,7 +370,7 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
         player.experienceTotal = experience;
         player.experienceLevel = this.getLevelForExperience(experience);
         int expForLevel = this.getExperienceForLevel(player.experienceLevel);
-        player.experience = (float)(experience - expForLevel) / (float)player.xpBarCap();
+        player.experience = (experience - expForLevel) / (float)player.xpBarCap();
     }
 
     private int getPlayerXP(EntityPlayer player)
@@ -432,7 +430,7 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
         return n * (2 * a0 + (n - 1) * d) / 2;
     }
 
-    private boolean updateStorage()
+    private void updateStorage()
     {
         if (!this.isFull())
         {
@@ -448,7 +446,7 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
                     {
                         if (this.putDropInInventoryAllSlots(this, item))
                         {
-                            return true;
+                            return;
                         }
                     }
                 }
@@ -458,13 +456,12 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
                     {
                         if (this.putXPValue(xp))
                         {
-                            return true;
+                            return;
                         }
                     }
                 }
             }
         }
-        return false;
     }
 
     private boolean isFull()
@@ -591,16 +588,12 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
         return itemStack1.getItem() == itemStack2.getItem() && itemStack1.getMetadata() == itemStack2.getMetadata() && itemStack1.getCount() <= itemStack1.getMaxStackSize() && ItemStack.areItemStackTagsEqual(itemStack1, itemStack2);
     }
 
-    private boolean destroyBlock()
+    private void destroyBlock()
     {
         IBlockState iblockstate = this.world.getBlockState(this.pos);
         Block block = iblockstate.getBlock();
 
-        if (block.isAir(iblockstate, this.world, this.pos))
-        {
-            return false;
-        }
-        else
+        if (!block.isAir(iblockstate, this.world, this.pos))
         {
             this.world.playEvent(2001, this.pos, Block.getStateId(iblockstate));
             ItemStack itemStack = new ItemStack(MPBlocks.BLACK_HOLE_STORAGE);
@@ -619,7 +612,7 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
             }
             itemStack.setTagCompound(nbt);
             Block.spawnAsEntity(this.world, this.pos, itemStack);
-            return this.world.setBlockState(this.pos, Blocks.AIR.getDefaultState(), 3);
+            this.world.setBlockState(this.pos, Blocks.AIR.getDefaultState(), 3);
         }
     }
 }

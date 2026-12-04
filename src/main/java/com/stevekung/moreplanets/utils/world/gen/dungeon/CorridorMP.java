@@ -144,26 +144,12 @@ public class CorridorMP extends SizedPieceMP
 
                 switch (rand.nextInt(3))
                 {
-                case 0:
-                    try
-                    {
+                    case 0:
                         return this.getRoom(this.configuration.getSpawnerRoom(), startPiece, rand);
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                case 1:
-                    try
-                    {
+                    case 1:
                         return this.getRoom(this.configuration.getChestRoom(), startPiece, rand);
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                default:
-                    return new RoomEmptyMP(this.configuration, rand, blockX, blockZ, sizeX, sizeY, sizeZ, this.getDirection().getOpposite());
+                    default:
+                        return new RoomEmptyMP(this.configuration, blockX, blockZ, sizeX, sizeY, sizeZ, this.getDirection().getOpposite());
                 }
             }
         }

@@ -1,7 +1,5 @@
 package com.stevekung.moreplanets.core.event;
 
-import java.util.UUID;
-
 import com.stevekung.moreplanets.core.config.ConfigManagerMP;
 import com.stevekung.moreplanets.init.MPItems;
 import com.stevekung.moreplanets.init.MPPotions;
@@ -14,7 +12,12 @@ import com.stevekung.moreplanets.planets.nibiru.world.gen.biome.BiomeGreenVeinFi
 import com.stevekung.moreplanets.tileentity.TileEntityShieldGenerator;
 import com.stevekung.moreplanets.utils.*;
 import com.stevekung.moreplanets.world.IMeteorType;
-
+import micdoodle8.mods.galacticraft.api.event.oxygen.GCCoreOxygenSuffocationEvent;
+import micdoodle8.mods.galacticraft.api.vector.BlockVec3Dim;
+import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
+import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
+import micdoodle8.mods.galacticraft.core.util.OxygenUtil;
+import micdoodle8.mods.galacticraft.core.util.WorldUtil;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
@@ -42,12 +45,7 @@ import net.minecraftforge.fml.common.eventhandler.Event.Result;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 
-import micdoodle8.mods.galacticraft.api.event.oxygen.GCCoreOxygenSuffocationEvent;
-import micdoodle8.mods.galacticraft.api.vector.BlockVec3Dim;
-import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
-import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
-import micdoodle8.mods.galacticraft.core.util.OxygenUtil;
-import micdoodle8.mods.galacticraft.core.util.WorldUtil;
+import java.util.UUID;
 
 public class EntityEventHandler
 {
@@ -288,12 +286,10 @@ public class EntityEventHandler
             Entity meteorEntity = null;
             int frequency = (int)(meteor.getMeteorSpawnFrequency() * 750.0D * (1.0D / ConfigManagerCore.meteorSpawnMod));
             int serverDistance = world.getMinecraftServer().getPlayerList().getViewDistance();
-            int x, z;
-            double motX, motZ;
-            x = world.rand.nextInt(20) + 160;
-            z = world.rand.nextInt(20) - 10;
-            motX = world.rand.nextDouble() * 2 - 2.5D;
-            motZ = world.rand.nextDouble() * 5 - 2.5D;
+            int x = world.rand.nextInt(20) + 160;
+            int z = world.rand.nextInt(20) - 10;
+            double motX = world.rand.nextDouble() * 2 - 2.5D;
+            double motZ = world.rand.nextDouble() * 5 - 2.5D;
             int px = MathHelper.floor(player.posX);
             EntityPlayer closestPlayer = world.getClosestPlayerToEntity(player, 100.0D);
 

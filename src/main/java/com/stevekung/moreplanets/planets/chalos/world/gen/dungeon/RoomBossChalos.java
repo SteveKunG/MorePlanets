@@ -1,18 +1,16 @@
 package com.stevekung.moreplanets.planets.chalos.world.gen.dungeon;
 
-import java.util.Random;
-
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.planets.chalos.tileentity.TileEntityChalosDungeonSpawner;
 import com.stevekung.moreplanets.utils.world.gen.dungeon.*;
-
+import micdoodle8.mods.galacticraft.api.vector.Vector3;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 
-import micdoodle8.mods.galacticraft.api.vector.Vector3;
+import java.util.Random;
 
 public class RoomBossChalos extends RoomBossMP
 {
@@ -48,11 +46,7 @@ public class RoomBossChalos extends RoomBossMP
 
                             if (i > start && i <= end && j < 3 && j > 0)
                             {
-                                if (this.getDirection() == EnumFacing.SOUTH && k == 0)
-                                {
-                                    placeBlock = false;
-                                }
-                                else if (this.getDirection() == EnumFacing.NORTH && k == this.sizeZ)
+                                if (this.getDirection() == EnumFacing.SOUTH && k == 0 || this.getDirection() == EnumFacing.NORTH && k == this.sizeZ)
                                 {
                                     placeBlock = false;
                                 }
@@ -65,11 +59,7 @@ public class RoomBossChalos extends RoomBossMP
 
                             if (k > start && k <= end && j < 3 && j > 0)
                             {
-                                if (this.getDirection() == EnumFacing.EAST && i == 0)
-                                {
-                                    placeBlock = false;
-                                }
-                                else if (this.getDirection() == EnumFacing.WEST && i == this.sizeX)
+                                if (this.getDirection() == EnumFacing.EAST && i == 0 || this.getDirection() == EnumFacing.WEST && i == this.sizeX)
                                 {
                                     placeBlock = false;
                                 }

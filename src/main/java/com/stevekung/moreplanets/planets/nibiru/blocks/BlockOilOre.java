@@ -1,14 +1,11 @@
 package com.stevekung.moreplanets.planets.nibiru.blocks;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-
 import com.stevekung.moreplanets.utils.blocks.BlockBaseMP;
 import com.stevekung.moreplanets.utils.blocks.MPBlockCategory;
-
+import micdoodle8.mods.galacticraft.api.block.IDetectableResource;
+import micdoodle8.mods.galacticraft.api.block.ITerraformableBlock;
+import micdoodle8.mods.galacticraft.core.GCBlocks;
 import net.minecraft.block.Block;
-import net.minecraft.block.material.EnumPushReaction;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -24,9 +21,9 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.event.ForgeEventFactory;
 
-import micdoodle8.mods.galacticraft.api.block.IDetectableResource;
-import micdoodle8.mods.galacticraft.api.block.ITerraformableBlock;
-import micdoodle8.mods.galacticraft.core.GCBlocks;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 public class BlockOilOre extends BlockBaseMP implements IDetectableResource, ITerraformableBlock
 {
@@ -55,12 +52,6 @@ public class BlockOilOre extends BlockBaseMP implements IDetectableResource, ITe
     public int quantityDropped(Random rand)
     {
         return 0;
-    }
-
-    @Override
-    public EnumPushReaction getPushReaction(IBlockState state)
-    {
-        return EnumPushReaction.NORMAL;
     }
 
     @Override

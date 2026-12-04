@@ -1,8 +1,5 @@
 package com.stevekung.moreplanets.client.gui;
 
-import java.util.Collections;
-import java.util.UUID;
-
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.inventory.ContainerBlackHoleStorage;
 import com.stevekung.moreplanets.network.PacketSimpleMP;
@@ -11,7 +8,10 @@ import com.stevekung.moreplanets.tileentity.TileEntityBlackHoleStorage;
 import com.stevekung.moreplanets.utils.client.gui.GuiContainerMP;
 import com.stevekung.moreplanets.utils.client.gui.GuiElementCheckboxMP;
 import com.stevekung.moreplanets.utils.client.gui.GuiElementInfoRegionMP;
-
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+import micdoodle8.mods.galacticraft.core.client.gui.element.GuiElementCheckbox;
+import micdoodle8.mods.galacticraft.core.client.gui.element.GuiElementCheckbox.ICheckBoxCallback;
+import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
@@ -20,10 +20,8 @@ import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.core.GalacticraftCore;
-import micdoodle8.mods.galacticraft.core.client.gui.element.GuiElementCheckbox;
-import micdoodle8.mods.galacticraft.core.client.gui.element.GuiElementCheckbox.ICheckBoxCallback;
-import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
+import java.util.Collections;
+import java.util.UUID;
 
 @SideOnly(Side.CLIENT)
 public class GuiBlackHoleStorage extends GuiContainerMP implements ICheckBoxCallback
@@ -71,7 +69,7 @@ public class GuiBlackHoleStorage extends GuiContainerMP implements ICheckBoxCall
         String bhStatus = this.tile.disableBlackHole ? TextFormatting.RED + LangUtils.translate("gui.button.disable.name") : TextFormatting.GREEN + LangUtils.translate("gui.button.enable.name");
         this.fontRenderer.drawString(LangUtils.translate("gui.message.status.name") + ": " + bhStatus, this.xSize - 91 + 8, this.ySize - 86 + 44, 2536735);
 
-        String hopperStatus = !this.tile.useHopper ? TextFormatting.RED + LangUtils.translate("gui.button.disable.name") : TextFormatting.GREEN + LangUtils.translate("gui.button.enable.name");
+        String hopperStatus = this.tile.useHopper ? TextFormatting.GREEN + LangUtils.translate("gui.button.enable.name") : TextFormatting.RED + LangUtils.translate("gui.button.disable.name");
         this.fontRenderer.drawString(LangUtils.translate("gui.status.use_hopper.name") + ": " + hopperStatus, this.xSize - 91 + 8, this.ySize - 86 + 54, 2536735);
 
         String collectMode = this.tile.collectMode.equals("item") ? TextFormatting.AQUA + LangUtils.translate("gui.status.collect_item.name") : this.tile.collectMode.equals("item_and_xp") ? TextFormatting.AQUA + LangUtils.translate("gui.status.collect_item_and_xp.name") : TextFormatting.AQUA + LangUtils.translate("gui.status.collect_xp.name");

@@ -83,9 +83,9 @@ public class ItemSpaceFishingRod extends ItemFishingRod implements MorePlanetsIt
         if (entity instanceof EntityPlayer)
         {
             EntityPlayer player = (EntityPlayer) entity;
-            isSelected = player.getHeldItemMainhand().getItem() == this && player.getHeldItemMainhand().hasTagCompound() && player.getHeldItemMainhand().getTagCompound().getBoolean("Cast") || player.getHeldItemOffhand().getItem() == this && player.getHeldItemOffhand().hasTagCompound() && player.getHeldItemOffhand().getTagCompound().getBoolean("Cast");
+            boolean isHolding = player.getHeldItemMainhand().getItem() == this && player.getHeldItemMainhand().hasTagCompound() && player.getHeldItemMainhand().getTagCompound().getBoolean("Cast") || player.getHeldItemOffhand().getItem() == this && player.getHeldItemOffhand().hasTagCompound() && player.getHeldItemOffhand().getTagCompound().getBoolean("Cast");
 
-            if (!isSelected)
+            if (!isHolding)
             {
                 if (itemStack.hasTagCompound() && itemStack.getTagCompound().getBoolean("Cast"))
                 {
@@ -94,15 +94,9 @@ public class ItemSpaceFishingRod extends ItemFishingRod implements MorePlanetsIt
             }
             else
             {
-                if (!world.isRemote)
+                if (!world.isRemote && player.fishEntity == null && itemStack.hasTagCompound() && itemStack.getTagCompound().getBoolean("Cast"))
                 {
-                    if (player.fishEntity == null)
-                    {
-                        if (itemStack.hasTagCompound() && itemStack.getTagCompound().getBoolean("Cast"))
-                        {
-                            itemStack.getTagCompound().setBoolean("Cast", false);
-                        }
-                    }
+                    itemStack.getTagCompound().setBoolean("Cast", false);
                 }
             }
         }

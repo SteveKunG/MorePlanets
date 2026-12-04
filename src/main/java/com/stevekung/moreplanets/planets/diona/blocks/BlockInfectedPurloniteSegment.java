@@ -1,8 +1,5 @@
 package com.stevekung.moreplanets.planets.diona.blocks;
 
-import java.util.Locale;
-import java.util.Random;
-
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPItems;
@@ -12,7 +9,6 @@ import com.stevekung.moreplanets.utils.CompatibilityManagerMP;
 import com.stevekung.moreplanets.utils.blocks.BlockBaseMP;
 import com.stevekung.moreplanets.utils.blocks.MPBlockCategory;
 import com.stevekung.moreplanets.utils.itemblocks.ItemRarity;
-
 import net.minecraft.block.ITileEntityProvider;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.BlockFaceShape;
@@ -31,6 +27,9 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+
+import java.util.Locale;
+import java.util.Random;
 
 public class BlockInfectedPurloniteSegment extends BlockBaseMP implements ITileEntityProvider
 {
@@ -115,7 +114,7 @@ public class BlockInfectedPurloniteSegment extends BlockBaseMP implements ITileE
     @Override
     public Item getItemDropped(IBlockState state, Random rand, int fortune)
     {
-        return this.type != BlockType.INFECTED_PURLONITE_SEGMENT ? Item.getItemFromBlock(MPBlocks.INFECTED_PURLONITE_SEGMENT) : Item.getItemFromBlock(this);
+        return this.type == BlockType.INFECTED_PURLONITE_SEGMENT ? Item.getItemFromBlock(this) : Item.getItemFromBlock(MPBlocks.INFECTED_PURLONITE_SEGMENT);
     }
 
     @Override

@@ -1,22 +1,20 @@
 package com.stevekung.moreplanets.integration.jei.dark_energy_transform;
 
-import java.awt.*;
-import java.util.ArrayList;
-import java.util.HashMap;
-
 import com.stevekung.moreplanets.recipe.DarkEnergyRecipeData;
-
+import mezz.jei.api.ingredients.IIngredients;
+import mezz.jei.api.ingredients.VanillaTypes;
+import mezz.jei.api.recipe.IRecipeWrapper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.item.ItemStack;
 
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.ingredients.VanillaTypes;
-import mezz.jei.api.recipe.IRecipeWrapper;
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.Map;
 
 public class DarkEnergyTransformRecipeWrapper implements IRecipeWrapper
 {
-    private final HashMap<Integer, ItemStack> input;
+    private final Map<Integer, ItemStack> input;
     private final ItemStack output;
     private final int time;
 

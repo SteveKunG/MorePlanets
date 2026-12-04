@@ -1,9 +1,8 @@
 package com.stevekung.moreplanets.utils.world.gen;
 
-import java.util.List;
-import java.util.Random;
-import java.util.Set;
-
+import micdoodle8.mods.galacticraft.api.vector.BlockVec3;
+import micdoodle8.mods.galacticraft.core.perlin.generator.GradientNoise;
+import micdoodle8.mods.galacticraft.core.world.gen.EnumCraterSize;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFalling;
 import net.minecraft.block.BlockLiquid;
@@ -22,9 +21,9 @@ import net.minecraft.world.gen.IChunkGenerator;
 import net.minecraft.world.gen.NoiseGeneratorOctaves;
 import net.minecraft.world.gen.NoiseGeneratorPerlin;
 
-import micdoodle8.mods.galacticraft.api.vector.BlockVec3;
-import micdoodle8.mods.galacticraft.core.perlin.generator.GradientNoise;
-import micdoodle8.mods.galacticraft.core.world.gen.EnumCraterSize;
+import java.util.List;
+import java.util.Random;
+import java.util.Set;
 
 public abstract class ChunkGeneratorBaseMP implements IChunkGenerator
 {
@@ -175,7 +174,7 @@ public abstract class ChunkGeneratorBaseMP implements IChunkGenerator
                     {
                         if (this.getCraterChance() > 0)
                         {
-                            if (Math.abs(this.randFromPoint(cx * 16 + x, (cz * 16 + z) * 1000)) < this.noise4.evalNoise(x * 16 + x, cz * 16 + z) / this.getCraterChance())
+                            if (Math.abs(this.randFromPoint(cx * 16 + x, (cz * 16 + z) * 1000)) < this.noise4.evalNoise(x * 16d + x, cz * 16d + z) / this.getCraterChance())
                             {
                                 Random random = new Random(cx * 16L + x + (cz * 16L + z) * 5000);
                                 EnumCraterSize cSize = EnumCraterSize.sizeArray[random.nextInt(EnumCraterSize.sizeArray.length)];
@@ -265,9 +264,9 @@ public abstract class ChunkGeneratorBaseMP implements IChunkGenerator
         {
             for (int z = 0; z < 16; z++)
             {
-                double d = this.noise1.evalNoise(x + chunkX * 16, z + chunkZ * 16) * 8;
-                double d2 = this.noise2.evalNoise(x + chunkX * 16, z + chunkZ * 16) * 24;
-                double d3 = this.noise3.evalNoise(x + chunkX * 16, z + chunkZ * 16) - 0.1;
+                double d = this.noise1.evalNoise(x + chunkX * 16d, z + chunkZ * 16d) * 8;
+                double d2 = this.noise2.evalNoise(x + chunkX * 16d, z + chunkZ * 16d) * 24;
+                double d3 = this.noise3.evalNoise(x + chunkX * 16d, z + chunkZ * 16d) - 0.1;
                 d3 *= 4;
 
                 double yDev;
@@ -302,8 +301,8 @@ public abstract class ChunkGeneratorBaseMP implements IChunkGenerator
         {
             for (int z = 0; z < 16; z++)
             {
-                double xDev = craterX - (chunkX + x);
-                double zDev = craterZ - (chunkZ + z);
+                double xDev = (double) craterX - (chunkX + x);
+                double zDev = (double) craterZ - (chunkZ + z);
 
                 if (xDev * xDev + zDev * zDev < size * size)
                 {

@@ -166,13 +166,11 @@ public class EntityCheeseFloater extends EntityMob implements IEntityBreathable
             {
                 Entity entity = damageSource.getTrueSource();
 
-                if (this.getPassengers().contains(entity) && this.getRidingEntity() != entity)
+                if (this.getPassengers().contains(entity) && this.getRidingEntity() != entity && entity != this)
                 {
-                    if (entity != this)
-                    {
-                        this.setRevengeTarget((EntityLivingBase)entity);
-                    }
+                    this.setRevengeTarget((EntityLivingBase)entity);
                 }
+
                 return true;
             }
             else

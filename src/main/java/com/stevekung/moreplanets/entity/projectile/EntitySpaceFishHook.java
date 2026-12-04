@@ -1,11 +1,11 @@
 package com.stevekung.moreplanets.entity.projectile;
 
-import java.util.List;
-
 import com.stevekung.moreplanets.init.MPLootTables;
 import com.stevekung.moreplanets.items.ItemSpaceFishingRod;
 import com.stevekung.moreplanets.utils.blocks.IFishableLiquidBlock;
-
+import io.netty.buffer.ByteBuf;
+import micdoodle8.mods.galacticraft.api.world.IGalacticraftWorldProvider;
+import micdoodle8.mods.galacticraft.core.TransformerHooks;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.material.Material;
@@ -37,15 +37,15 @@ import net.minecraftforge.fml.common.registry.IThrowableEntity;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import io.netty.buffer.ByteBuf;
-import micdoodle8.mods.galacticraft.api.world.IGalacticraftWorldProvider;
-import micdoodle8.mods.galacticraft.core.TransformerHooks;
+import javax.annotation.Nullable;
+import java.util.List;
 
 public class EntitySpaceFishHook extends EntityFishHook implements IEntityAdditionalSpawnData, IThrowableEntity
 {
     private static final DataParameter<Integer> DATA_HOOKED_ENTITY = EntityDataManager.createKey(EntitySpaceFishHook.class, DataSerializers.VARINT);
     private boolean inGround;
     private int ticksInGround = 0;
+    @Nullable
     private EntityPlayer angler;
     private int ticksInAir;
     private int ticksCatchable;
@@ -565,6 +565,7 @@ public class EntitySpaceFishHook extends EntityFishHook implements IEntityAdditi
     }
 
     @Override
+    @Nullable
     public EntityPlayer getAngler()
     {
         return this.angler;

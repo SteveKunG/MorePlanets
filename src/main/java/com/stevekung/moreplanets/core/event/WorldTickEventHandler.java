@@ -154,12 +154,12 @@ public class WorldTickEventHandler
             return;
         }
 
-        WorldTickEventHandler.survivalPlanetData = (WorldDataSurvivalPlanet)world.loadData(WorldDataSurvivalPlanet.class, WorldDataSurvivalPlanet.saveDataID);
+        WorldTickEventHandler.survivalPlanetData = (WorldDataSurvivalPlanet)world.loadData(WorldDataSurvivalPlanet.class, WorldDataSurvivalPlanet.SAVE_DATA_ID);
 
         if (WorldTickEventHandler.survivalPlanetData == null)
         {
-            WorldTickEventHandler.survivalPlanetData = new WorldDataSurvivalPlanet(WorldDataSurvivalPlanet.saveDataID);
-            world.setData(WorldDataSurvivalPlanet.saveDataID, WorldTickEventHandler.survivalPlanetData);
+            WorldTickEventHandler.survivalPlanetData = new WorldDataSurvivalPlanet(WorldDataSurvivalPlanet.SAVE_DATA_ID);
+            world.setData(WorldDataSurvivalPlanet.SAVE_DATA_ID, WorldTickEventHandler.survivalPlanetData);
         }
     }
 }

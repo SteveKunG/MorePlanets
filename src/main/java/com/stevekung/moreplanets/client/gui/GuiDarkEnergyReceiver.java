@@ -1,17 +1,18 @@
 package com.stevekung.moreplanets.client.gui;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.core.event.ClientEventHandler;
 import com.stevekung.moreplanets.inventory.ContainerDarkEnergyReceiver;
 import com.stevekung.moreplanets.tileentity.TileEntityDarkEnergyReceiver;
 import com.stevekung.moreplanets.utils.client.gui.GuiContainerMP;
 import com.stevekung.moreplanets.utils.client.gui.GuiElementInfoRegionMP;
-
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+import micdoodle8.mods.galacticraft.core.client.gui.element.GuiElementCheckbox;
+import micdoodle8.mods.galacticraft.core.client.gui.element.GuiElementCheckbox.ICheckBoxCallback;
+import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
+import micdoodle8.mods.galacticraft.core.network.PacketSimple;
+import micdoodle8.mods.galacticraft.core.network.PacketSimple.EnumSimplePacket;
+import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.renderer.GlStateManager;
@@ -22,13 +23,10 @@ import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.core.GalacticraftCore;
-import micdoodle8.mods.galacticraft.core.client.gui.element.GuiElementCheckbox;
-import micdoodle8.mods.galacticraft.core.client.gui.element.GuiElementCheckbox.ICheckBoxCallback;
-import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
-import micdoodle8.mods.galacticraft.core.network.PacketSimple;
-import micdoodle8.mods.galacticraft.core.network.PacketSimple.EnumSimplePacket;
-import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 @SideOnly(Side.CLIENT)
 public class GuiDarkEnergyReceiver extends GuiContainerMP implements ICheckBoxCallback
@@ -70,7 +68,7 @@ public class GuiDarkEnergyReceiver extends GuiContainerMP implements ICheckBoxCa
 
         this.electricInfoRegion = new GuiElementInfoRegionMP(x + 107, y + 31, 56, 9, new ArrayList<>(), this.width, this);
         this.infoRegions.add(this.electricInfoRegion);
-        this.buttonList.add(this.buttonEnable = new GuiButton(0, this.width / 2 - 36, this.height / 2 - 19, 72, 20, !this.tile.getDisabled(0) ? LangUtils.translate("gui.button.disable.name") : LangUtils.translate("gui.button.enable.name")));
+        this.buttonList.add(this.buttonEnable = new GuiButton(0, this.width / 2 - 36, this.height / 2 - 19, 72, 20, this.tile.getDisabled(0) ? LangUtils.translate("gui.button.enable.name") : LangUtils.translate("gui.button.disable.name")));
         this.buttonEnable.enabled = this.tile.disableCooldown == 0 && !this.tile.successful;
         this.checkboxRender = new GuiElementCheckbox(1, this, x + 155, y + 87, "");
         this.checkboxRender.visible = !this.tile.successful && !this.tile.activated;
@@ -81,7 +79,7 @@ public class GuiDarkEnergyReceiver extends GuiContainerMP implements ICheckBoxCa
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY)
     {
         this.buttonEnable.enabled = this.tile.disableCooldown == 0 && !this.tile.successful;
-        this.buttonEnable.displayString = !this.tile.getDisabled(0) ? LangUtils.translate("gui.button.disable.name") : LangUtils.translate("gui.button.enable.name");
+        this.buttonEnable.displayString = this.tile.getDisabled(0) ? LangUtils.translate("gui.button.enable.name") : LangUtils.translate("gui.button.disable.name");
         this.fontRenderer.drawString(this.tile.getName(), 8, 10, 4210752);
         this.drawCenteredString(this.fontRenderer, LangUtils.translate("gui.message.status.name") + ": " + this.tile.getGUIStatus(), this.xSize / 2, 50, 4210752);
         this.drawCenteredString(this.fontRenderer, LangUtils.translate("gui.status.machine_status.name") + ": " + this.getStatus(), this.xSize / 2, 60, 4210752);

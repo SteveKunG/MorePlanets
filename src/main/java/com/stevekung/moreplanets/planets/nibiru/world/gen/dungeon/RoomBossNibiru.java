@@ -1,11 +1,9 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.dungeon;
 
-import java.util.Random;
-
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.planets.nibiru.tileentity.TileEntityNibiruDungeonSpawner;
 import com.stevekung.moreplanets.utils.world.gen.dungeon.DungeonConfigurationMP;
-
+import micdoodle8.mods.galacticraft.api.vector.Vector3;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumFacing;
@@ -14,7 +12,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.template.TemplateManager;
 
-import micdoodle8.mods.galacticraft.api.vector.Vector3;
+import java.util.Random;
 
 public class RoomBossNibiru extends SizedPieceNibiru
 {
@@ -22,7 +20,7 @@ public class RoomBossNibiru extends SizedPieceNibiru
 
     public RoomBossNibiru() {}
 
-    public RoomBossNibiru(DungeonConfigurationMP configuration, Random rand, int blockPosX, int blockPosZ, int sizeX, int sizeY, int sizeZ, EnumFacing entranceDir)
+    public RoomBossNibiru(DungeonConfigurationMP configuration, int blockPosX, int blockPosZ, int sizeX, int sizeY, int sizeZ, EnumFacing entranceDir)
     {
         super(configuration, sizeX, sizeY, sizeZ, entranceDir.getOpposite());
         this.setCoordBaseMode(EnumFacing.SOUTH);
@@ -33,9 +31,9 @@ public class RoomBossNibiru extends SizedPieceNibiru
         this.boundingBox = new StructureBoundingBox(blockPosX, yPos, blockPosZ, blockPosX + this.sizeX, yPos + this.sizeY, blockPosZ + this.sizeZ);
     }
 
-    public RoomBossNibiru(DungeonConfigurationMP configuration, Random rand, int blockPosX, int blockPosZ, EnumFacing entranceDir)
+    public RoomBossNibiru(DungeonConfigurationMP configuration, int blockPosX, int blockPosZ, EnumFacing entranceDir)
     {
-        this(configuration, rand, blockPosX, blockPosZ, 24, 11, 24, entranceDir);
+        this(configuration, blockPosX, blockPosZ, 24, 11, 24, entranceDir);
     }
 
     @Override
@@ -58,11 +56,7 @@ public class RoomBossNibiru extends SizedPieceNibiru
 
                             if (i > start && i <= end && j < 3 && j > 0)
                             {
-                                if (this.getDirection() == EnumFacing.SOUTH && k == 0)
-                                {
-                                    placeBlock = false;
-                                }
-                                else if (this.getDirection() == EnumFacing.NORTH && k == this.sizeZ)
+                                if (this.getDirection() == EnumFacing.SOUTH && k == 0 || this.getDirection() == EnumFacing.NORTH && k == this.sizeZ)
                                 {
                                     placeBlock = false;
                                 }
@@ -75,11 +69,7 @@ public class RoomBossNibiru extends SizedPieceNibiru
 
                             if (k > start && k <= end && j < 3 && j > 0)
                             {
-                                if (this.getDirection() == EnumFacing.EAST && i == 0)
-                                {
-                                    placeBlock = false;
-                                }
-                                else if (this.getDirection() == EnumFacing.WEST && i == this.sizeX)
+                                if (this.getDirection() == EnumFacing.EAST && i == 0 || this.getDirection() == EnumFacing.WEST && i == this.sizeX)
                                 {
                                     placeBlock = false;
                                 }

@@ -1,13 +1,12 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.dungeon;
 
-import java.util.Random;
-
 import com.stevekung.moreplanets.utils.world.gen.dungeon.DungeonConfigurationMP;
-
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.template.TemplateManager;
+
+import java.util.Random;
 
 public abstract class DirectionalPieceNibiru extends PieceNibiru
 {
@@ -72,7 +71,7 @@ public abstract class DirectionalPieceNibiru extends PieceNibiru
         {
             return null;
         }
-        return new CorridorNibiru(this.configuration, rand, blockX, blockZ, sizeX, small ? 3 : this.configuration.getHallwayHeight(), sizeZ, randomDir);
+        return new CorridorNibiru(this.configuration, blockX, blockZ, sizeX, small ? 3 : this.configuration.getHallwayHeight(), sizeZ, randomDir);
     }
 
     public EnumFacing getDirection()

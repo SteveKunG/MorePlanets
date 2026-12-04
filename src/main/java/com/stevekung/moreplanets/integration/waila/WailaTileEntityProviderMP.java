@@ -1,8 +1,5 @@
 package com.stevekung.moreplanets.integration.waila;
 
-import java.util.List;
-import java.util.UUID;
-
 import com.stevekung.lib.utils.CommonUtils;
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.lib.utils.client.ClientUtils;
@@ -17,7 +14,9 @@ import com.stevekung.moreplanets.tileentity.*;
 import com.stevekung.moreplanets.utils.IDescription;
 import com.stevekung.moreplanets.utils.LoggerMP;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityEnergyStorageClusterMP;
-
+import mcp.mobius.waila.api.*;
+import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
+import micdoodle8.mods.galacticraft.core.util.WorldUtil;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
@@ -28,9 +27,8 @@ import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.Constants;
 
-import mcp.mobius.waila.api.*;
-import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
-import micdoodle8.mods.galacticraft.core.util.WorldUtil;
+import java.util.List;
+import java.util.UUID;
 
 @WailaPlugin
 public class WailaTileEntityProviderMP implements IWailaDataProvider, IWailaPlugin
@@ -194,7 +192,7 @@ public class WailaTileEntityProviderMP implements IWailaDataProvider, IWailaPlug
         {
             int generateWatts = nbt.getInteger("GenerateWatts");
             int fuel = nbt.getInteger("DarkEnergyFuel");
-            tooltip.add(LangUtils.translate("gui.message.generating.name") + ": " + (generateWatts > 0 ? EnergyDisplayHelper.getEnergyDisplayS(generateWatts) + "/t" : LangUtils.translate("gui.status.not_generating.name")));
+            tooltip.add(LangUtils.translate("gui.message.generating.name") + ": " + (generateWatts > 0 ? EnergyDisplayHelper.getEnergyDisplayS((float) generateWatts) + "/t" : LangUtils.translate("gui.status.not_generating.name")));
             tooltip.add(LangUtils.translate("gui.status.dark_energy_fuel.name") + ": " + (fuel > 0 ? fuel * 100 / 1000 + "%" : TextFormatting.GOLD + LangUtils.translate("gui.status.empty.name")));
         }
         if (tile instanceof TileEntitySpaceWarpPadFull)

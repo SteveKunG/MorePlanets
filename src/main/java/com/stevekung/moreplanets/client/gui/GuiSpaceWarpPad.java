@@ -1,16 +1,15 @@
 package com.stevekung.moreplanets.client.gui;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.inventory.ContainerSpaceWarpPad;
 import com.stevekung.moreplanets.tileentity.TileEntitySpaceWarpPadFull;
 import com.stevekung.moreplanets.utils.client.gui.GuiContainerMP;
 import com.stevekung.moreplanets.utils.client.gui.GuiElementInfoRegionMP;
-
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
+import micdoodle8.mods.galacticraft.core.network.PacketSimple;
+import micdoodle8.mods.galacticraft.core.network.PacketSimple.EnumSimplePacket;
+import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -20,11 +19,10 @@ import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.core.GalacticraftCore;
-import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
-import micdoodle8.mods.galacticraft.core.network.PacketSimple;
-import micdoodle8.mods.galacticraft.core.network.PacketSimple.EnumSimplePacket;
-import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 @SideOnly(Side.CLIENT)
 public class GuiSpaceWarpPad extends GuiContainerMP
@@ -59,7 +57,7 @@ public class GuiSpaceWarpPad extends GuiContainerMP
         this.electricInfoRegion = new GuiElementInfoRegionMP(x + 7, y + 23, 9, 57, null, this.width, this);
         this.infoRegions.add(new GuiElementInfoRegionMP(x + 21, y + 71, 18, 18, Arrays.asList(LangUtils.translate("gui.battery_slot.desc.0"), LangUtils.translate("gui.battery_slot.desc.1")), this.width, this));
         this.infoRegions.add(this.electricInfoRegion);
-        this.buttonList.add(this.buttonEnable = new GuiButton(0, this.width / 2 - 45, this.height / 2 - 16, 72, 20, !this.tile.getDisabled(0) ? LangUtils.translate("gui.button.disable.name") : LangUtils.translate("gui.button.enable.name")));
+        this.buttonList.add(this.buttonEnable = new GuiButton(0, this.width / 2 - 45, this.height / 2 - 16, 72, 20, this.tile.getDisabled(0) ? LangUtils.translate("gui.button.enable.name") : LangUtils.translate("gui.button.disable.name")));
     }
 
     @Override
@@ -69,7 +67,7 @@ public class GuiSpaceWarpPad extends GuiContainerMP
         String name = TextFormatting.RED + LangUtils.translate("gui.status.unknown.name");
         String dest = TextFormatting.RED + LangUtils.translate("gui.status.unknown.name");
         this.buttonEnable.enabled = this.tile.disableCooldown == 0;
-        this.buttonEnable.displayString = !this.tile.getDisabled(0) ? LangUtils.translate("gui.button.disable.name") : LangUtils.translate("gui.button.enable.name");
+        this.buttonEnable.displayString = this.tile.getDisabled(0) ? LangUtils.translate("gui.button.enable.name") : LangUtils.translate("gui.button.disable.name");
         this.fontRenderer.drawString(this.tile.getName(), 8, 10, 4210752);
         this.fontRenderer.drawSplitString(LangUtils.translate("gui.message.status.name") + ": " + this.tile.getGUIStatus(), 46, 56, 120, 2536735);
         this.fontRenderer.drawString(LangUtils.translate("container.inventory"), 8, this.ySize - 90 + 2, 4210752);

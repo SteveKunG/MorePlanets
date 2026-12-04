@@ -1,11 +1,8 @@
 package com.stevekung.moreplanets.planets.nibiru.client.sky;
 
-import java.util.Random;
-
 import com.stevekung.lib.client.event.ClientEventHandler;
 import com.stevekung.lib.utils.client.GLConstants;
 import com.stevekung.moreplanets.init.MPBiomes;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.client.renderer.BufferBuilder;
@@ -19,6 +16,8 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.client.IRenderHandler;
+
+import java.util.Random;
 
 public class WeatherRendererNibiru extends IRenderHandler
 {
@@ -36,8 +35,8 @@ public class WeatherRendererNibiru extends IRenderHandler
         {
             for (int j = 0; j < 32; ++j)
             {
-                float f = j - 16;
-                float f1 = i - 16;
+                float f = j - 16f;
+                float f1 = i - 16f;
                 float f2 = MathHelper.sqrt(f * f + f1 * f1);
                 this.rainXCoords[i << 5 | j] = -f1 / f2;
                 this.rainYCoords[i << 5 | j] = f / f2;

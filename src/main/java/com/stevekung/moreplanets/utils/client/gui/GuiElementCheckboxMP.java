@@ -16,8 +16,7 @@ import micdoodle8.mods.galacticraft.core.client.gui.element.GuiElementCheckbox;
 @SideOnly(Side.CLIENT)
 public class GuiElementCheckboxMP extends GuiElementCheckbox
 {
-    private static final ResourceLocation texture = new ResourceLocation("moreplanets:textures/gui/gadget.png");
-    public Boolean isSelected;
+    private static final ResourceLocation TEXTURE = new ResourceLocation("moreplanets:textures/gui/gadget.png");
     private final ICheckBoxCallback parentGui;
     private final int textColor;
     private final int texWidth;
@@ -62,7 +61,7 @@ public class GuiElementCheckboxMP extends GuiElementCheckbox
         }
         if (this.visible)
         {
-            mc.getTextureManager().bindTexture(GuiElementCheckboxMP.texture);
+            mc.getTextureManager().bindTexture(GuiElementCheckboxMP.TEXTURE);
             GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
             this.hovered = mouseX >= this.x && mouseY >= this.y && mouseX < this.x + this.width && mouseY < this.y + this.height;
             this.drawTexturedModalRect(this.x, this.y, this.hovered ? this.texX + this.texWidth : this.texX, this.hovered ? this.shiftOnHover ? this.texY + this.texHeight : this.texY : this.texY, this.width, this.height);

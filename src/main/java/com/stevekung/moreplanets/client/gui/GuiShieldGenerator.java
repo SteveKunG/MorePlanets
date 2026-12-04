@@ -1,7 +1,5 @@
 package com.stevekung.moreplanets.client.gui;
 
-import java.util.*;
-
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.lib.utils.NumberUtils;
 import com.stevekung.moreplanets.inventory.ContainerShieldGenerator;
@@ -10,7 +8,11 @@ import com.stevekung.moreplanets.network.PacketSimpleMP.EnumSimplePacketMP;
 import com.stevekung.moreplanets.tileentity.TileEntityShieldGenerator;
 import com.stevekung.moreplanets.utils.client.gui.GuiContainerMP;
 import com.stevekung.moreplanets.utils.client.gui.GuiElementInfoRegionMP;
-
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
+import micdoodle8.mods.galacticraft.core.network.PacketSimple;
+import micdoodle8.mods.galacticraft.core.network.PacketSimple.EnumSimplePacket;
+import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -19,11 +21,7 @@ import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.core.GalacticraftCore;
-import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
-import micdoodle8.mods.galacticraft.core.network.PacketSimple;
-import micdoodle8.mods.galacticraft.core.network.PacketSimple.EnumSimplePacket;
-import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
+import java.util.*;
 
 @SideOnly(Side.CLIENT)
 public class GuiShieldGenerator extends GuiContainerMP
@@ -71,7 +69,7 @@ public class GuiShieldGenerator extends GuiContainerMP
         electricityDesc.add(TextFormatting.YELLOW + LangUtils.translate("gui.energy_storage.desc.1") + (int) Math.floor(this.tile.getEnergyStoredGC()) + " / " + (int) Math.floor(this.tile.getMaxEnergyStoredGC()));
         this.electricInfoRegion = new GuiElementInfoRegionMP(x + 156, y + 21, 8, 43, electricityDesc, this.width, this);
         this.infoRegions.add(this.electricInfoRegion);
-        this.buttonList.add(this.buttonEnable = new GuiButton(0, this.width / 2 - 76, this.height / 2 - 6, 72, 20, !this.tile.getDisabled(0) ? LangUtils.translate("gui.button.disable.name") : LangUtils.translate("gui.button.enable.name")));
+        this.buttonList.add(this.buttonEnable = new GuiButton(0, this.width / 2 - 76, this.height / 2 - 6, 72, 20, this.tile.getDisabled(0) ? LangUtils.translate("gui.button.enable.name") : LangUtils.translate("gui.button.disable.name")));
         this.buttonList.add(new GuiButton(1, this.width / 2 + 4, this.height / 2 - 6, 72, 20, LangUtils.translate("gui.button.config.name")));
     }
 
@@ -79,7 +77,7 @@ public class GuiShieldGenerator extends GuiContainerMP
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY)
     {
         this.buttonEnable.enabled = this.tile.disableCooldown == 0;
-        this.buttonEnable.displayString = !this.tile.getDisabled(0) ? LangUtils.translate("gui.button.disable.name") : LangUtils.translate("gui.button.enable.name");
+        this.buttonEnable.displayString = this.tile.getDisabled(0) ? LangUtils.translate("gui.button.enable.name") : LangUtils.translate("gui.button.disable.name");
 
         String owner = "";
 

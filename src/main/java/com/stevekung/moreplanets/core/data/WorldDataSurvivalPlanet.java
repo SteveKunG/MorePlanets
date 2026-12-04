@@ -5,7 +5,7 @@ import net.minecraft.world.storage.WorldSavedData;
 
 public class WorldDataSurvivalPlanet extends WorldSavedData
 {
-    public static final String saveDataID = "SurvivalPlanetData";
+    public static final String SAVE_DATA_ID = "SurvivalPlanetData";
     public boolean hasSurvivalPlanetData;
     public boolean disableMessage;
     public String survivalPlanetName = "";

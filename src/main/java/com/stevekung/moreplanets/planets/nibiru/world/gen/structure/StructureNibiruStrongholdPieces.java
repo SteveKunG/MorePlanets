@@ -1,9 +1,5 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.structure;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-
 import com.stevekung.lib.utils.BlockStateProperty;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPLootTables;
@@ -14,7 +10,6 @@ import com.stevekung.moreplanets.planets.nibiru.tileentity.TileEntityJuicerEgg;
 import com.stevekung.moreplanets.planets.nibiru.tileentity.TileEntityNuclearWasteTank;
 import com.stevekung.moreplanets.tileentity.TileEntityDummy;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityChestMP;
-
 import net.minecraft.block.*;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
@@ -33,11 +28,13 @@ import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.template.TemplateManager;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 public class StructureNibiruStrongholdPieces
 {
-    private static final PieceWeight[] PIECE_WEIGHTS = new PieceWeight[]
-            {
+    private static final PieceWeight[] PIECE_WEIGHTS = {
                     new PieceWeight(Straight.class, 40, 0), new PieceWeight(Prison.class, 5, 5), new PieceWeight(LeftTurn.class, 20, 0), new PieceWeight(RightTurn.class, 20, 0), new PieceWeight(RoomCrossing.class, 10, 6), new PieceWeight(StairsStraight.class, 5, 5), new PieceWeight(Stairs.class, 5, 5), new PieceWeight(Crossing.class, 5, 4), new PieceWeight(ChestCorridor.class, 5, 4), new PieceWeight(Library.class, 10, 2)
                     {
                         @Override
@@ -98,7 +95,7 @@ public class StructureNibiruStrongholdPieces
             {
                 flag = true;
             }
-            totalWeight += pieceweight.pieceWeight;
+            totalWeight += pieceweight.weight;
         }
         return flag;
     }
@@ -182,7 +179,7 @@ public class StructureNibiruStrongholdPieces
 
                 for (PieceWeight pieceweight : structurePieceList)
                 {
-                    i -= pieceweight.pieceWeight;
+                    i -= pieceweight.weight;
 
                     if (i < 0)
                     {
@@ -751,14 +748,14 @@ public class StructureNibiruStrongholdPieces
     public static class PieceWeight
     {
         public final Class<? extends Stronghold> pieceClass;
-        public final int pieceWeight;
+        public final int weight;
         public int instancesSpawned;
         public final int instancesLimit;
 
-        public PieceWeight(Class<? extends Stronghold> pieceClass, int pieceWeight, int instancesLimit)
+        public PieceWeight(Class<? extends Stronghold> pieceClass, int weight, int instancesLimit)
         {
             this.pieceClass = pieceClass;
-            this.pieceWeight = pieceWeight;
+            this.weight = weight;
             this.instancesLimit = instancesLimit;
         }
 
@@ -812,8 +809,8 @@ public class StructureNibiruStrongholdPieces
             }
             else
             {
-                this.createJuicerEgg(3, 1, 1, world, rand, box);
-                this.createJuicerEgg(7, 1, 1, world, rand, box);
+                this.createJuicerEgg(3, 1, 1, world, box);
+                this.createJuicerEgg(7, 1, 1, world, box);
                 this.fillWithRandomizedBlocks(world, box, 1, 1, 1, 2, 1, 4, false, rand, STRONGHOLD_STONES);
                 this.fillWithRandomizedBlocks(world, box, 8, 1, 1, 9, 1, 4, false, rand, STRONGHOLD_STONES);
                 this.fillWithBlocks(world, box, 1, 1, 1, 1, 1, 3, MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState(), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState(), false);
@@ -1058,14 +1055,14 @@ public class StructureNibiruStrongholdPieces
                     this.setBlockState(world, MPBlocks.INFECTED_TORCH.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.EAST), 6, 3, 5, box);
                     this.setBlockState(world, MPBlocks.INFECTED_TORCH.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.SOUTH), 5, 3, 4, box);
                     this.setBlockState(world, MPBlocks.INFECTED_TORCH.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.NORTH), 5, 3, 6, box);
-                    this.createJuicerEgg(4, 1, 4, world, rand, box);
-                    this.createJuicerEgg(4, 1, 5, world, rand, box);
-                    this.createJuicerEgg(4, 1, 6, world, rand, box);
-                    this.createJuicerEgg(6, 1, 4, world, rand, box);
-                    this.createJuicerEgg(6, 1, 5, world, rand, box);
-                    this.createJuicerEgg(6, 1, 6, world, rand, box);
-                    this.createJuicerEgg(5, 1, 4, world, rand, box);
-                    this.createJuicerEgg(5, 1, 6, world, rand, box);
+                    this.createJuicerEgg(4, 1, 4, world, box);
+                    this.createJuicerEgg(4, 1, 5, world, box);
+                    this.createJuicerEgg(4, 1, 6, world, box);
+                    this.createJuicerEgg(6, 1, 4, world, box);
+                    this.createJuicerEgg(6, 1, 5, world, box);
+                    this.createJuicerEgg(6, 1, 6, world, box);
+                    this.createJuicerEgg(5, 1, 4, world, box);
+                    this.createJuicerEgg(5, 1, 6, world, box);
                     break;
                 case 1:
                     for (int i1 = 0; i1 < 5; ++i1)
@@ -1623,7 +1620,7 @@ public class StructureNibiruStrongholdPieces
             }
         }
 
-        protected void createJuicerEgg(int x, int y, int z, World world, Random rand, StructureBoundingBox box)
+        protected void createJuicerEgg(int x, int y, int z, World world, StructureBoundingBox box)
         {
             BlockPos pos = new BlockPos(this.getXWithOffset(x, z), this.getYWithOffset(y), this.getZWithOffset(x, z));
 

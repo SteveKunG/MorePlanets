@@ -37,7 +37,7 @@ public class BlockDoorMP extends BlockDoor
     @Override
     public Item getItemDropped(IBlockState state, Random rand, int fortune)
     {
-        if (!(state.getValue(HALF) == BlockDoor.EnumDoorHalf.UPPER))
+        if (state.getValue(HALF) != BlockDoor.EnumDoorHalf.UPPER)
         {
             return this.doorItem;
         }

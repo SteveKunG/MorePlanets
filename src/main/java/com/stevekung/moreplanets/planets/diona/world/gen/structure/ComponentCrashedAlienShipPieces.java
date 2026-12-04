@@ -1,8 +1,5 @@
 package com.stevekung.moreplanets.planets.diona.world.gen.structure;
 
-import java.util.Map;
-import java.util.Random;
-
 import com.stevekung.lib.utils.enums.CachedEnum;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPLootTables;
@@ -11,7 +8,15 @@ import com.stevekung.moreplanets.tileentity.TileEntityAlienChest;
 import com.stevekung.moreplanets.tileentity.TileEntityAlienDefenderBeacon;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityChestMP;
 import com.stevekung.moreplanets.utils.world.gen.feature.ElectricFireBlockProcessor;
-
+import micdoodle8.mods.galacticraft.core.GCBlocks;
+import micdoodle8.mods.galacticraft.core.blocks.BlockBrightLamp;
+import micdoodle8.mods.galacticraft.core.blocks.BlockMachineBase;
+import micdoodle8.mods.galacticraft.core.blocks.BlockMachineTiered;
+import micdoodle8.mods.galacticraft.core.blocks.BlockScreen;
+import micdoodle8.mods.galacticraft.core.tile.TileEntityAirLockController;
+import micdoodle8.mods.galacticraft.core.tile.TileEntityEnergyStorageModule;
+import micdoodle8.mods.galacticraft.core.tile.TileEntityFallenMeteor;
+import micdoodle8.mods.galacticraft.core.tile.TileEntityScreen;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.MinecraftServer;
@@ -27,15 +32,8 @@ import net.minecraft.world.gen.structure.template.PlacementSettings;
 import net.minecraft.world.gen.structure.template.Template;
 import net.minecraft.world.gen.structure.template.TemplateManager;
 
-import micdoodle8.mods.galacticraft.core.GCBlocks;
-import micdoodle8.mods.galacticraft.core.blocks.BlockBrightLamp;
-import micdoodle8.mods.galacticraft.core.blocks.BlockMachineBase;
-import micdoodle8.mods.galacticraft.core.blocks.BlockMachineTiered;
-import micdoodle8.mods.galacticraft.core.blocks.BlockScreen;
-import micdoodle8.mods.galacticraft.core.tile.TileEntityAirLockController;
-import micdoodle8.mods.galacticraft.core.tile.TileEntityEnergyStorageModule;
-import micdoodle8.mods.galacticraft.core.tile.TileEntityFallenMeteor;
-import micdoodle8.mods.galacticraft.core.tile.TileEntityScreen;
+import java.util.Map;
+import java.util.Random;
 
 public class ComponentCrashedAlienShipPieces extends StructureComponent
 {
@@ -246,7 +244,7 @@ public class ComponentCrashedAlienShipPieces extends StructureComponent
 
                 if (tile instanceof TileEntityEnergyStorageModule)
                 {
-                    ((TileEntityEnergyStorageModule)tile).storage.setEnergyStored(100000 + rand.nextInt(500000));
+                    ((TileEntityEnergyStorageModule)tile).storage.setEnergyStored(100000f + rand.nextInt(500000));
                 }
             }
             else if ("arclamp_west".equals(dataName))

@@ -11,7 +11,7 @@ public class RoomEmptyMP extends SizedPieceMP
 {
     public RoomEmptyMP() {}
 
-    public RoomEmptyMP(DungeonConfigurationMP configuration, Random rand, int blockPosX, int blockPosZ, int sizeX, int sizeY, int sizeZ, EnumFacing entranceDir)
+    public RoomEmptyMP(DungeonConfigurationMP configuration, int blockPosX, int blockPosZ, int sizeX, int sizeY, int sizeZ, EnumFacing entranceDir)
     {
         super(configuration, sizeX, sizeY, sizeZ, entranceDir.getOpposite());
         this.setCoordBaseMode(EnumFacing.SOUTH);
@@ -42,11 +42,7 @@ public class RoomEmptyMP extends SizedPieceMP
 
                             if (i > start && i <= end && j < this.configuration.getHallwayHeight() && j > 0)
                             {
-                                if (this.getDirection() == EnumFacing.SOUTH && k == 0)
-                                {
-                                    placeBlock = false;
-                                }
-                                else if (this.getDirection() == EnumFacing.NORTH && k == this.sizeZ)
+                                if (this.getDirection() == EnumFacing.SOUTH && k == 0 || this.getDirection() == EnumFacing.NORTH && k == this.sizeZ)
                                 {
                                     placeBlock = false;
                                 }
@@ -59,11 +55,7 @@ public class RoomEmptyMP extends SizedPieceMP
 
                             if (k > start && k <= end && j < this.configuration.getHallwayHeight() && j > 0)
                             {
-                                if (this.getDirection() == EnumFacing.EAST && i == 0)
-                                {
-                                    placeBlock = false;
-                                }
-                                else if (this.getDirection() == EnumFacing.WEST && i == this.sizeX)
+                                if (this.getDirection() == EnumFacing.EAST && i == 0 || this.getDirection() == EnumFacing.WEST && i == this.sizeX)
                                 {
                                     placeBlock = false;
                                 }

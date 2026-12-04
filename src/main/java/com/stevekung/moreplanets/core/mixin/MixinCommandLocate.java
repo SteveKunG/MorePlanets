@@ -1,20 +1,19 @@
 package com.stevekung.moreplanets.core.mixin;
 
-import java.util.Arrays;
-
+import net.minecraft.command.CommandLocate;
 import org.apache.commons.lang3.ArrayUtils;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-import net.minecraft.command.CommandLocate;
+import java.util.Arrays;
 
 @Mixin(CommandLocate.class)
 public class MixinCommandLocate
 {
     @Unique
-    private static final String[] MORE_PLANETS_STRUCTURES = new String[] { "CrashedAlienShip", "AbandonedSatellite", "DionaMineshaft", "CheeseSporeHut", "NibiruDungeon", "NibiruVillage", "NibiruStronghold", "NibiruPyramid", "NibiruOceanMonument", "NibiruMineshaft", "NibiruJungleTemple", "NibiruIgloo", "RongHouse" };
+    private static final String[] MORE_PLANETS_STRUCTURES = { "CrashedAlienShip", "AbandonedSatellite", "DionaMineshaft", "CheeseSporeHut", "NibiruDungeon", "NibiruVillage", "NibiruStronghold", "NibiruPyramid", "NibiruOceanMonument", "NibiruMineshaft", "NibiruJungleTemple", "NibiruIgloo", "RongHouse" };
 
     @ModifyArg(
             method = "getTabCompletions",

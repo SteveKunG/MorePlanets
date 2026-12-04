@@ -62,7 +62,7 @@ public class CompatibilityManagerMP
         }
     }
 
-    @SuppressWarnings({ "unchecked", "rawtypes", "JavaReflectionInvocation" })
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     public static void registerAsmodeusCoreCompatibility()
     {
         if (isAsmodeusCoreLoaded)

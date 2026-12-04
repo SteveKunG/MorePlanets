@@ -27,7 +27,9 @@ public class RenderLaserBullet extends Render<EntityLaserBullet>
     {
         float lightMapSaveX = OpenGlHelper.lastBrightnessX;
         float lightMapSaveY = OpenGlHelper.lastBrightnessY;
-        float red = 0.0F, green = 0.0F, blue = 0.0F;
+        float red = 0.0F;
+        float green = 0.0F;
+        float blue = 0.0F;
         this.bindEntityTexture(entity);
         GlStateManager.pushMatrix();
         GlStateManager.translate((float)x, (float)y, (float)z);

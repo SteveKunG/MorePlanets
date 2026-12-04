@@ -1,15 +1,10 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.structure;
 
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Random;
-
 import com.stevekung.lib.utils.BlockStateProperty;
 import com.stevekung.moreplanets.entity.EntitySpaceMinecartChest;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPLootTables;
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityInfectedCaveSpider;
-
 import net.minecraft.block.BlockRail;
 import net.minecraft.block.BlockRailBase;
 import net.minecraft.block.BlockTorch;
@@ -31,6 +26,9 @@ import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.template.TemplateManager;
 
 import javax.annotation.Nullable;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Random;
 
 public class StructureNibiruMineshaftPieces
 {
@@ -139,6 +137,7 @@ public class StructureNibiruMineshaftPieces
                     {
                         this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX - 3, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.maxZ + 1, EnumFacing.SOUTH, i);
                     }
+                    break;
                     default:
                         if (j <= 1)
                         {
@@ -545,7 +544,7 @@ public class StructureNibiruMineshaftPieces
             }
             else if (i >= 70)
             {
-                StructureBoundingBox box = this.findStairs(component, rand, x, y, z, facing);
+                StructureBoundingBox box = this.findStairs(component, x, y, z, facing);
 
                 if (box != null)
                 {
@@ -636,7 +635,7 @@ public class StructureNibiruMineshaftPieces
             return StructureComponent.findIntersecting(list, box) != null ? null : box;
         }
 
-        private StructureBoundingBox findStairs(List<StructureComponent> list, Random rand, int x, int y, int z, EnumFacing facing)
+        private StructureBoundingBox findStairs(List<StructureComponent> list, int x, int y, int z, EnumFacing facing)
         {
             StructureBoundingBox box = new StructureBoundingBox(x, y - 5, z, x, y + 2, z);
 
@@ -844,6 +843,7 @@ public class StructureNibiruMineshaftPieces
                     break;
                 case EAST:
                     this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY, this.boundingBox.minZ, EnumFacing.EAST, i);
+                    break;
                     default:
                         this.generateAndAddPiece(component, list, rand, this.boundingBox.minX, this.boundingBox.minY, this.boundingBox.minZ - 1, EnumFacing.NORTH, i);
                         break;

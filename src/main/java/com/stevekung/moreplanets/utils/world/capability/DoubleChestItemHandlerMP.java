@@ -1,6 +1,8 @@
 package com.stevekung.moreplanets.utils.world.capability;
 
 import java.lang.ref.WeakReference;
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import com.google.common.base.Objects;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityChestMP;
@@ -14,9 +16,6 @@ import net.minecraft.world.World;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.IItemHandlerModifiable;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-
 public class DoubleChestItemHandlerMP extends WeakReference<TileEntityChestMP> implements IItemHandlerModifiable
 {
     public static final DoubleChestItemHandlerMP NO_ADJACENT_CHESTS_INSTANCE = new DoubleChestItemHandlerMP(null, null, false);
@@ -29,7 +28,7 @@ public class DoubleChestItemHandlerMP extends WeakReference<TileEntityChestMP> i
         super(other);
         this.mainChest = mainChest;
         this.mainChestIsUpper = mainChestIsUpper;
-        this.hashCode = Objects.hashCode(mainChestIsUpper ? mainChest : other) * 31 + Objects.hashCode(!mainChestIsUpper ? mainChest : other);
+        this.hashCode = Objects.hashCode(mainChestIsUpper ? mainChest : other) * 31 + Objects.hashCode(mainChestIsUpper ? other : mainChest);
     }
 
     @Override

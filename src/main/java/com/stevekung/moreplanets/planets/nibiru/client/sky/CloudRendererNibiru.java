@@ -99,8 +99,8 @@ public class CloudRendererNibiru extends IRenderHandler
                     for (int i1 = -b1 + 1; i1 <= b1; ++i1)
                     {
                         worldrenderer.begin(GLConstants.QUADS, DefaultVertexFormats.POSITION_TEX_COLOR_NORMAL);
-                        float f14 = l * b0;
-                        float f15 = i1 * b0;
+                        float f14 = l * (float) b0;
+                        float f15 = i1 * (float) b0;
                         float f16 = f14 - f11;
                         float f17 = f15 - f12;
 

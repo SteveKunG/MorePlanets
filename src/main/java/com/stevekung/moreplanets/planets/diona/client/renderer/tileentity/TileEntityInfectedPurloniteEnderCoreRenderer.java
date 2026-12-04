@@ -22,7 +22,7 @@ public class TileEntityInfectedPurloniteEnderCoreRenderer extends TileEntitySpec
     @Override
     public void render(TileEntityInfectedPurloniteEnderCore tile, double x, double y, double z, float partialTicks, int destroyStage, float alpha)
     {
-        float renderPartialTicks = !tile.hasWorld() ? ClientEventHandler.renderPartialTicks : tile.renderTicks + partialTicks;
+        float renderPartialTicks = tile.hasWorld() ? tile.renderTicks + partialTicks : ClientEventHandler.renderPartialTicks;
         float ticks = MathHelper.sin(renderPartialTicks / 8) / 10.0F + 0.75F;
         ticks = ticks * ticks + ticks;
         float lightTime = (MathHelper.sin(renderPartialTicks / 3) + 1F) / 2F + 0.15F;

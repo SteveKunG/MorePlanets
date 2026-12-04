@@ -1,11 +1,7 @@
 package com.stevekung.moreplanets.planets.nibiru.client.renderer.tileentity;
 
-import java.nio.FloatBuffer;
-import java.util.Random;
-
 import com.stevekung.lib.utils.client.GLConstants;
 import com.stevekung.moreplanets.planets.nibiru.tileentity.TileEntityVeinPortal;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GLAllocation;
@@ -17,6 +13,9 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+
+import java.nio.FloatBuffer;
+import java.util.Random;
 
 @SideOnly(Side.CLIENT)
 public class TileEntityVeinPortalRenderer extends TileEntitySpecialRenderer<TileEntityVeinPortal>
@@ -193,7 +192,7 @@ public class TileEntityVeinPortalRenderer extends TileEntitySpecialRenderer<Tile
             GlStateManager.loadIdentity();
             GlStateManager.translate(0.5F, 0.5F, 0.0F);
             GlStateManager.scale(0.5F, 0.5F, 1.0F);
-            float f1 = k + 1;
+            float f1 = k + 1f;
             GlStateManager.translate(17.0F / f1, (2.0F + f1 / 1.5F) * (Minecraft.getSystemTime() % 800000.0F / 800000.0F), 0.0F);
             GlStateManager.rotate((f1 * f1 * 4321.0F + f1 * 9.0F) * 2.0F, 0.0F, 0.0F, 1.0F);
             GlStateManager.scale(4.5F - f1 / 4.0F, 4.5F - f1 / 4.0F, 1.0F);

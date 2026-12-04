@@ -1,14 +1,13 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.dungeon;
 
-import java.util.Random;
-
 import com.stevekung.moreplanets.utils.world.gen.dungeon.DungeonConfigurationMP;
-
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.template.TemplateManager;
+
+import java.util.Random;
 
 public abstract class PieceNibiru extends StructureComponent
 {
@@ -39,7 +38,10 @@ public abstract class PieceNibiru extends StructureComponent
 
     protected StructureBoundingBox getExtension(EnumFacing direction, int length, int width)
     {
-        int blockX, blockZ, sizeX, sizeZ;
+        int blockX;
+        int blockZ;
+        int sizeX;
+        int sizeZ;
 
         switch (direction)
         {

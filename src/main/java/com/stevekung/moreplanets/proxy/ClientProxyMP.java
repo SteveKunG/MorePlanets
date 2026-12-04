@@ -167,21 +167,17 @@ public class ClientProxyMP extends ServerProxyMP
 
         if (mc.getRenderViewEntity() != null && mc.effectRenderer != null && mc.world != null)
         {
-            int i = mc.gameSettings.particleSetting;
+            int particleSetting = mc.gameSettings.particleSetting;
             double d6 = mc.getRenderViewEntity().posX - x;
             double d7 = mc.getRenderViewEntity().posY - y;
             double d8 = mc.getRenderViewEntity().posZ - z;
             double d9 = 16.0D;
 
-            if (i == 1 && mc.world.rand.nextInt(3) == 0)
+            if (particleSetting == 1 && mc.world.rand.nextInt(3) == 0)
             {
-                i = 2;
+                particleSetting = 2;
             }
-            if (d6 * d6 + d7 * d7 + d8 * d8 > d9 * d9)
-            {
-                return;
-            }
-            else if (i > 1)
+            if (d6 * d6 + d7 * d7 + d8 * d8 > d9 * d9 || particleSetting > 1)
             {
                 return;
             }

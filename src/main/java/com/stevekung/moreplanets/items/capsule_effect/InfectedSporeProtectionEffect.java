@@ -1,15 +1,12 @@
 package com.stevekung.moreplanets.items.capsule_effect;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.lib.utils.CommonUtils;
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.init.MPPotions;
 import com.stevekung.moreplanets.utils.PotionMP;
-
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.PotionEffect;
@@ -17,6 +14,9 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class InfectedSporeProtectionEffect extends PotionMP
 {
@@ -45,9 +45,9 @@ public class InfectedSporeProtectionEffect extends PotionMP
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void renderInventoryEffect(int x, int y, PotionEffect effect, Minecraft mc)
+    public void renderInventoryEffect(PotionEffect effect, Gui gui, int x, int y, float z)
     {
-        super.renderInventoryEffect(x, y, effect, mc);
+        super.renderInventoryEffect(effect, gui, x, y, z);
 
         String potionName = LangUtils.translate(effect.getEffectName());
 
@@ -63,10 +63,10 @@ public class InfectedSporeProtectionEffect extends PotionMP
         {
             potionName = potionName + " " + LangUtils.translate("enchantment.level.4");
         }
-        mc.fontRenderer.drawStringWithShadow(potionName, x + 10 + 18, y + 6, 16777215);
+        Minecraft.getMinecraft().fontRenderer.drawStringWithShadow(potionName, x + 10 + 18, y + 6, 16777215);
         int i = MathHelper.floor(effect.getDuration() * 1.0F);
         String s = CommonUtils.ticksToElapsedTime(i);
-        mc.fontRenderer.drawStringWithShadow(s, x + 10 + 18, y + 6 + 10, 8355711);
+        Minecraft.getMinecraft().fontRenderer.drawStringWithShadow(s, x + 10 + 18, y + 6 + 10, 8355711);
     }
 
     @Override
