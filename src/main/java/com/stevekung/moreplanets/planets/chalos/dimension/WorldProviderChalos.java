@@ -1,17 +1,16 @@
 package com.stevekung.moreplanets.planets.chalos.dimension;
 
-import java.util.Arrays;
-import java.util.List;
-
 import com.stevekung.moreplanets.core.config.ConfigManagerMP;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPDimensions;
 import com.stevekung.moreplanets.init.MPPlanets;
+import com.stevekung.moreplanets.planets.chalos.client.sky.CloudRendererChalos;
 import com.stevekung.moreplanets.planets.chalos.client.sky.SkyProviderChalos;
 import com.stevekung.moreplanets.planets.chalos.world.gen.BiomeProviderChalos;
 import com.stevekung.moreplanets.planets.chalos.world.gen.ChunkGeneratorChalos;
 import com.stevekung.moreplanets.utils.dimension.WorldProviderMP;
-
+import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
+import micdoodle8.mods.galacticraft.api.vector.Vector3;
 import net.minecraft.block.Block;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
@@ -21,8 +20,8 @@ import net.minecraft.world.gen.IChunkGenerator;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
-import micdoodle8.mods.galacticraft.api.vector.Vector3;
+import java.util.Arrays;
+import java.util.List;
 
 public class WorldProviderChalos extends WorldProviderMP
 {
@@ -128,6 +127,12 @@ public class WorldProviderChalos extends WorldProviderMP
     protected void renderSky()
     {
         this.setSkyRenderer(new SkyProviderChalos(this.getSolarSize()));
+    }
+
+    @Override
+    protected void renderCloud()
+    {
+        this.setCloudRenderer(new CloudRendererChalos());
     }
 
     @Override

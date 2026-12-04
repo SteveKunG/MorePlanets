@@ -1,5 +1,6 @@
 package com.stevekung.moreplanets.planets.chalos.client.sky;
 
+import com.stevekung.lib.client.event.ClientEventHandler;
 import com.stevekung.lib.utils.client.GLConstants;
 
 import net.minecraft.client.Minecraft;
@@ -16,16 +17,11 @@ import net.minecraftforge.client.IRenderHandler;
 public class CloudRendererChalos extends IRenderHandler
 {
     private static final ResourceLocation TEXTURE = new ResourceLocation("textures/environment/clouds.png");
-    private int cloudTickCounter = 0;
 
     @Override
     public void render(float partialTicks, WorldClient world, Minecraft mc)
     {
-        if (!Minecraft.getMinecraft().isGamePaused())
-        {
-            this.cloudTickCounter += 2;
-        }
-
+        int cloudTickCounter = ClientEventHandler.ticksPaused;
         GlStateManager.disableCull();
         float f1 = (float)(mc.getRenderViewEntity().lastTickPosY + (mc.getRenderViewEntity().posY - mc.getRenderViewEntity().lastTickPosY) * partialTicks);
         Tessellator tessellator = Tessellator.getInstance();
@@ -66,7 +62,7 @@ public class CloudRendererChalos extends IRenderHandler
                     GlStateManager.colorMask(true, true, true, true);
                 }
 
-                double d0 = this.cloudTickCounter * (1.0F - count / 3.0F) + count / 5.0F * partialTicks + count * 300000;
+                double d0 = cloudTickCounter * (1.0F - count / 3.0F) + count / 5.0F * partialTicks + count * 300000;
                 double d1 = (mc.getRenderViewEntity().prevPosX + (mc.getRenderViewEntity().posX - mc.getRenderViewEntity().prevPosX) * partialTicks + d0 * 0.029999999329447746D) / f2;
                 double d2 = (mc.getRenderViewEntity().prevPosZ + (mc.getRenderViewEntity().posZ - mc.getRenderViewEntity().prevPosZ) * partialTicks) / f2 + 0.33000001311302185D;
                 float f4 = mc.world.provider.getCloudHeight() - f1 + 0.33F + count * 20.0F;
@@ -102,8 +98,8 @@ public class CloudRendererChalos extends IRenderHandler
                     for (int i1 = -b1 + 1; i1 <= b1; ++i1)
                     {
                         worldrenderer.begin(GLConstants.QUADS, DefaultVertexFormats.POSITION_TEX_COLOR_NORMAL);
-                        float f14 = l * b0;
-                        float f15 = i1 * b0;
+                        float f14 = l * (float) b0;
+                        float f15 = i1 * (float) b0;
                         float f16 = f14 - f11;
                         float f17 = f15 - f12;
 
