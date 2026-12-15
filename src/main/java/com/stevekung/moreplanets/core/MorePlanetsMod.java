@@ -57,7 +57,7 @@ public class MorePlanetsMod
     public static final String MOD_ID = Tags.MOD_ID;
     private static final String FORGE_VERSION = "after:forge@[14.23.5.2768,); ";
     private static final String DEPENDENCIES = "after:jei@[4.15.0.268,); ";
-    protected static final String MAIN_DEPENDENCIES = "required-after:stevekung_lib@[" + Tags.STEVEKUNG_LIB_VERSION + ",); required-after:galacticraftcore@[" + Tags.GALACTICRAFT_VERSION + ",); required-after:galacticraftplanets@[" + Tags.GALACTICRAFT_VERSION + ",); required-after:micdoodlecore; required-after:mixinbooter@[" + Tags.MIXIN_BOOTER_VERSION + ",); " + MorePlanetsMod.FORGE_VERSION + MorePlanetsMod.DEPENDENCIES;
+    protected static final String MAIN_DEPENDENCIES = "required-after:galacticraftcore@[" + Tags.GALACTICRAFT_VERSION + ",); required-after:galacticraftplanets@[" + Tags.GALACTICRAFT_VERSION + ",); required-after:micdoodlecore; required-after:mixinbooter@[" + Tags.MIXIN_BOOTER_VERSION + ",); " + MorePlanetsMod.FORGE_VERSION + MorePlanetsMod.DEPENDENCIES;
     public static final String URL = "https://www.curseforge.com/minecraft/mc-mods/more-planets-gc-addon";
     protected static final String JSON_URL = "https://raw.githubusercontent.com/SteveKunG/VersionCheckLibrary/master/more_planets_version.json";
     public static boolean isDevelopment;

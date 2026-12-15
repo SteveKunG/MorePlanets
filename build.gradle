@@ -197,7 +197,6 @@ processResources {
     inputs.property "mixin_package", propertyString("mixin_package")
     inputs.property "mixin_configs", propertyStringList("mixin_configs").join(" ")
     inputs.property "required_galacticraft_version", required_galacticraft_version
-    inputs.property "stevekung_lib_version", stevekung_lib_version
     inputs.property "mixin_booter_version", mixin_booter_version
 
     def filterList = ["mcmod.info", "pack.mcmeta"]

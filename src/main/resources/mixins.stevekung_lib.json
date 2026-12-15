@@ -1,0 +1,20 @@
+{
+    "required": true,
+    "minVersion": "0.8.7",
+    "compatibilityLevel": "JAVA_8",
+    "package": "com.stevekung.lib.mixin",
+    "target": "@env(DEFAULT)",
+    "mixins": [
+        "WorldMixin",
+        "WorldServerMixin"
+    ],
+    "client": [
+        "client.EntityRendererMixin",
+        "client.FontRendererMixin",
+        "client.ItemRendererMixin",
+        "client.RenderMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

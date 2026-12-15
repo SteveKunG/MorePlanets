@@ -38,7 +38,7 @@ public class BiomeDecoratorChalos extends BiomeDecoratorMP
 
         for (int i = 0; i < chance; ++i)
         {
-            WorldDecorateUtils.generateCustomTrees(new WorldGenCheeseSporeTree(6 + rand.nextInt(4), true), world, rand, biome, this.chunkPos);
+            WorldDecorateUtils.generateCustomTrees(new WorldGenCheeseSporeTree(6 + rand.nextInt(4), true), world, rand, this.chunkPos);
         }
 
         chance = this.cheeseSporeStemPerChunk;
@@ -50,7 +50,7 @@ public class BiomeDecoratorChalos extends BiomeDecoratorMP
 
         for (int i = 0; i < chance; ++i)
         {
-            WorldDecorateUtils.generateCustomTrees(new WorldGenCheeseSporeTree(6 + rand.nextInt(4), false), world, rand, biome, this.chunkPos);
+            WorldDecorateUtils.generateCustomTrees(new WorldGenCheeseSporeTree(6 + rand.nextInt(4), false), world, rand, this.chunkPos);
         }
     }
 }

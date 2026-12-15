@@ -10,6 +10,7 @@ public class MPMixinConnector implements IMixinConnector
     @Override
     public void connect()
     {
+        Mixins.addConfiguration("mixins.stevekung_lib.json");
         Mixins.addConfiguration("mixins.moreplanets.json");
         Mixins.addConfiguration("mixins.moreplanets_gc.json");
 

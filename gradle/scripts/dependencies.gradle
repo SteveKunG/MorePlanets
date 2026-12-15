@@ -122,9 +122,6 @@ dependencies {
 
     implementation(":Galacticraft-1.12.2-${galacticraft_version}-deobf")
 
-    //implementation(rfg.deobf("com.stevekung.lib:stevekung-lib:mc1.12.2-v${required_stevekung_lib_version}"))
-    implementation(rfg.deobf("curse.maven:stevekung-lib-296019:${stevekung_lib_version}"))
-
     implementation(rfg.deobf("curse.maven:hwyla-253449:2568751"))
     implementation(rfg.deobf("curse.maven:codechicken-lib-1-8-242818:2779848"))
     implementation("mezz.jei:jei_1.12.2:${jei_version}")
