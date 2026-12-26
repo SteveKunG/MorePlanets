@@ -16,6 +16,9 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class RenderBlackHoleStorage extends Render<EntityBlackHoleStorage>
 {
+    private static final ResourceLocation TEXTURE = new ResourceLocation("moreplanets:textures/entity/black_hole.png");
+    private static final float DEGREES_PER_TICK = 15.0F;
+
     public RenderBlackHoleStorage(RenderManager manager)
     {
         super(manager);
@@ -24,7 +27,7 @@ public class RenderBlackHoleStorage extends Render<EntityBlackHoleStorage>
     @Override
     protected ResourceLocation getEntityTexture(EntityBlackHoleStorage entity)
     {
-        return new ResourceLocation("moreplanets:textures/entity/black_hole/" + entity.ticksExisted % 24 + ".png");
+        return TEXTURE;
     }
 
     @Override
@@ -40,6 +43,10 @@ public class RenderBlackHoleStorage extends Render<EntityBlackHoleStorage>
         BufferBuilder worldrenderer = tessellator.getBuffer();
         GlStateManager.rotate(180.0F - this.renderManager.playerViewY, 0.0F, 1.0F, 0.0F);
         GlStateManager.rotate((this.renderManager.options.thirdPersonView == 2 ? -1 : 1) * -this.renderManager.playerViewX, 1.0F, 0.0F, 0.0F);
+        // Spin clockwise around the center of the quad, a full turn takes 24 ticks
+        GlStateManager.translate(0.0F, 0.25F, 0.0F);
+        GlStateManager.rotate(-(entity.ticksExisted % 24 + partialTicks) * DEGREES_PER_TICK, 0.0F, 0.0F, 1.0F);
+        GlStateManager.translate(0.0F, -0.25F, 0.0F);
         worldrenderer.begin(GLConstants.QUADS, DefaultVertexFormats.POSITION_TEX_NORMAL);
         worldrenderer.pos(-0.5D, -0.25D, 0.0D).tex(0.0D, 1.0D).normal(0.0F, 1.0F, 0.0F).endVertex();
         worldrenderer.pos(0.5D, -0.25D, 0.0D).tex(1.0D, 1.0D).normal(0.0F, 1.0F, 0.0F).endVertex();
