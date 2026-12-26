@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.planets.nibiru.tileentity;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityVeinFloater;
@@ -112,24 +111,26 @@ public class TileEntityVeinPortal extends TileEntityRenderTickable
 
         if (this.isMiddle)
         {
-            EntityPlayer player = this.world.getClosestPlayer(this.getPos().getX(), this.getPos().getY(), this.getPos().getZ(), 64, false);
-            List<EntityVeinFloater> vein = this.world.getEntitiesWithinAABB(EntityVeinFloater.class, new AxisAlignedBB(this.getPos().getX() - 256, this.getPos().getY() - 256, this.getPos().getZ() - 256, this.getPos().getX() + 256, this.getPos().getY() + 256, this.getPos().getZ() + 256));
-
             if (this.delayToTeleport > 0)
             {
                 this.delayToTeleport--;
             }
             if (this.delayToTeleport == 1)
             {
+                EntityPlayer player = this.world.getClosestPlayer(this.getPos().getX(), this.getPos().getY(), this.getPos().getZ(), 64, false);
+
                 if (player instanceof EntityPlayerMP)
                 {
                     EntityPlayerMP playerMP = (EntityPlayerMP) player;
                     playerMP.dismountRidingEntity();
                     playerMP.addPotionEffect(new PotionEffect(MobEffects.RESISTANCE, 120, 10));
-                    playerMP.connection.setPlayerLocation(playerMP.posX + playerMP.world.rand.nextInt(64), playerMP.world.getTopSolidOrLiquidBlock(playerMP.getPosition()).getY(), playerMP.posZ + playerMP.world.rand.nextInt(64), playerMP.rotationYaw, playerMP.rotationPitch);
+                    double x = playerMP.posX + playerMP.world.rand.nextInt(64);
+                    double z = playerMP.posZ + playerMP.world.rand.nextInt(64);
+                    // Use the surface of the destination, the current one can be inside of a hill or high in the air there
+                    playerMP.connection.setPlayerLocation(x, playerMP.world.getTopSolidOrLiquidBlock(new BlockPos(x, 0.0D, z)).getY(), z, playerMP.rotationYaw, playerMP.rotationPitch);
                 }
             }
-            if (this.renderTicks % 50 == 0 && vein.isEmpty())
+            if (this.renderTicks % 50 == 0 && this.world.getEntitiesWithinAABB(EntityVeinFloater.class, new AxisAlignedBB(this.getPos()).grow(256.0D)).isEmpty())
             {
                 this.isMiddle = false;
             }

@@ -245,6 +245,8 @@ public class PacketSimpleMP extends PacketBase
             }
             break;
         case S_FAILED_UNLOCK_CHEST:
+            GCPlayerStats stats = GCPlayerStats.get(player);
+
             if (stats.getChatCooldown() == 0)
             {
                 player.sendMessage(new TextComponentString(LangUtils.translate("gui.valid_key.message", this.data.get(0))));
@@ -270,18 +272,8 @@ public class PacketSimpleMP extends PacketBase
                 TeleportUtils.teleportPlayerToPlanet(player, player.getServer(), player.dimension, provider.getDimension());
             }
             break;
-        case S_UPDATE_NIBIRU_WEATHER:
-            int i = (300 + world.rand.nextInt(600)) * 20;
-            boolean thunder = (boolean)this.data.get(0);
-            WorldInfo worldinfo = playerMP.server.worlds[0].getWorldInfo();
-            worldinfo.setCleanWeatherTime(0);
-            worldinfo.setRainTime(i);
-            worldinfo.setThunderTime(i);
-            worldinfo.setRaining(true);
-            worldinfo.setThundering(thunder);
-            break;
         case S_SAVE_DISABLE_MESSAGE:
-            if (WorldTickEventHandler.survivalPlanetData != null && !WorldTickEventHandler.survivalPlanetData.disableMessage)
+            if (WorldTickEventHandler.survivalPlanetData != null && !WorldTickEventHandler.survivalPlanetData.disableMessage && PacketSimpleMP.canChangeSurvivalPlanet(player))
             {
                 WorldTickEventHandler.survivalPlanetData.disableMessage = true;
                 WorldTickEventHandler.survivalPlanetData.setDirty(true);
@@ -302,7 +294,6 @@ public class PacketSimpleMP extends PacketBase
         S_SHIELD_GENERATOR_OPTION(BlockPos.class, Integer.class, String.class),
         S_SWITCH_SHIELD_GENERATOR_GUI(BlockPos.class, Boolean.class),
         S_FAILED_UNLOCK_CHEST(String.class),
-        S_UPDATE_NIBIRU_WEATHER(Boolean.class),
         S_START_SURVIVAL_PLANET(String.class),
         S_SAVE_DISABLE_MESSAGE(),
 
