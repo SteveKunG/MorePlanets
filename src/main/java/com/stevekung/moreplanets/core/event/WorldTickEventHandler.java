@@ -13,6 +13,8 @@ import com.stevekung.moreplanets.planets.nibiru.world.gen.biome.BiomeInfectedBad
 import com.stevekung.moreplanets.planets.nibiru.world.gen.biome.BiomeInfectedDesert;
 import com.stevekung.moreplanets.planets.nibiru.world.gen.biome.BiomeInfectedMountains;
 
+import com.stevekung.moreplanets.tileentity.TileEntityShieldGenerator;
+
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
@@ -33,6 +35,15 @@ public class WorldTickEventHandler
     public void onWorldLoad(WorldEvent.Load event)
     {
         this.loadPlanetData();
+    }
+
+    @SubscribeEvent
+    public void onWorldUnload(WorldEvent.Unload event)
+    {
+        if (!event.getWorld().isRemote)
+        {
+            TileEntityShieldGenerator.clearLoaded(event.getWorld().provider.getDimension());
+        }
     }
 
     @SubscribeEvent

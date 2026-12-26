@@ -1,6 +1,5 @@
 package com.stevekung.moreplanets.tileentity;
 
-import com.google.common.collect.Sets;
 import com.stevekung.lib.utils.BlockStateProperty;
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.blocks.BlockShieldGenerator;
@@ -8,13 +7,13 @@ import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPSounds;
 import com.stevekung.moreplanets.utils.EnumParticleTypesMP;
-import io.netty.buffer.ByteBuf;
 import micdoodle8.mods.galacticraft.api.vector.BlockVec3Dim;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.blocks.BlockMulti.EnumBlockMultiType;
 import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
 import micdoodle8.mods.galacticraft.core.entities.IBubbleProvider;
 import micdoodle8.mods.galacticraft.core.tile.IMultiBlock;
+import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import micdoodle8.mods.miccore.Annotations.NetworkedField;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -49,6 +48,8 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 
 public class TileEntityShieldGenerator extends TileEntityDummy implements IMultiBlock, IBubbleProvider
 {
@@ -80,7 +81,8 @@ public class TileEntityShieldGenerator extends TileEntityDummy implements IMulti
     @NetworkedField(targetSide = Side.CLIENT)
     public String ownerUUID = "";
     private boolean initialize;
-    public static final Set<BlockVec3Dim> LOADED_GENERATORS = Sets.newHashSet();
+    // Server side only. Has to allow changes while iterating, a mob killed by a shield can explode and destroy a generator
+    private static final Set<BlockVec3Dim> LOADED_GENERATORS = ConcurrentHashMap.newKeySet();
 
     public TileEntityShieldGenerator()
     {
@@ -93,7 +95,7 @@ public class TileEntityShieldGenerator extends TileEntityDummy implements IMulti
     @Override
     public void onLoad()
     {
-        if (!this.world.isRemote)
+        if (this.hasWorld() && !this.world.isRemote)
         {
             LOADED_GENERATORS.add(new BlockVec3Dim(this));
         }
@@ -112,73 +114,52 @@ public class TileEntityShieldGenerator extends TileEntityDummy implements IMulti
     @Override
     public void invalidate()
     {
-        if (!this.world.isRemote)
+        if (this.hasWorld() && !this.world.isRemote)
         {
             LOADED_GENERATORS.remove(new BlockVec3Dim(this));
         }
         super.invalidate();
     }
 
-    @Override
-    public void addExtraNetworkedData(List<Object> networkedList)
+    /**
+     * Run an action for every loaded shield generator in the world, never loads a chunk
+     */
+    public static void forEachLoaded(World world, Consumer<TileEntityShieldGenerator> action)
     {
-        if (!this.world.isRemote && !this.isInvalid())
+        if (world.isRemote || LOADED_GENERATORS.isEmpty())
         {
-            if (this.world.getMinecraftServer().isDedicatedServer())
-            {
-                networkedList.add(LOADED_GENERATORS.size());
+            return;
+        }
 
-                for (BlockVec3Dim vec3 : LOADED_GENERATORS)
+        int dimension = GCCoreUtil.getDimensionID(world);
+
+        for (BlockVec3Dim vec : LOADED_GENERATORS)
+        {
+            if (vec.dim == dimension)
+            {
+                BlockPos pos = new BlockPos(vec.x, vec.y, vec.z);
+
+                if (world.isBlockLoaded(pos))
                 {
-                    if (vec3 == null)
+                    TileEntity tile = world.getTileEntity(pos);
+
+                    if (tile instanceof TileEntityShieldGenerator)
                     {
-                        networkedList.add(-1);
-                        networkedList.add(-1);
-                        networkedList.add(-1);
-                        networkedList.add(-1);
-                    }
-                    else
-                    {
-                        networkedList.add(vec3.x);
-                        networkedList.add(vec3.y);
-                        networkedList.add(vec3.z);
-                        networkedList.add(vec3.dim);
+                        action.accept((TileEntityShieldGenerator) tile);
                     }
                 }
-            }
-            else
-            {
-                networkedList.add(-1); // Signal integrated server, do not clear LOADED_GENERATORS
             }
         }
     }
 
-    @Override
-    public void readExtraNetworkedData(ByteBuf dataStream)
+    public static void clearLoaded(int dimension)
     {
-        if (this.world.isRemote)
-        {
-            int size = dataStream.readInt();
+        LOADED_GENERATORS.removeIf(vec -> vec.dim == dimension);
+    }
 
-            if (size >= 0)
-            {
-                LOADED_GENERATORS.clear();
-
-                for (int i = 0; i < size; ++i)
-                {
-                    int i1 = dataStream.readInt();
-                    int i2 = dataStream.readInt();
-                    int i3 = dataStream.readInt();
-                    int i4 = dataStream.readInt();
-
-                    if (i1 == -1 && i2 == -1 && i3 == -1 && i4 == -1)
-                    {
-                        continue;
-                    }
-                    LOADED_GENERATORS.add(new BlockVec3Dim(i1, i2, i3, i4));
-                }
-            }
-        }
+    public static void clearLoaded()
+    {
+        LOADED_GENERATORS.clear();
     }
 
     @Override

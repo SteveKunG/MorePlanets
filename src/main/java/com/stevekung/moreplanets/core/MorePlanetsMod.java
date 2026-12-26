@@ -21,6 +21,7 @@ import com.stevekung.moreplanets.network.PacketSimpleMP;
 import com.stevekung.moreplanets.proxy.ServerProxyMP;
 import com.stevekung.moreplanets.recipe.CraftingManagerMP;
 import com.stevekung.moreplanets.recipe.SmeltingManagerMP;
+import com.stevekung.moreplanets.tileentity.TileEntityShieldGenerator;
 import com.stevekung.moreplanets.utils.*;
 
 import net.minecraft.advancements.FrameType;
@@ -46,6 +47,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLServerStartedEvent;
+import net.minecraftforge.fml.common.event.FMLServerStoppedEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
@@ -171,6 +173,12 @@ public class MorePlanetsMod
             WorldProvider provider = WorldUtil.getProviderForNameServer(SurvivalPlanetUtils.getFormattedDimensionName());
             LoggerMP.info(String.format("Server started with survival planet '%s' selected", WorldUtil.getDimensionName(provider)));
         }
+    }
+
+    @EventHandler
+    public void onServerStopped(FMLServerStoppedEvent event)
+    {
+        TileEntityShieldGenerator.clearLoaded();
     }
 
     @SubscribeEvent

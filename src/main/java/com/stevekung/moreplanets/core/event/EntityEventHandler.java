@@ -149,19 +149,7 @@ public class EntityEventHandler
         }
         else if (living instanceof IMob)
         {
-            for (BlockVec3Dim vec : TileEntityShieldGenerator.LOADED_GENERATORS)
-            {
-                if (vec.dim == GCCoreUtil.getDimensionID(world))
-                {
-                    TileEntity tile = vec.getTileEntity();
-
-                    if (tile instanceof TileEntityShieldGenerator)
-                    {
-                        TileEntityShieldGenerator shield = (TileEntityShieldGenerator)tile;
-                        this.updateShieldTickingForMobs(living, shield);
-                    }
-                }
-            }
+            TileEntityShieldGenerator.forEachLoaded(world, shield -> this.updateShieldTickingForMobs(living, shield));
         }
         else
         {
@@ -238,45 +226,25 @@ public class EntityEventHandler
             return;
         }
 
-        for (BlockVec3Dim vec : TileEntityShieldGenerator.LOADED_GENERATORS)
-        {
-            if (vec.dim == GCCoreUtil.getDimensionID(event.getWorld()))
-            {
-                TileEntity tile = vec.getTileEntity();
-
-                if (tile instanceof TileEntityShieldGenerator)
+        TileEntityShieldGenerator.forEachLoaded(event.getWorld(), shield ->
                 {
-                    TileEntityShieldGenerator shield = (TileEntityShieldGenerator)tile;
-
                     if (!shield.disabled && shield.isInsideShield(event.getEntityLiving().getPosition()))
                     {
                         event.setResult(Result.DENY);
                     }
-                }
-            }
-        }
+        });
     }
 
     @SubscribeEvent
     public void onEnderTeleport(EnderTeleportEvent event)
     {
-        for (BlockVec3Dim vec : TileEntityShieldGenerator.LOADED_GENERATORS)
-        {
-            if (vec.dim == GCCoreUtil.getDimensionID(event.getEntityLiving().getEntityWorld()))
+        TileEntityShieldGenerator.forEachLoaded(event.getEntityLiving().getEntityWorld(), shield ->
             {
-                TileEntity tile = vec.getTileEntity();
-
-                if (tile instanceof TileEntityShieldGenerator)
-                {
-                    TileEntityShieldGenerator shield = (TileEntityShieldGenerator)tile;
-
                     if (!shield.disabled && shield.isInsideShield(event.getEntityLiving().getPosition()))
                     {
                         event.setCanceled(true);
                     }
-                }
-            }
-        }
+        });
     }
 
     private void spawnMeteors(World world, EntityPlayerMP player, IMeteorType meteor)

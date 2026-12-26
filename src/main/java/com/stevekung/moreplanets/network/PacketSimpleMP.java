@@ -188,7 +188,7 @@ public class PacketSimpleMP extends PacketBase
             }
             break;
         case S_SHIELD_VISIBLE:
-            tile = world.getTileEntity((BlockPos) this.data.get(0));
+            tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
 
             if (tile instanceof TileEntityShieldGenerator)
             {
@@ -197,7 +197,7 @@ public class PacketSimpleMP extends PacketBase
             }
             break;
         case S_ENABLE_SHIELD:
-            tile = world.getTileEntity((BlockPos) this.data.get(0));
+            tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
 
             if (tile instanceof TileEntityShieldGenerator)
             {
@@ -206,7 +206,7 @@ public class PacketSimpleMP extends PacketBase
             }
             break;
         case S_ENABLE_SHIELD_DAMAGE:
-            tile = world.getTileEntity((BlockPos) this.data.get(0));
+            tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
 
             if (tile instanceof TileEntityShieldGenerator)
             {
@@ -215,7 +215,7 @@ public class PacketSimpleMP extends PacketBase
             }
             break;
         case S_SHIELD_GENERATOR_OPTION:
-            tile = world.getTileEntity((BlockPos) this.data.get(0));
+            tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
             int value = (int) this.data.get(1);
             type = (String) this.data.get(2);
 
@@ -226,22 +226,22 @@ public class PacketSimpleMP extends PacketBase
                 switch (type)
                 {
                 case "damage":
-                    shield.shieldDamage = value;
+                    shield.shieldDamage = MathHelper.clamp(value, 0, Math.max(shield.maxShieldDamage, 0));
                     break;
                 case "size":
-                    shield.maxShieldSize = value;
+                    shield.maxShieldSize = MathHelper.clamp(value, 1, Math.max(shield.maxShieldSizeUpgrade, 1));
                     break;
                 }
             }
             break;
         case S_SWITCH_SHIELD_GENERATOR_GUI:
-            tile = player.world.getTileEntity((BlockPos) this.data.get(0));
+            tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
             boolean isConfig = (boolean) this.data.get(1);
 
             if (tile instanceof TileEntityShieldGenerator)
             {
                 TileEntityShieldGenerator shield = (TileEntityShieldGenerator) tile;
-                PacketSimpleMP.openShieldGeneratorConfig(playerMP, shield, isConfig);
+                PacketSimpleMP.openShieldGeneratorConfig(player, shield, isConfig);
             }
             break;
         case S_FAILED_UNLOCK_CHEST:
@@ -349,6 +349,19 @@ public class PacketSimpleMP extends PacketBase
                 }
             }
         }
+    }
+
+    /**
+     * The position is sent by the client, never load chunks for it or allow blocks the player can't reach
+     */
+    @Nullable
+    private static TileEntity getReachableTile(EntityPlayerMP player, BlockPos pos)
+    {
+        if (player.isSpectator() || player.getDistanceSqToCenter(pos) > 64.0D || !player.world.isBlockLoaded(pos))
+        {
+            return null;
+        }
+        return player.world.getTileEntity(pos);
     }
 
     private static void openShieldGeneratorConfig(EntityPlayerMP player, TileEntityShieldGenerator tile, boolean isConfig)
