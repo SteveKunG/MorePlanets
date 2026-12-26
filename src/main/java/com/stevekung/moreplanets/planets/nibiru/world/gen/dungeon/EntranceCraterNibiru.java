@@ -39,6 +39,12 @@ public class EntranceCraterNibiru extends SizedPieceNibiru
                 int x = this.getXWithOffset(i + RANGE, k + RANGE);
                 int z = this.getZWithOffset(i + RANGE, k + RANGE);
 
+                // Stay inside the chunk being populated, otherwise neighbour chunks get generated recursively
+                if (!this.isInsideColumn(box, x, z))
+                {
+                    continue;
+                }
+
                 while (j >= 0)
                 {
                     j--;
@@ -82,6 +88,11 @@ public class EntranceCraterNibiru extends SizedPieceNibiru
         {
             for (int k = -RANGE; k < RANGE; k++)
             {
+                if (!this.isInsideColumn(box, this.getXWithOffset(i + RANGE, k + RANGE), this.getZWithOffset(i + RANGE, k + RANGE)))
+                {
+                    continue;
+                }
+
                 double xDev = i / 20D;
                 double zDev = k / 20D;
                 double distance = xDev * xDev + zDev * zDev;
@@ -107,6 +118,11 @@ public class EntranceCraterNibiru extends SizedPieceNibiru
             }
         }
         return true;
+    }
+
+    private boolean isInsideColumn(StructureBoundingBox box, int x, int z)
+    {
+        return x >= box.minX && x <= box.maxX && z >= box.minZ && z <= box.maxZ;
     }
 
     @Override

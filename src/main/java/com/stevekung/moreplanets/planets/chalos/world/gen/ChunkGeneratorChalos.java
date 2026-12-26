@@ -50,6 +50,7 @@ public class ChunkGeneratorChalos extends ChunkGeneratorBaseMP
     {
         this.caveGenerator.generate(this.world, chunkX, chunkZ, primer);
         this.ravineGenerator.generate(this.world, chunkX, chunkZ, primer);
+        this.dungeonGenerator.generate(this.world, chunkX, chunkZ, primer);
         this.cheeseSporeHutFeatureGenerator.generate(this.world, chunkX, chunkZ, primer);
     }
 

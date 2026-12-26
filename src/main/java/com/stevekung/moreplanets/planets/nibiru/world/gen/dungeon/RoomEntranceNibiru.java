@@ -35,11 +35,11 @@ public class RoomEntranceNibiru extends SizedPieceNibiru
                 {
                     if (i == 0 || i == this.sizeX || j == 0 || k == 0 || k == this.sizeZ)
                     {
-                        this.setBlockState(world, this.configuration.getBrickBlock(), i, j, k, this.boundingBox);
+                        this.setBlockState(world, this.configuration.getBrickBlock(), i, j, k, box);
                     }
                     else
                     {
-                        this.setBlockState(world, Blocks.AIR.getDefaultState(), i, j, k, this.boundingBox);
+                        this.setBlockState(world, Blocks.AIR.getDefaultState(), i, j, k, box);
                     }
                 }
             }

@@ -47,16 +47,25 @@ public class RoomBossMP extends SizedPieceMP
     protected void writeStructureToNBT(NBTTagCompound tagCompound)
     {
         super.writeStructureToNBT(tagCompound);
-        tagCompound.setInteger("chestX", this.chestPos.getX());
-        tagCompound.setInteger("chestY", this.chestPos.getY());
-        tagCompound.setInteger("chestZ", this.chestPos.getZ());
+
+        // No treasure room was attached if the dungeon ran out of space
+        if (this.chestPos != null)
+        {
+            tagCompound.setInteger("chestX", this.chestPos.getX());
+            tagCompound.setInteger("chestY", this.chestPos.getY());
+            tagCompound.setInteger("chestZ", this.chestPos.getZ());
+        }
     }
 
     @Override
     protected void readStructureFromNBT(NBTTagCompound tagCompound, TemplateManager manager)
     {
         super.readStructureFromNBT(tagCompound, manager);
-        this.chestPos = new BlockPos(tagCompound.getInteger("chestX"), tagCompound.getInteger("chestY"), tagCompound.getInteger("chestZ"));
+
+        if (tagCompound.hasKey("chestX"))
+        {
+            this.chestPos = new BlockPos(tagCompound.getInteger("chestX"), tagCompound.getInteger("chestY"), tagCompound.getInteger("chestZ"));
+        }
     }
 
     public void setChestPos(BlockPos chestPos)

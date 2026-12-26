@@ -5,6 +5,7 @@ import java.util.Random;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.init.Blocks;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityMobSpawner;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
@@ -47,23 +48,28 @@ public class RoomSpawnerMP extends RoomEmptyMP
             this.setBlockState(world, Blocks.MOB_SPAWNER.getDefaultState(), 1, 0, 1, boundingBox);
             this.setBlockState(world, Blocks.MOB_SPAWNER.getDefaultState(), this.sizeX - 1, 0, this.sizeZ - 1, boundingBox);
             BlockPos blockpos = new BlockPos(this.getXWithOffset(1, 1), this.getYWithOffset(0), this.getZWithOffset(1, 1));
-            TileEntityMobSpawner spawner = (TileEntityMobSpawner) world.getTileEntity(blockpos);
-
-            if (spawner != null)
-            {
-                spawner.getSpawnerBaseLogic().setEntityId(EntityList.getKey(this.getRandomMob(rand)));
-            }
+            this.setSpawnerMob(world, rand, blockpos, boundingBox);
 
             blockpos = new BlockPos(this.getXWithOffset(this.sizeX - 1, this.sizeZ - 1), this.getYWithOffset(0), this.getZWithOffset(this.sizeX - 1, this.sizeZ - 1));
-            spawner = (TileEntityMobSpawner) world.getTileEntity(blockpos);
-
-            if (spawner != null)
-            {
-                spawner.getSpawnerBaseLogic().setEntityId(EntityList.getKey(this.getRandomMob(rand)));
-            }
+            this.setSpawnerMob(world, rand, blockpos, boundingBox);
             return true;
         }
         return false;
+    }
+
+    private void setSpawnerMob(World world, Random rand, BlockPos pos, StructureBoundingBox boundingBox)
+    {
+        if (!boundingBox.isVecInside(pos))
+        {
+            return;
+        }
+
+        TileEntity tile = world.getTileEntity(pos);
+
+        if (tile instanceof TileEntityMobSpawner)
+        {
+            ((TileEntityMobSpawner) tile).getSpawnerBaseLogic().setEntityId(EntityList.getKey(this.getRandomMob(rand)));
+        }
     }
 
     private Class<? extends Entity> getRandomMob(Random rand)

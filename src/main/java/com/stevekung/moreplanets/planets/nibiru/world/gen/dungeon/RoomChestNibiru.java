@@ -4,6 +4,7 @@ import com.stevekung.lib.utils.BlockStateProperty;
 import com.stevekung.moreplanets.init.MPLootTables;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityChestMP;
 import com.stevekung.moreplanets.utils.world.gen.dungeon.DungeonConfigurationMP;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -35,11 +36,15 @@ public class RoomChestNibiru extends RoomEmptyNibiru
             int chestZ = this.sizeZ / 2;
             this.setBlockState(world, this.configuration.getAncientChestBlock().withProperty(BlockStateProperty.FACING_HORIZON, this.getDirection().getOpposite()), chestX, chestY, chestZ, boundingBox);
             BlockPos blockpos = new BlockPos(this.getXWithOffset(chestX, chestZ), this.getYWithOffset(chestY), this.getZWithOffset(chestX, chestZ));
-            TileEntityChestMP chest = (TileEntityChestMP)world.getTileEntity(blockpos);
 
-            if (chest != null)
+            if (boundingBox.isVecInside(blockpos))
             {
-                chest.setLootTable(MPLootTables.COMMON_SPACE_DUNGEON, rand.nextLong());
+                TileEntity tile = world.getTileEntity(blockpos);
+
+                if (tile instanceof TileEntityChestMP)
+                {
+                    ((TileEntityChestMP) tile).setLootTable(MPLootTables.COMMON_SPACE_DUNGEON, rand.nextLong());
+                }
             }
             return true;
         }

@@ -92,23 +92,19 @@ public abstract class TileEntityTreasureChestMP extends TileEntityAdvanced imple
     @Override
     public void readFromNBT(NBTTagCompound nbt)
     {
+        // Always needed, contains the position of this chest
+        super.readFromNBT(nbt);
         this.locked = nbt.getBoolean("Locked");
-
-        if (!this.checkLootAndRead(nbt))
-        {
-            super.readFromNBT(nbt);
-        }
+        this.checkLootAndRead(nbt);
     }
 
     @Override
     public NBTTagCompound writeToNBT(NBTTagCompound nbt)
     {
+        // Always needed, a chest without id and position gets lost
+        super.writeToNBT(nbt);
         nbt.setBoolean("Locked", this.locked);
-
-        if (!this.checkLootAndWrite(nbt))
-        {
-            super.writeToNBT(nbt);
-        }
+        this.checkLootAndWrite(nbt);
         return nbt;
     }
 

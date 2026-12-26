@@ -19,10 +19,12 @@ public class RoomTreasureNibiru extends SizedPieceNibiru
 
     public RoomTreasureNibiru(DungeonConfigurationMP configuration, Random rand, int blockPosX, int blockPosZ, EnumFacing entranceDir)
     {
-        this(configuration, blockPosX, blockPosZ, rand.nextInt(4) + 6, configuration.getRoomHeight(), rand.nextInt(4) + 6, entranceDir);
+        this(configuration, rand, blockPosX, blockPosZ, rand.nextInt(4) + 6, configuration.getRoomHeight(), rand.nextInt(4) + 6, entranceDir);
     }
 
-    public RoomTreasureNibiru(DungeonConfigurationMP configuration, int blockPosX, int blockPosZ, int sizeX, int sizeY, int sizeZ, EnumFacing entranceDir)
+    // Looked up by reflection in CorridorNibiru#getRoom, the "unused" Random must stay in the signature
+    @SuppressWarnings("unused")
+    public RoomTreasureNibiru(DungeonConfigurationMP configuration, Random rand, int blockPosX, int blockPosZ, int sizeX, int sizeY, int sizeZ, EnumFacing entranceDir)
     {
         super(configuration, sizeX, sizeY, sizeZ, entranceDir.getOpposite());
         this.setCoordBaseMode(EnumFacing.SOUTH);
@@ -87,7 +89,7 @@ public class RoomTreasureNibiru extends SizedPieceNibiru
                         this.setBlockState(world, MPBlocks.NIBIRU_TREASURE_CHEST.getDefaultState().withProperty(BlockStateProperty.FACING_HORIZON, this.getDirection().getOpposite()), i, j, k, boundingBox);
                         BlockPos blockpos = new BlockPos(this.getXWithOffset(i, k), this.getYWithOffset(j), this.getZWithOffset(i, k));
 
-                        if (world.getTileEntity(blockpos) == null)
+                        if (boundingBox.isVecInside(blockpos) && world.getTileEntity(blockpos) == null)
                         {
                             world.setTileEntity(blockpos, new TileEntityNibiruTreasureChest());
                         }

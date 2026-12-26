@@ -1,14 +1,16 @@
 package com.stevekung.moreplanets.utils.world.gen.dungeon;
 
-import java.lang.reflect.Constructor;
-import java.util.Random;
-
 import net.minecraft.block.BlockTorch;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.EnumFacing;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
+
+import java.lang.reflect.Constructor;
+import java.util.Random;
 
 public class CorridorMP extends SizedPieceMP
 {
@@ -32,7 +34,7 @@ public class CorridorMP extends SizedPieceMP
                 {
                     if (this.getDirection().getAxis() == EnumFacing.Axis.Z && (i == 0 || i == this.boundingBox.getXSize() - 1) || j == 0 || j == this.boundingBox.getYSize() - 1 || this.getDirection().getAxis() == EnumFacing.Axis.X && (k == 0 || k == this.boundingBox.getZSize() - 1))
                     {
-                        this.setBlockState(world, this.configuration.getBrickBlock(), i, j, k, this.boundingBox);
+                        this.setBlockState(world, this.configuration.getBrickBlock(), i, j, k, structureBoundingBox);
                     }
                     else
                     {
@@ -40,21 +42,45 @@ public class CorridorMP extends SizedPieceMP
                         {
                             if (this.getDirection().getAxis() == EnumFacing.Axis.Z && (k + 1) % 4 == 0 && (i == 1 || i == this.boundingBox.getXSize() - 2))
                             {
-                                this.setBlockState(world, this.configuration.getTorchBlock().withProperty(BlockTorch.FACING, i == 1 ? EnumFacing.WEST.getOpposite() : EnumFacing.EAST.getOpposite()), i, j, k, this.boundingBox);
+                                this.placeTorch(world, i, j, k, i == 1 ? EnumFacing.WEST : EnumFacing.EAST, structureBoundingBox);
                                 continue;
                             }
                             else if (this.getDirection().getAxis() == EnumFacing.Axis.X && (i + 1) % 4 == 0 && (k == 1 || k == this.boundingBox.getZSize() - 2))
                             {
-                                this.setBlockState(world, this.configuration.getTorchBlock().withProperty(BlockTorch.FACING, k == 1 ? EnumFacing.SOUTH.getOpposite() : EnumFacing.NORTH.getOpposite()), i, j, k, this.boundingBox);
+                                this.placeTorch(world, i, j, k, k == 1 ? EnumFacing.NORTH : EnumFacing.SOUTH, structureBoundingBox);
                                 continue;
                             }
                         }
-                        this.setBlockState(world, Blocks.AIR.getDefaultState(), i, j, k, this.boundingBox);
+                        this.setBlockState(world, Blocks.AIR.getDefaultState(), i, j, k, structureBoundingBox);
                     }
                 }
             }
         }
         return true;
+    }
+
+    /**
+     * Torches drop as an item when the wall behind them is missing, but the wall can be placed after the torch or together
+     * with the next chunk. Neighbor blocks of the box are always loaded, so the wall can be placed here first.
+     */
+    private void placeTorch(World world, int x, int y, int z, EnumFacing wallSide, StructureBoundingBox structureBoundingBox)
+    {
+        BlockPos torchPos = new BlockPos(this.getXWithOffset(x, z), this.getYWithOffset(y), this.getZWithOffset(x, z));
+
+        if (!structureBoundingBox.isVecInside(torchPos))
+        {
+            return;
+        }
+
+        BlockPos wallPos = torchPos.offset(wallSide);
+        IBlockState brick = this.configuration.getBrickBlock();
+
+        if (world.getBlockState(wallPos).getBlock() != brick.getBlock())
+        {
+            world.setBlockState(wallPos, brick, 2);
+        }
+        // Placed directly because Galacticraft torches ignore the mirror of structure components and would face the wrong side
+        world.setBlockState(torchPos, this.configuration.getTorchBlock().withProperty(BlockTorch.FACING, wallSide.getOpposite()), 2);
     }
 
     @SuppressWarnings("unchecked")

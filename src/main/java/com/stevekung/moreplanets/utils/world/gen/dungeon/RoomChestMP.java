@@ -3,6 +3,7 @@ package com.stevekung.moreplanets.utils.world.gen.dungeon;
 import com.stevekung.lib.utils.BlockStateProperty;
 import com.stevekung.moreplanets.init.MPLootTables;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityChestMP;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -14,7 +15,9 @@ public class RoomChestMP extends RoomEmptyMP
 {
     public RoomChestMP() {}
 
-    public RoomChestMP(DungeonConfigurationMP configuration, int blockPosX, int blockPosZ, int sizeX, int sizeY, int sizeZ, EnumFacing entranceDir)
+    // Looked up by reflection in CorridorMP#getRoom, the "unused" Random must stay in the signature
+    @SuppressWarnings("unused")
+    public RoomChestMP(DungeonConfigurationMP configuration, Random rand, int blockPosX, int blockPosZ, int sizeX, int sizeY, int sizeZ, EnumFacing entranceDir)
     {
         super(configuration, blockPosX, blockPosZ, sizeX, sizeY, sizeZ, entranceDir);
     }
@@ -34,11 +37,15 @@ public class RoomChestMP extends RoomEmptyMP
             int chestZ = this.sizeZ / 2;
             this.setBlockState(world, this.configuration.getAncientChestBlock().withProperty(BlockStateProperty.FACING_HORIZON, this.getDirection().getOpposite()), chestX, chestY, chestZ, boundingBox);
             BlockPos blockpos = new BlockPos(this.getXWithOffset(chestX, chestZ), this.getYWithOffset(chestY), this.getZWithOffset(chestX, chestZ));
-            TileEntityChestMP chest = (TileEntityChestMP)world.getTileEntity(blockpos);
 
-            if (chest != null)
+            if (boundingBox.isVecInside(blockpos))
             {
-                chest.setLootTable(MPLootTables.COMMON_SPACE_DUNGEON, rand.nextLong());
+                TileEntity tile = world.getTileEntity(blockpos);
+
+                if (tile instanceof TileEntityChestMP)
+                {
+                    ((TileEntityChestMP) tile).setLootTable(MPLootTables.COMMON_SPACE_DUNGEON, rand.nextLong());
+                }
             }
             return true;
         }

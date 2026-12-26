@@ -23,9 +23,21 @@ import micdoodle8.mods.galacticraft.core.tile.TileEntityDungeonSpawner;
 
 public class TileEntityDungeonSpawnerMP<E extends Entity> extends TileEntityDungeonSpawner<E>
 {
+    private final Class<E> defaultBossClass;
+
     public TileEntityDungeonSpawnerMP(Class<E> bossClass)
     {
         super(bossClass);
+        this.defaultBossClass = bossClass;
+    }
+
+    @Override
+    public void readFromNBT(NBTTagCompound nbt)
+    {
+        // The boss is fixed per spawner. Don't trust the saved class name, an old/renamed one makes the parent
+        // access a null world and the whole spawner gets lost
+        nbt.setString("bossClass", this.defaultBossClass.getName());
+        super.readFromNBT(nbt);
     }
 
     @Override

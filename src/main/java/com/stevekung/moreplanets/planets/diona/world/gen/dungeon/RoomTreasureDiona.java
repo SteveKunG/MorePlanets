@@ -22,6 +22,8 @@ public class RoomTreasureDiona extends RoomTreasureMP
         super(configuration, blockPosX, blockPosZ, rand.nextInt(4) + 6, configuration.getRoomHeight(), rand.nextInt(4) + 6, entranceDir);
     }
 
+    // Looked up by reflection in CorridorMP#getRoom, the "unused" Random must stay in the signature
+    @SuppressWarnings("unused")
     public RoomTreasureDiona(DungeonConfigurationMP configuration, Random rand, int blockPosX, int blockPosZ, int sizeX, int sizeY, int sizeZ, EnumFacing entranceDir)
     {
         super(configuration, blockPosX, blockPosZ, sizeX, sizeY, sizeZ, entranceDir);
@@ -84,7 +86,7 @@ public class RoomTreasureDiona extends RoomTreasureMP
                         this.setBlockState(world, MPBlocks.DIONA_TREASURE_CHEST.getDefaultState().withProperty(BlockStateProperty.FACING_HORIZON, this.getDirection().getOpposite()), i, j, k, boundingBox);
                         BlockPos blockpos = new BlockPos(this.getXWithOffset(i, k), this.getYWithOffset(j), this.getZWithOffset(i, k));
 
-                        if (world.getTileEntity(blockpos) == null)
+                        if (boundingBox.isVecInside(blockpos) && world.getTileEntity(blockpos) == null)
                         {
                             world.setTileEntity(blockpos, new TileEntityDionaTreasureChest());
                         }

@@ -34,43 +34,43 @@ public class CorridorNibiru extends SizedPieceNibiru
                     {
                         if (i == 0 || i == this.boundingBox.getXSize() - 1)
                         {
-                            this.setBlockState(worldIn, MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState(), i, j, k + 1, this.boundingBox);
+                            this.setBlockState(worldIn, MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState(), i, j, k + 1, structureBoundingBoxIn);
                         }
                         else if (i == 1 || i == this.boundingBox.getXSize() - 2)
                         {
-                            this.setBlockState(worldIn, Blocks.IRON_BARS.getDefaultState(), i, j, k + 1, this.boundingBox);
+                            this.setBlockState(worldIn, Blocks.IRON_BARS.getDefaultState(), i, j, k + 1, structureBoundingBoxIn);
                         }
                         else
                         {
-                            this.setBlockState(worldIn, Blocks.AIR.getDefaultState(), i, j, k, this.boundingBox);
+                            this.setBlockState(worldIn, Blocks.AIR.getDefaultState(), i, j, k, structureBoundingBoxIn);
                         }
                     }
                     else if (j == 2 && this.getDirection().getAxis() == EnumFacing.Axis.X && i != this.boundingBox.getXSize() - 1)
                     {
                         if (k == 0 || k == this.boundingBox.getZSize() - 1)
                         {
-                            this.setBlockState(worldIn, MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState(), i + 1, j, k, this.boundingBox);
+                            this.setBlockState(worldIn, MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState(), i + 1, j, k, structureBoundingBoxIn);
                         }
                         else if (k == 1 || k == this.boundingBox.getZSize() - 2)
                         {
-                            this.setBlockState(worldIn, Blocks.IRON_BARS.getDefaultState(), i + 1, j, k, this.boundingBox);
+                            this.setBlockState(worldIn, Blocks.IRON_BARS.getDefaultState(), i + 1, j, k, structureBoundingBoxIn);
                         }
                         else
                         {
-                            this.setBlockState(worldIn, Blocks.AIR.getDefaultState(), i, j, k, this.boundingBox);
+                            this.setBlockState(worldIn, Blocks.AIR.getDefaultState(), i, j, k, structureBoundingBoxIn);
                         }
                     }
                     else if (this.getDirection().getAxis() == EnumFacing.Axis.Z && (i == 1 || i == this.boundingBox.getXSize() - 2) || j == 0 || j == this.boundingBox.getYSize() - 1 || this.getDirection().getAxis() == EnumFacing.Axis.X && (k == 1 || k == this.boundingBox.getZSize() - 2))
                     {
-                        this.setBlockState(worldIn, j == 0 || j == this.boundingBox.getYSize() - 1 ? MPBlocks.MOSSY_NIBIRU_DUNGEON_BRICK.getDefaultState() : this.configuration.getBrickBlock(), i, j, k, this.boundingBox);
+                        this.setBlockState(worldIn, j == 0 || j == this.boundingBox.getYSize() - 1 ? MPBlocks.MOSSY_NIBIRU_DUNGEON_BRICK.getDefaultState() : this.configuration.getBrickBlock(), i, j, k, structureBoundingBoxIn);
                     }
                     else if (this.getDirection().getAxis() == EnumFacing.Axis.Z && (i == 0 || i == this.boundingBox.getXSize() - 1) || this.getDirection().getAxis() == EnumFacing.Axis.X && (k == 0 || k == this.boundingBox.getZSize() - 1))
                     {
-                        this.setBlockState(worldIn, j == this.boundingBox.getYSize() - 1 ? MPBlocks.MOSSY_NIBIRU_DUNGEON_BRICK.getDefaultState() : this.configuration.getBrickBlock(), i, j, k, this.boundingBox);
+                        this.setBlockState(worldIn, j == this.boundingBox.getYSize() - 1 ? MPBlocks.MOSSY_NIBIRU_DUNGEON_BRICK.getDefaultState() : this.configuration.getBrickBlock(), i, j, k, structureBoundingBoxIn);
                     }
                     else
                     {
-                        this.setBlockState(worldIn, Blocks.AIR.getDefaultState(), i, j, k, this.boundingBox);
+                        this.setBlockState(worldIn, Blocks.AIR.getDefaultState(), i, j, k, structureBoundingBoxIn);
                     }
                 }
             }

@@ -5,6 +5,7 @@ import com.stevekung.moreplanets.planets.chalos.tileentity.TileEntityChalosDunge
 import com.stevekung.moreplanets.utils.world.gen.dungeon.*;
 import micdoodle8.mods.galacticraft.api.vector.Vector3;
 import net.minecraft.init.Blocks;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -110,15 +111,25 @@ public class RoomBossChalos extends RoomBossMP
         int spawnerZ = this.sizeZ / 2;
         this.setBlockState(world, MPBlocks.CHALOS_DUNGEON_SPAWNER.getDefaultState(), spawnerX, spawnerY, spawnerZ, boundingBox);
         BlockPos blockpos = new BlockPos(this.getXWithOffset(spawnerX, spawnerZ), this.getYWithOffset(spawnerY), this.getZWithOffset(spawnerX, spawnerZ));
-        TileEntityChalosDungeonSpawner spawner = (TileEntityChalosDungeonSpawner) world.getTileEntity(blockpos);
 
-        if (spawner == null)
+        // Only touch the spawner while populating its own chunk, otherwise it would load/generate neighbour chunks
+        if (boundingBox.isVecInside(blockpos))
         {
-            spawner = new TileEntityChalosDungeonSpawner();
-            world.setTileEntity(blockpos, spawner);
+            TileEntity tile = world.getTileEntity(blockpos);
+            TileEntityChalosDungeonSpawner spawner;
+
+            if (tile instanceof TileEntityChalosDungeonSpawner)
+            {
+                spawner = (TileEntityChalosDungeonSpawner) tile;
+            }
+            else
+            {
+                spawner = new TileEntityChalosDungeonSpawner();
+                world.setTileEntity(blockpos, spawner);
+            }
+            spawner.setRoom(new Vector3(this.boundingBox.minX + 1, this.boundingBox.minY + 1, this.boundingBox.minZ + 1), new Vector3(this.sizeX - 1, this.sizeY - 1, this.sizeZ - 1));
+            spawner.setChestPos(this.chestPos);
         }
-        spawner.setRoom(new Vector3(this.boundingBox.minX + 1, this.boundingBox.minY + 1, this.boundingBox.minZ + 1), new Vector3(this.sizeX - 1, this.sizeY - 1, this.sizeZ - 1));
-        spawner.setChestPos(this.chestPos);
         return true;
     }
 
