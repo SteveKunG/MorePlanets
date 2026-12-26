@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
+import javax.annotation.Nullable;
+
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.lib.utils.JsonUtils;
 import com.stevekung.lib.utils.LangUtils;
@@ -17,6 +19,7 @@ import com.stevekung.moreplanets.inventory.ContainerShieldGeneratorConfig;
 import com.stevekung.moreplanets.tileentity.TileEntityBlackHoleStorage;
 import com.stevekung.moreplanets.tileentity.TileEntityShieldGenerator;
 import com.stevekung.moreplanets.utils.LoggerMP;
+import com.stevekung.moreplanets.utils.SurvivalPlanetUtils;
 import com.stevekung.moreplanets.utils.TeleportUtils;
 import com.stevekung.moreplanets.utils.itemblocks.ItemRarity;
 
@@ -24,10 +27,11 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
-import net.minecraft.world.storage.WorldInfo;
+import net.minecraft.world.WorldProvider;
 import net.minecraftforge.fml.client.FMLClientHandler;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -39,7 +43,6 @@ import micdoodle8.mods.galacticraft.core.network.NetworkUtil;
 import micdoodle8.mods.galacticraft.core.network.PacketBase;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import micdoodle8.mods.galacticraft.core.util.PlayerUtil;
-import micdoodle8.mods.galacticraft.core.util.WorldUtil;
 
 public class PacketSimpleMP extends PacketBase
 {
@@ -81,18 +84,41 @@ public class PacketSimpleMP extends PacketBase
     public void decodeInto(ByteBuf buffer)
     {
         super.decodeInto(buffer);
-        this.type = EnumSimplePacketMP.values[buffer.readInt()];
+        int id = buffer.readInt();
 
-        if (this.type.getDecodeClasses().length > 0)
+        if (id < 0 || id >= EnumSimplePacketMP.values.length)
         {
-            this.data = NetworkUtil.decodeData(this.type.getDecodeClasses(), buffer);
+            LoggerMP.warning("Received More Planets packet with invalid id: {}", id);
+            return;
         }
+
+        EnumSimplePacketMP packetType = EnumSimplePacketMP.values[id];
+
+        if (packetType.getDecodeClasses().length > 0)
+        {
+            try
+            {
+                this.data = NetworkUtil.decodeData(packetType.getDecodeClasses(), buffer);
+            }
+            catch (RuntimeException e)
+        {
+                LoggerMP.warning("Received malformed More Planets packet: {}", packetType.name());
+                return;
+        }
+    }
+        // The type is only set for a complete packet, handlers ignore the others
+        this.type = packetType;
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public void handleClientSide(EntityPlayer player)
     {
+        if (this.type == null)
+        {
+            return;
+        }
+
         BlockPos pos;
 
         switch (this.type)
@@ -115,8 +141,8 @@ public class PacketSimpleMP extends PacketBase
                 if (tile instanceof TileEntityShieldGenerator)
                 {
                     FMLClientHandler.instance().getClient().displayGuiScreen(isConfig ? new GuiShieldGeneratorConfig(player.inventory, (TileEntityShieldGenerator) tile) : new GuiShieldGenerator(player.inventory, (TileEntityShieldGenerator) tile));
-                }
                 player.openContainer.windowId = (Integer) this.data.get(1);
+            }
             }
             break;
         case C_REMOVE_GENERATOR_GUIDE_POS:
@@ -143,9 +169,31 @@ public class PacketSimpleMP extends PacketBase
     @Override
     public void handleServerSide(EntityPlayer player)
     {
+        if (this.type == null)
+        {
+            return;
+        }
+
         EntityPlayerMP playerMP = PlayerUtil.getPlayerBaseServerFromPlayer(player, false);
-        GCPlayerStats stats = GCPlayerStats.get(playerMP);
-        World world = player.world;
+
+        if (playerMP == null)
+        {
+            return;
+        }
+
+        try
+        {
+            this.processServerPacket(playerMP);
+        }
+        catch (RuntimeException e)
+        {
+            // This runs inside the world tick, an exception would stop the whole server
+            LoggerMP.error("Failed to handle packet " + this.type.name() + " from " + playerMP.getName(), e);
+        }
+    }
+
+    private void processServerPacket(EntityPlayerMP player)
+    {
         TileEntity tile;
         String type;
 
