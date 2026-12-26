@@ -101,6 +101,12 @@ public class SkyProviderFronos extends SkyProviderBaseMP
     }
 
     @Override
+    protected float getMaxStarBrightness()
+    {
+        return 0.9F * 0.9F;
+    }
+
+    @Override
     protected int getStarCount()
     {
         return 35000;

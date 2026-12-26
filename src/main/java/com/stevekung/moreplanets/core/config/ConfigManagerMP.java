@@ -52,11 +52,9 @@ public class ConfigManagerMP
         public boolean enableSurvivalPlanetSelection = false;
 
         @Config.Name(value = "Use Colored Star in the Sky")
-        @Config.RequiresWorldRestart
         public boolean useColoredStar = true;
 
         @Config.Name(value = "Use Fancy Star in the Sky")
-        @Config.RequiresWorldRestart
         public boolean useFancyStar = true;
     }
 

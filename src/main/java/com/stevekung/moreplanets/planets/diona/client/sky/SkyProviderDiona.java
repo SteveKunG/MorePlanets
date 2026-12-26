@@ -43,6 +43,12 @@ public class SkyProviderDiona extends SkyProviderBaseMP
     }
 
     @Override
+    protected float getMaxStarBrightness()
+    {
+        return 0.8F;
+    }
+
+    @Override
     protected int getStarCount()
     {
         return 75000;

@@ -43,6 +43,12 @@ public class SkyProviderKoentus extends SkyProviderBaseMP
     }
 
     @Override
+    protected float getMaxStarBrightness()
+    {
+        return 0.75F;
+    }
+
+    @Override
     protected int getStarCount()
     {
         return 75000;

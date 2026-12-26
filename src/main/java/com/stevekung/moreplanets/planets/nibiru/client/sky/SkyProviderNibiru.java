@@ -101,6 +101,12 @@ public class SkyProviderNibiru extends SkyProviderBaseMP
     }
 
     @Override
+    protected float getMaxStarBrightness()
+    {
+        return 0.85F * 0.85F * 0.35F;
+    }
+
+    @Override
     protected int getStarCount()
     {
         return 50000;

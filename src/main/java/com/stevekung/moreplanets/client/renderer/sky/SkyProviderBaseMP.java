@@ -1,14 +1,12 @@
 package com.stevekung.moreplanets.client.renderer.sky;
 
-import java.util.Random;
-
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.lib.utils.client.GLConstants;
 import com.stevekung.moreplanets.core.config.ConfigManagerMP;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.texture.TextureUtil;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
@@ -16,33 +14,83 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraftforge.client.IRenderHandler;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+import org.lwjgl.opengl.GL11;
+
+import java.nio.FloatBuffer;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Random;
 
 public abstract class SkyProviderBaseMP extends IRenderHandler
 {
-    private static final String[] starColorHexTable = {"#9bb2ff", "#9eb5ff", "#a3b9ff", "#aabffir", "#b2c5ff", "#bbccfr", "#c4d2ff", "#ccd8ff", "#d3ddff", "#dae2ff", "#dfe5ff", "#e4e9ff", "#e9ecif", "#eeefff", "#f3f2ff", "#f8f6ff", "#fef9ff", "Off9fb", "#fff7f5", "#ffif5ef", "#fff3ea", "#fffle5", "#ffefe0", "#ffeddb", "#ffebd6", "#ffe9d2", "#ffe8ce", "#ffe6ca", "#ffe5c6", "#ffe3c3", "#ffe2bf", "#ffeObb", "#ffdfb8", "#ffddb4", "#ffdbb0", "#ffdaad", "#ffd8a9", "#ffd6a5", "#ffd5a1", "#ffd29c", "#ffd096", "#ffcc8f", "#ffc885", "#ffc178", "#ffb765", "#ffa94b", "#ff9523"};
-    private final int starList;
-    private int glSkyList;
-    private int glSkyList2;
+    private static final int[] STAR_COLORS = {
+        0x9BB2FF, 0x9EB5FF, 0xA3B9FF, 0xAABFFF, 0xB2C5FF, 0xBBCCFF, 0xC4D2FF, 0xCCD8FF,
+        0xD3DDFF, 0xDAE2FF, 0xDFE5FF, 0xE4E9FF, 0xE9ECFF, 0xEEEFFF, 0xF3F2FF, 0xF8F6FF,
+        0xFEF9FF, 0xFFF9FB, 0xFFF7F5, 0xFFF5EF, 0xFFF3EA, 0xFFF1E5, 0xFFEFE0, 0xFFEDDB,
+        0xFFEBD6, 0xFFE9D2, 0xFFE8CE, 0xFFE6CA, 0xFFE5C6, 0xFFE3C3, 0xFFE2BF, 0xFFE0BB,
+        0xFFDFB8, 0xFFDDB4, 0xFFDBB0, 0xFFDAAD, 0xFFD8A9, 0xFFD6A5, 0xFFD5A1, 0xFFD29C,
+        0xFFD096, 0xFFCC8F, 0xFFC885, 0xFFC178, 0xFFB765, 0xFFA94B, 0xFF9523
+    };
+    /**
+     * The world provider is created again every time a player enters a dimension, so the display lists are shared instead of
+     * building them again. The key contains everything that changes the stars.
+     */
+    private static final Map<String, Integer> STAR_LISTS = new HashMap<>();
+    private static final FloatBuffer STAR_FADE_BUFFER = GLAllocation.createDirectFloatBuffer(4);
+    private static int glSkyList = -1;
+    private static int glSkyList2 = -1;
+    private int starList = -1;
+    private boolean coloredStar;
+    private boolean fancyStar;
     protected float solarSize;
     protected boolean hasRain;
 
     public SkyProviderBaseMP()
     {
+        this.updateStarList();
+
+        if (glSkyList == -1)
+        {
+            SkyProviderBaseMP.createSkyLists();
+        }
+    }
+
+    /**
+     * Use other stars when the config was changed, they are only built the first time they are needed
+     */
+    private void updateStarList()
+    {
+        boolean coloredStar = ConfigManagerMP.moreplanets_general.useColoredStar;
+        boolean fancyStar = ConfigManagerMP.moreplanets_general.useFancyStar;
+
+        if (this.starList != -1 && this.coloredStar == coloredStar && this.fancyStar == fancyStar)
+        {
+            return;
+        }
+        this.coloredStar = coloredStar;
+        this.fancyStar = fancyStar;
+        // Colored stars look the same with and without fancy stars
+        String type = coloredStar ? "colored" : fancyStar ? "fancy" : "plain";
+        this.starList = STAR_LISTS.computeIfAbsent(this.getStarCount() + ":" + this.getStarSpreadMultiplier() + ":" + type, key -> SkyProviderBaseMP.createStarList(this.getStarCount(), this.getStarSpreadMultiplier(), coloredStar, fancyStar));
+    }
+
+    private static int createStarList(int starCount, double spreadMultiplier, boolean coloredStar, boolean fancyStar)
+    {
+        int list = GLAllocation.generateDisplayLists(1);
+        GlStateManager.glNewList(list, 4864);
+        SkyProviderBaseMP.buildStars(starCount, spreadMultiplier, coloredStar, fancyStar);
+        GlStateManager.glEndList();
+        return list;
+    }
+
+    private static void createSkyLists()
+    {
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder buffer = tessellator.getBuffer();
-        int displayLists = GLAllocation.generateDisplayLists(3);
-        this.starList = displayLists;
-        this.glSkyList = displayLists + 1;
-        this.glSkyList2 = displayLists + 2;
+        glSkyList = GLAllocation.generateDisplayLists(2);
+        glSkyList2 = glSkyList + 1;
 
-        GlStateManager.pushMatrix();
-        GlStateManager.glNewList(this.starList, 4864);
-        this.renderStars();
-        GlStateManager.glEndList();
-        GlStateManager.popMatrix();
-
-        this.glSkyList = this.starList + 1;
-        GlStateManager.glNewList(this.glSkyList, 4864);
+        GlStateManager.glNewList(glSkyList, 4864);
         byte byte2 = 64;
         int i = 256 / byte2 + 2;
         float f = 16F;
@@ -61,8 +109,7 @@ public abstract class SkyProviderBaseMP extends IRenderHandler
         }
         GlStateManager.glEndList();
 
-        this.glSkyList2 = this.starList + 2;
-        GlStateManager.glNewList(this.glSkyList2, 4864);
+        GlStateManager.glNewList(glSkyList2, 4864);
         f = -16F;
         buffer.begin(GLConstants.QUADS, DefaultVertexFormats.POSITION);
 
@@ -98,7 +145,7 @@ public abstract class SkyProviderBaseMP extends IRenderHandler
         GlStateManager.depthMask(false);
         GlStateManager.enableFog();
         GlStateManager.color(red, green, blue);
-        GlStateManager.callList(this.glSkyList);
+        GlStateManager.callList(glSkyList);
         GlStateManager.disableFog();
         GlStateManager.disableAlpha();
         GlStateManager.enableBlend();
@@ -151,12 +198,13 @@ public abstract class SkyProviderBaseMP extends IRenderHandler
 
         if (starBrightness > 0.0F)
         {
+            this.updateStarList();
             GlStateManager.pushMatrix();
             GlStateManager.rotate(-90.0F, 0.0F, 1.0F, 0.0F);
             GlStateManager.rotate(world.getCelestialAngle(partialTicks) * 360.0F, 1.0F, 0.0F, 0.0F);
             GlStateManager.rotate(-19.0F, 0.0F, 1.0F, 0.0F);
             this.renderStars(starBrightness);
-            GlStateManager.callList(this.starList);
+            this.drawStars(starBrightness);
             GlStateManager.popMatrix();
         }
 
@@ -182,7 +230,7 @@ public abstract class SkyProviderBaseMP extends IRenderHandler
         {
             GlStateManager.pushMatrix();
             GlStateManager.translate(0.0F, 12.0F, 0.0F);
-            GlStateManager.callList(this.glSkyList2);
+            GlStateManager.callList(glSkyList2);
             GlStateManager.popMatrix();
             float f19 = -((float)(playerHorizon + 65.0D));
             buffer.begin(GLConstants.QUADS, DefaultVertexFormats.POSITION_COLOR);
@@ -212,7 +260,7 @@ public abstract class SkyProviderBaseMP extends IRenderHandler
         GlStateManager.color(red, green, blue);//sky color
         GlStateManager.pushMatrix();
         GlStateManager.translate(0.0F, -((float)(playerHorizon - 16.0D)), 0.0F);
-        GlStateManager.callList(this.glSkyList2);
+        GlStateManager.callList(glSkyList2);
         GlStateManager.popMatrix();
         GlStateManager.enableTexture2D();
         GlStateManager.depthMask(true);
@@ -221,14 +269,55 @@ public abstract class SkyProviderBaseMP extends IRenderHandler
         GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
     }
 
-    private void renderStars()
+    private void drawStars(float starBrightness)
+    {
+        float fade = MathHelper.clamp(starBrightness / this.getMaxStarBrightness(), 0.0F, 1.0F);
+
+        if (!this.coloredStar && !this.fancyStar)
+        {
+            GlStateManager.callList(this.starList);
+            return;
+        }
+        if (fade >= 1.0F)
+        {
+            GlStateManager.callList(this.starList);
+        }
+        else
+        {
+            // The color of each star replaces GlStateManager.color, so the alpha has to be multiplied by a constant instead.
+            // The texture is never sampled, but one has to be bound to use the texture environment.
+            GlStateManager.enableTexture2D();
+            GlStateManager.bindTexture(TextureUtil.MISSING_TEXTURE.getGlTextureId());
+            GL11.glPushAttrib(GL11.GL_TEXTURE_BIT);
+            STAR_FADE_BUFFER.clear();
+            STAR_FADE_BUFFER.put(1.0F).put(1.0F).put(1.0F).put(fade);
+            STAR_FADE_BUFFER.flip();
+            GlStateManager.glTexEnv(GL11.GL_TEXTURE_ENV, GL11.GL_TEXTURE_ENV_COLOR, STAR_FADE_BUFFER);
+            GlStateManager.glTexEnvi(GL11.GL_TEXTURE_ENV, GL11.GL_TEXTURE_ENV_MODE, OpenGlHelper.GL_COMBINE);
+            GlStateManager.glTexEnvi(GL11.GL_TEXTURE_ENV, OpenGlHelper.GL_COMBINE_RGB, GL11.GL_REPLACE);
+            GlStateManager.glTexEnvi(GL11.GL_TEXTURE_ENV, OpenGlHelper.GL_SOURCE0_RGB, OpenGlHelper.GL_PRIMARY_COLOR);
+            GlStateManager.glTexEnvi(GL11.GL_TEXTURE_ENV, OpenGlHelper.GL_OPERAND0_RGB, GL11.GL_SRC_COLOR);
+            GlStateManager.glTexEnvi(GL11.GL_TEXTURE_ENV, OpenGlHelper.GL_COMBINE_ALPHA, GL11.GL_MODULATE);
+            GlStateManager.glTexEnvi(GL11.GL_TEXTURE_ENV, OpenGlHelper.GL_SOURCE0_ALPHA, OpenGlHelper.GL_PRIMARY_COLOR);
+            GlStateManager.glTexEnvi(GL11.GL_TEXTURE_ENV, OpenGlHelper.GL_OPERAND0_ALPHA, GL11.GL_SRC_ALPHA);
+            GlStateManager.glTexEnvi(GL11.GL_TEXTURE_ENV, OpenGlHelper.GL_SOURCE1_ALPHA, OpenGlHelper.GL_CONSTANT);
+            GlStateManager.glTexEnvi(GL11.GL_TEXTURE_ENV, OpenGlHelper.GL_OPERAND1_ALPHA, GL11.GL_SRC_ALPHA);
+            GlStateManager.callList(this.starList);
+            GlStateManager.popAttrib();
+            GlStateManager.disableTexture2D();
+        }
+        // The color array changed the color without GlStateManager knowing about it
+        GlStateManager.resetColor();
+    }
+
+    private static void buildStars(int starCount, double spreadMultiplier, boolean coloredStar, boolean fancyStar)
     {
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder buffer = tessellator.getBuffer();
         Random rand = new Random(10842L);
-        buffer.begin(GLConstants.QUADS, ConfigManagerMP.moreplanets_general.useColoredStar || ConfigManagerMP.moreplanets_general.useFancyStar ? DefaultVertexFormats.POSITION_COLOR : DefaultVertexFormats.POSITION);
+        buffer.begin(GLConstants.QUADS, coloredStar || fancyStar ? DefaultVertexFormats.POSITION_COLOR : DefaultVertexFormats.POSITION);
 
-        for (int i = 0; i < this.getStarCount(); ++i)
+        for (int i = 0; i < starCount; ++i)
         {
             double d0 = rand.nextFloat() * 2.0F - 1.0F;
             double d1 = rand.nextFloat() * 2.0F - 1.0F;
@@ -242,9 +331,9 @@ public abstract class SkyProviderBaseMP extends IRenderHandler
                 d0 *= d4;
                 d1 *= d4;
                 d2 *= d4;
-                double d5 = d0 * (rand.nextDouble() * this.getStarSpreadMultiplier() + 100D);
-                double d6 = d1 * (rand.nextDouble() * this.getStarSpreadMultiplier() + 100D);
-                double d7 = d2 * (rand.nextDouble() * this.getStarSpreadMultiplier() + 100D);
+                double d5 = d0 * (rand.nextDouble() * spreadMultiplier + 100D);
+                double d6 = d1 * (rand.nextDouble() * spreadMultiplier + 100D);
+                double d7 = d2 * (rand.nextDouble() * spreadMultiplier + 100D);
                 double d8 = Math.atan2(d0, d2);
                 double d9 = Math.sin(d8);
                 double d10 = Math.cos(d8);
@@ -266,31 +355,18 @@ public abstract class SkyProviderBaseMP extends IRenderHandler
                     double d25 = d24 * d9 - d22 * d10;
                     double d26 = d22 * d9 + d24 * d10;
 
-                    if (ConfigManagerMP.moreplanets_general.useColoredStar)
+                    if (coloredStar)
                     {
-                        try
-                        {
-                            int color = ColorUtils.hexToRgb(SkyProviderBaseMP.starColorHexTable[rand.nextInt(SkyProviderBaseMP.starColorHexTable.length)]);
-                            int red = ColorUtils.toRGB(color).packedRed();
-                            int green = ColorUtils.toRGB(color).packedGreen();
-                            int blue = ColorUtils.toRGB(color).packedBlue();
-                            buffer.pos(d5 + d25, d6 + d23, d7 + d26).color(red, green, blue, rand.nextInt(255)).endVertex();
-                        }
-                        catch (Exception e)
-                        {
-                            buffer.pos(d5 + d25, d6 + d23, d7 + d26).color(255, 255, 255, rand.nextInt(255)).endVertex();
-                        }
+                        int color = STAR_COLORS[rand.nextInt(STAR_COLORS.length)];
+                        buffer.pos(d5 + d25, d6 + d23, d7 + d26).color(color >> 16 & 255, color >> 8 & 255, color & 255, rand.nextInt(255)).endVertex();
+                    }
+                    else if (fancyStar)
+                    {
+                        buffer.pos(d5 + d25, d6 + d23, d7 + d26).color(255, 255, 255, rand.nextInt(255)).endVertex();
                     }
                     else
                     {
-                        if (!ConfigManagerMP.moreplanets_general.useFancyStar)
-                        {
-                            buffer.pos(d5 + d25, d6 + d23, d7 + d26).endVertex();
-                        }
-                    }
-                    if (!ConfigManagerMP.moreplanets_general.useColoredStar && ConfigManagerMP.moreplanets_general.useFancyStar)
-                    {
-                        buffer.pos(d5 + d25, d6 + d23, d7 + d26).color(255, 255, 255, rand.nextInt(255)).endVertex();
+                        buffer.pos(d5 + d25, d6 + d23, d7 + d26).endVertex();
                     }
                 }
             }
@@ -464,4 +540,9 @@ public abstract class SkyProviderBaseMP extends IRenderHandler
     protected abstract int getStarCount();
     protected abstract double getStarSpreadMultiplier();
     protected abstract float getStarBrightness();
+
+    /**
+     * The highest value the world provider of this planet returns for the star brightness, stars are fully visible there
+     */
+    protected abstract float getMaxStarBrightness();
 }

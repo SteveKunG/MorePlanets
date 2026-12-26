@@ -50,6 +50,12 @@ public class SkyProviderChalos extends SkyProviderBaseMP
     }
 
     @Override
+    protected float getMaxStarBrightness()
+    {
+        return 0.4F;
+    }
+
+    @Override
     protected int getStarCount()
     {
         return 50000;
