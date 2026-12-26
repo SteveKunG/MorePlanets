@@ -39,7 +39,6 @@ import micdoodle8.mods.galacticraft.core.dimension.WorldProviderMoon;
 import micdoodle8.mods.galacticraft.core.entities.player.GCPlayerStats;
 import micdoodle8.mods.galacticraft.core.inventory.InventoryExtended;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
-import micdoodle8.mods.galacticraft.core.util.WorldUtil;
 import micdoodle8.mods.galacticraft.planets.asteroids.dimension.WorldProviderAsteroids;
 import micdoodle8.mods.galacticraft.planets.asteroids.items.AsteroidsItems;
 import micdoodle8.mods.galacticraft.planets.mars.dimension.WorldProviderMars;
@@ -116,6 +115,12 @@ public class TeleportUtils
         WorldServer sourceWorld = server.getWorld(sourceDim);
         WorldServer targetWorld = server.getWorld(targetDim);
 
+        if (sourceWorld == null || targetWorld == null)
+        {
+            LoggerMP.error("Couldn't teleport {} from dimension {} to {}, the dimension doesn't exist", entity.getName(), sourceDim, targetDim);
+            return;
+        }
+
         //Set the entity dead before calling changeDimension. Still need to call changeDimension for things like minecarts which will drop their contents otherwise.
         if (!entity.isDead && entity instanceof EntityMinecart)
         {
@@ -150,6 +155,13 @@ public class TeleportUtils
     {
         WorldServer sourceWorld = server.getWorld(sourceDim);
         WorldServer targetWorld = server.getWorld(targetDim);
+
+        if (sourceWorld == null || targetWorld == null)
+        {
+            LoggerMP.error("Couldn't teleport {} from dimension {} to {}, the dimension doesn't exist", player.getName(), sourceDim, targetDim);
+            return;
+        }
+
         PlayerList playerList = server.getPlayerList();
         player.dimension = targetDim;
         player.connection.sendPacket(new SPacketRespawn(player.dimension, targetWorld.getDifficulty(), targetWorld.getWorldInfo().getTerrainType(), player.interactionManager.getGameType()));
@@ -181,6 +193,13 @@ public class TeleportUtils
     {
         WorldServer sourceWorld = server.getWorld(sourceDim);
         WorldServer targetWorld = server.getWorld(targetDim);
+
+        if (sourceWorld == null || targetWorld == null)
+        {
+            LoggerMP.error("Couldn't teleport {} from dimension {} to {}, the dimension doesn't exist", player.getName(), sourceDim, targetDim);
+            return;
+        }
+
         BlockPos spawnPos = targetWorld.getTopSolidOrLiquidBlock(targetWorld.getSpawnPoint());
         PlayerList playerList = server.getPlayerList();
         GCPlayerStats stats = GCPlayerStats.get(player);
@@ -373,6 +392,6 @@ public class TeleportUtils
             player.setSpawnChunk(spawnChunkPos, true, GCCoreUtil.getDimensionID(player.world));
         }
         GalacticraftCore.packetPipeline.sendTo(new PacketSimpleMP(PacketSimpleMP.EnumSimplePacketMP.C_RELOAD_RENDERER, player.dimension), player);
-        GalacticraftCore.packetPipeline.sendTo(new PacketSimpleMP(PacketSimpleMP.EnumSimplePacketMP.C_MESSAGE_SURVIVAL_PLANET, player.dimension, WorldUtil.getProviderForDimensionServer(targetDim).getDimensionType().getName()), player);
+        GalacticraftCore.packetPipeline.sendTo(new PacketSimpleMP(PacketSimpleMP.EnumSimplePacketMP.C_MESSAGE_SURVIVAL_PLANET, player.dimension, targetWorld.provider.getDimensionType().getName()), player);
     }
 }

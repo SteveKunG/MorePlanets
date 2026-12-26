@@ -62,9 +62,17 @@ public class EntityEventHandler
 
         if (!player.hasSpawnDimension())
         {
-            int dimensionId = WorldUtil.getProviderForNameServer(dimensionName).getDimension();
+            WorldProvider provider = SurvivalPlanetUtils.getSurvivalPlanetProvider(dimensionName);
+
+            if (provider == null)
+            {
+                LoggerMP.error("Survival planet '{}' from the server config doesn't exist, {} will start in the default dimension", dimensionName, player.getName());
+                return;
+            }
+
+            int dimensionId = provider.getDimension();
             player.setSpawnDimension(dimensionId);
-            TeleportUtils.teleportPlayerToPlanet((EntityPlayerMP)player, player.getServer(), 0, dimensionId);
+            TeleportUtils.teleportPlayerToPlanet((EntityPlayerMP)player, player.getServer(), player.dimension, dimensionId);
         }
     }
 

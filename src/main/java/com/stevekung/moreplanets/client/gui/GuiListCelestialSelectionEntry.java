@@ -93,7 +93,7 @@ public class GuiListCelestialSelectionEntry implements GuiListExtended.IGuiListE
         {
             this.mc.displayGuiScreen(null);
             String celestialName = WorldUtil.getDimensionName(WorldUtil.getProviderForDimensionClient(this.celestial.getDimensionID()));
-            GalacticraftCore.packetPipeline.sendToServer(new PacketSimpleMP(EnumSimplePacketMP.S_START_SURVIVAL_PLANET, GCCoreUtil.getDimensionID(this.mc.world), this.mc.world.provider.getDimension(), celestialName));
+            GalacticraftCore.packetPipeline.sendToServer(new PacketSimpleMP(EnumSimplePacketMP.S_START_SURVIVAL_PLANET, GCCoreUtil.getDimensionID(this.mc.world), celestialName));
         }
         catch (Exception e)
         {

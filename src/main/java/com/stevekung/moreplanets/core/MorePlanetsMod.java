@@ -170,7 +170,13 @@ public class MorePlanetsMod
     {
         if (SurvivalPlanetUtils.hasSurvivalPlanetDataForServer())
         {
-            WorldProvider provider = WorldUtil.getProviderForNameServer(SurvivalPlanetUtils.getFormattedDimensionName());
+            WorldProvider provider = SurvivalPlanetUtils.getSurvivalPlanetProvider(SurvivalPlanetUtils.getFormattedDimensionName());
+
+            if (provider == null)
+            {
+                LoggerMP.error("Survival planet '{}' from the server config doesn't exist, players will start in the default dimension", SurvivalPlanetUtils.getFormattedDimensionName());
+                return;
+            }
             LoggerMP.info(String.format("Server started with survival planet '%s' selected", WorldUtil.getDimensionName(provider)));
         }
     }
@@ -179,6 +185,7 @@ public class MorePlanetsMod
     public void onServerStopped(FMLServerStoppedEvent event)
     {
         TileEntityShieldGenerator.clearLoaded();
+        WorldTickEventHandler.survivalPlanetData = null;
     }
 
     @SubscribeEvent

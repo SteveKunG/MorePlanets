@@ -252,15 +252,22 @@ public class PacketSimpleMP extends PacketBase
             }
             break;
         case S_START_SURVIVAL_PLANET:
-            if (WorldTickEventHandler.survivalPlanetData != null && !WorldTickEventHandler.survivalPlanetData.hasSurvivalPlanetData)
+            if (WorldTickEventHandler.survivalPlanetData != null && !WorldTickEventHandler.survivalPlanetData.hasSurvivalPlanetData && PacketSimpleMP.canChangeSurvivalPlanet(player))
             {
-                int sourceDimId = (int)this.data.get(0);
-                String celestialName = (String)this.data.get(1);
-                LoggerMP.info("Start survival planet at: {}, Dimension: {}", celestialName, WorldUtil.getProviderForNameServer(celestialName).getDimension());
+                String celestialName = (String)this.data.get(0);
+                WorldProvider provider = SurvivalPlanetUtils.getSurvivalPlanetProvider(celestialName);
+
+                if (provider == null || !SurvivalPlanetUtils.isSelectable(provider.getDimension()))
+                {
+                    LoggerMP.warning("{} tried to start on invalid survival planet: {}", player.getName(), celestialName);
+                    return;
+                }
+
+                LoggerMP.info("Start survival planet at: {}, Dimension: {}", celestialName, provider.getDimension());
                 WorldTickEventHandler.survivalPlanetData.hasSurvivalPlanetData = true;
                 WorldTickEventHandler.survivalPlanetData.survivalPlanetName = celestialName;
                 WorldTickEventHandler.survivalPlanetData.setDirty(true);
-                TeleportUtils.teleportPlayerToPlanet(playerMP, playerMP.getServer(), sourceDimId, WorldUtil.getProviderForNameServer(celestialName).getDimension());
+                TeleportUtils.teleportPlayerToPlanet(player, player.getServer(), player.dimension, provider.getDimension());
             }
             break;
         case S_UPDATE_NIBIRU_WEATHER:
@@ -295,8 +302,8 @@ public class PacketSimpleMP extends PacketBase
         S_SHIELD_GENERATOR_OPTION(BlockPos.class, Integer.class, String.class),
         S_SWITCH_SHIELD_GENERATOR_GUI(BlockPos.class, Boolean.class),
         S_FAILED_UNLOCK_CHEST(String.class),
-        S_START_SURVIVAL_PLANET(Integer.class, String.class),
         S_UPDATE_NIBIRU_WEATHER(Boolean.class),
+        S_START_SURVIVAL_PLANET(String.class),
         S_SAVE_DISABLE_MESSAGE(),
 
         // CLIENT
@@ -362,6 +369,14 @@ public class PacketSimpleMP extends PacketBase
             return null;
         }
         return player.world.getTileEntity(pos);
+    }
+
+    /**
+     * The survival planet is shared by the whole world, only the world owner or an operator can change it
+     */
+    private static boolean canChangeSurvivalPlanet(EntityPlayerMP player)
+    {
+        return player.getName().equals(player.server.getServerOwner()) || player.canUseCommand(2, "mpcelestial");
     }
 
     private static void openShieldGeneratorConfig(EntityPlayerMP player, TileEntityShieldGenerator tile, boolean isConfig)

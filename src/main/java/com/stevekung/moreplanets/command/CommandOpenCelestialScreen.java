@@ -42,7 +42,18 @@ public class CommandOpenCelestialScreen extends CommandBase
     @Override
     public void execute(MinecraftServer server, ICommandSender sender, String[] args)
     {
+        // Only available in the world hosted by this client
+        if (server == null || WorldTickEventHandler.survivalPlanetData == null)
+        {
+            return;
+        }
+
         EntityPlayerMP player = PlayerUtil.getPlayerBaseServerFromPlayerUsername(sender.getName(), true);
+
+        if (player == null)
+        {
+            return;
+        }
 
         if (args.length == 1 && args[0].equals("disable"))
         {

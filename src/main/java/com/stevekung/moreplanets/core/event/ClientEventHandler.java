@@ -17,7 +17,6 @@ import com.stevekung.moreplanets.client.renderer.MultiblockRendererUtils;
 import com.stevekung.moreplanets.client.renderer.ShieldRenderer;
 import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.core.config.ConfigManagerMP;
-import com.stevekung.moreplanets.entity.IInfectedPurlonite;
 import com.stevekung.moreplanets.init.MPBiomes;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPPotions;
@@ -110,7 +109,7 @@ public class ClientEventHandler
     {
         if (!SurvivalPlanetUtils.hasSurvivalPlanetData())
         {
-            if (ConfigManagerMP.moreplanets_general.enableSurvivalPlanetSelection && event.getEntity() == this.mc.player && !this.firstWorldJoin && !WorldTickEventHandler.survivalPlanetData.disableMessage)
+            if (ConfigManagerMP.moreplanets_general.enableSurvivalPlanetSelection && event.getEntity() == this.mc.player && !this.firstWorldJoin && WorldTickEventHandler.survivalPlanetData != null && !WorldTickEventHandler.survivalPlanetData.disableMessage)
             {
                 ITextComponent component = new TextComponentString(ColorUtils.stringToRGB(ItemRarity.ALIEN).toColoredFont() + "[More Planets] ").appendSibling(new TextComponentTranslation("message.survival_planet.1").appendText(" ").appendSibling(new TextComponentTranslation("message.survival_planet.2").setStyle(new Style().setColor(TextFormatting.AQUA))).appendText(" ").appendSibling(new TextComponentTranslation("message.survival_planet.3")).setStyle(new Style().setColor(TextFormatting.YELLOW)));
                 component.getStyle().setClickEvent(new ClickEvent(Action.RUN_COMMAND, "/mpcelestial"));
@@ -265,7 +264,7 @@ public class ClientEventHandler
         {
             EntityLivingBase living = (EntityLivingBase)entity;
 
-            if (((IInfectedPurlonite)living).moreplanets$isInfectedPurlonite())
+            if (living.isPotionActive(MPPotions.INFECTED_PURLONITE))
             {
                 GlStateManager.disableLighting();
                 TextureMap texturemap = this.mc.getTextureMapBlocks();
