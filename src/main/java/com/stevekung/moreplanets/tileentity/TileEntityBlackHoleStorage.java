@@ -42,16 +42,24 @@ import javax.annotation.Nullable;
 
 public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements IFluidHandlerWrapper, IConnector
 {
+    /**
+     * Amount of liquid XP (mB) for 1 experience point, same as other mods using "xpjuice"
+     */
+    private static final int LIQUID_PER_XP = 20;
+    private static final int MAX_XP = 1000000;
+    /**
+     * Older versions stored 1 mB for 1 experience point, saved data without this tag has to be converted
+     */
+    private static final String LIQUID_PER_XP_TAG = "LiquidPerXP";
     private static final int[] SLOTS = new int[108];
     @NetworkedField(targetSide = Side.CLIENT)
-    public FluidTankGC fluidTank = new FluidTankGC(1000000, this);
+    public FluidTankGC fluidTank = new FluidTankGC(MAX_XP * LIQUID_PER_XP, this);
     @NetworkedField(targetSide = Side.CLIENT)
     public boolean disableBlackHole = false;
     @NetworkedField(targetSide = Side.CLIENT)
     public boolean useHopper = false;
     @NetworkedField(targetSide = Side.CLIENT)
     public String ownerUUID = "";
-    public int xp = 0;
     @NetworkedField(targetSide = Side.CLIENT)
     public int xpTemp = 0;
     @NetworkedField(targetSide = Side.CLIENT)
@@ -113,20 +121,19 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
 
         if (nbt.hasKey("XpFluid"))
         {
-            this.fluidTank.readFromNBT(nbt.getCompoundTag("XpFluid"));
+            this.readXpFluid(nbt);
         }
         else
         {
             NBTTagCompound fluidNbt = new NBTTagCompound();
             fluidNbt.setString("FluidName", "xpjuice");
-            fluidNbt.setInteger("Amount", nbt.getInteger("XP"));
+            fluidNbt.setInteger("Amount", TileEntityBlackHoleStorage.xpToLiquid(Math.min(nbt.getInteger("XP"), MAX_XP)));
             this.fluidTank.readFromNBT(fluidNbt);
         }
         this.disableBlackHole = nbt.getBoolean("DisableBlackHole");
         this.useHopper = nbt.getBoolean("UseHopper");
         this.collectMode = nbt.getString("CollectMode");
         this.ownerUUID = nbt.getString("OwnerUUID");
-        this.xp = nbt.getInteger("XP");
     }
 
     @Override
@@ -140,9 +147,9 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
         {
             nbt.setTag("XpFluid", this.fluidTank.writeToNBT(new NBTTagCompound()));
         }
+        TileEntityBlackHoleStorage.markXpConverted(nbt);
         nbt.setBoolean("DisableBlackHole", this.disableBlackHole);
         nbt.setBoolean("UseHopper", this.useHopper);
-        nbt.setInteger("XP", this.xp);
         return nbt;
     }
 
@@ -317,7 +324,40 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
 
     public int getMaxXP()
     {
-        return 1000000;
+        return MAX_XP;
+    }
+
+    /**
+     * Load liquid XP from saved block or item data
+     */
+    public void readXpFluid(NBTTagCompound nbt)
+    {
+        this.fluidTank.readFromNBT(nbt.getCompoundTag("XpFluid"));
+
+        if (this.fluidTank.getFluid() != null)
+        {
+            this.fluidTank.getFluid().amount = TileEntityBlackHoleStorage.getSavedLiquidXp(nbt);
+        }
+    }
+
+    /**
+     * Get the amount of liquid XP from saved block or item data, converted if it was saved by an older version
+     */
+    public static int getSavedLiquidXp(NBTTagCompound nbt)
+    {
+        NBTTagCompound fluidNbt = nbt.getCompoundTag("XpFluid");
+        int amount = fluidNbt.getInteger("Amount");
+
+        if (nbt.hasKey(LIQUID_PER_XP_TAG) || !fluidNbt.getString("FluidName").equals("xpjuice"))
+        {
+            return amount;
+        }
+        return TileEntityBlackHoleStorage.xpToLiquid(Math.min(amount, MAX_XP));
+    }
+
+    public static void markXpConverted(NBTTagCompound nbt)
+    {
+        nbt.setInteger(LIQUID_PER_XP_TAG, LIQUID_PER_XP);
     }
 
     public void drainExp(EntityPlayer player)
@@ -337,16 +377,16 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
         if (isXP)
         {
             int requiredXp = MathHelper.ceil(player.xpBarCap() * (1 - player.experience));
-            int requiredXPJuice = this.xpToLiquidRatio(requiredXp);
+            int requiredXPJuice = TileEntityBlackHoleStorage.xpToLiquid(requiredXp);
             FluidStack drained = this.fluidTank.drain(requiredXPJuice, false);
 
             if (drained != null)
             {
-                int xp = this.liquidToXpRatio(drained.amount);
+                int xp = TileEntityBlackHoleStorage.liquidToXp(drained.amount);
 
                 if (xp > 0)
                 {
-                    int actualDrain = this.xpToLiquidRatio(xp);
+                    int actualDrain = TileEntityBlackHoleStorage.xpToLiquid(xp);
                     this.addPlayerXP(player, xp);
                     this.fluidTank.drain(actualDrain, true);
                 }
@@ -354,14 +394,19 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
         }
     }
 
-    private int liquidToXpRatio(int liquid)
+    public static int liquidToXp(int liquid)
     {
-        return liquid / 20;
+        return liquid / LIQUID_PER_XP;
     }
 
-    private int xpToLiquidRatio(int xp)
+    public static int xpToLiquid(int xp)
     {
-        return xp * 20;
+        return xp * LIQUID_PER_XP;
+    }
+
+    private int getFreeXP()
+    {
+        return TileEntityBlackHoleStorage.liquidToXp(this.fluidTank.getCapacity() - this.fluidTank.getFluidAmount());
     }
 
     private void addPlayerXP(EntityPlayer player, int amount)
@@ -375,7 +420,7 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
 
     private int getPlayerXP(EntityPlayer player)
     {
-        return (int)(this.getExperienceForLevel(player.experienceLevel) + player.experience * player.xpBarCap());
+        return this.getExperienceForLevel(player.experienceLevel) + Math.round(player.experience * player.xpBarCap());
     }
 
     private int getExperienceForLevel(int level)
@@ -473,24 +518,38 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
                 return false;
             }
         }
-        return this.fluidTank.getFluidAmount() < this.getMaxXP();
+        return this.getFreeXP() <= 0;
     }
 
     private boolean putXPValue(EntityXPOrb xpOrb)
     {
-        if (xpOrb == null || this.fluidTank.getFluidAmount() >= this.getMaxXP())
+        if (xpOrb == null || xpOrb.isDead)
         {
             return false;
         }
-        else
+
+        int xp = Math.min(xpOrb.xpValue, this.getFreeXP());
+
+        if (xp <= 0)
         {
-            if (this.fluidTank.getFluidAmount() < this.fluidTank.getCapacity() - xpOrb.xpValue)
-            {
-                this.fluidTank.fill(new FluidStack(FluidRegistry.getFluid("xpjuice"), xpOrb.xpValue), true);
-                xpOrb.setDead();
-            }
-            return true;
+            return false;
         }
+
+        int filled = this.fluidTank.fill(new FluidStack(FluidRegistry.getFluid("xpjuice"), TileEntityBlackHoleStorage.xpToLiquid(xp)), true);
+
+        if (filled <= 0)
+        {
+            return false;
+        }
+
+        // The orb keeps the experience that doesn't fit
+        xpOrb.xpValue -= xp;
+
+        if (xpOrb.xpValue <= 0)
+        {
+            xpOrb.setDead();
+        }
+        return true;
     }
 
     private boolean putDropInInventoryAllSlots(IInventory inventory, EntityItem entityItem)
@@ -609,6 +668,7 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
                 fluidNbt.setString("FluidName", "xpjuice");
                 fluidNbt.setInteger("Amount", this.fluidTank.getFluidAmount());
                 nbt.setTag("XpFluid", fluidNbt);
+                TileEntityBlackHoleStorage.markXpConverted(nbt);
             }
             itemStack.setTagCompound(nbt);
             Block.spawnAsEntity(this.world, this.pos, itemStack);

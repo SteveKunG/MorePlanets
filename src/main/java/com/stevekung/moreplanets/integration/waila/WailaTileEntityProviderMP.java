@@ -25,7 +25,6 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
-import net.minecraftforge.common.util.Constants;
 
 import java.util.List;
 import java.util.UUID;
@@ -236,10 +235,10 @@ public class WailaTileEntityProviderMP implements IWailaDataProvider, IWailaPlug
             {
                 owner = LangUtils.translate("gui.status.unknown.name");
             }
-            int xp = nbt.hasKey("XpFluid", Constants.NBT.TAG_COMPOUND) ? nbt.getCompoundTag("XpFluid").getInteger("Amount") : 0;
+            int liquidXp = TileEntityBlackHoleStorage.getSavedLiquidXp(nbt);
             tooltip.add(LangUtils.translate("gui.status.owner.name") + ": " + owner);
             tooltip.add(LangUtils.translate("gui.status.mode.name") + ": " + collectMode);
-            tooltip.add(LangUtils.translate("desc.bhs_xp.name") + ": " + xp + "/" + 1000000);
+            tooltip.add(LangUtils.translate("desc.bhs_xp.name") + ": " + TileEntityBlackHoleStorage.liquidToXp(liquidXp) + "/" + ((TileEntityBlackHoleStorage) tile).getMaxXP());
         }
         if (tile instanceof TileEntityShieldGenerator)
         {

@@ -75,7 +75,7 @@ public class GuiBlackHoleStorage extends GuiContainerMP implements ICheckBoxCall
         String collectMode = this.tile.collectMode.equals("item") ? TextFormatting.AQUA + LangUtils.translate("gui.status.collect_item.name") : this.tile.collectMode.equals("item_and_xp") ? TextFormatting.AQUA + LangUtils.translate("gui.status.collect_item_and_xp.name") : TextFormatting.AQUA + LangUtils.translate("gui.status.collect_xp.name");
         this.fontRenderer.drawString(LangUtils.translate("gui.status.collect_mode.name") + ": " + collectMode, this.xSize - 91 + 8, this.ySize - 86 + 64, 2536735);
 
-        this.xpValueInfo.tooltipStrings = Collections.singletonList(LangUtils.translate("gui.xp_value.desc") + ": " + this.tile.xpTemp + "/" + this.tile.getMaxXP());
+        this.xpValueInfo.tooltipStrings = Collections.singletonList(LangUtils.translate("gui.xp_value.desc") + ": " + TileEntityBlackHoleStorage.liquidToXp(this.tile.xpTemp) + "/" + this.tile.getMaxXP());
     }
 
     @Override
@@ -87,7 +87,7 @@ public class GuiBlackHoleStorage extends GuiContainerMP implements ICheckBoxCall
         int y = (this.height - this.ySize) / 2;
         this.drawTexturedModalRect(x, y, 0, 0, this.xSize, this.ySize);
         this.mc.getTextureManager().bindTexture(GuiBlackHoleStorage.XP_TEXTURE);
-        int level = Math.min((int) Math.floor(this.tile.fluidTank.getFluidAmount() * 37.0d / this.tile.getMaxXP()), 37);
+        int level = Math.min((int) Math.floor(this.tile.fluidTank.getFluidAmount() * 37.0d / this.tile.fluidTank.getCapacity()), 37);
         this.drawTexturedModalRect(x + 238, y + 170 + 37 - level, 238, 170 - level + 37, 5, level);
         this.disableBlackHoleCheckbox.isSelected = this.tile.disableBlackHole;
         this.useHopperCheckbox.isSelected = this.tile.useHopper;

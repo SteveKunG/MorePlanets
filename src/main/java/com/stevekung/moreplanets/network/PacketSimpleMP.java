@@ -101,11 +101,11 @@ public class PacketSimpleMP extends PacketBase
                 this.data = NetworkUtil.decodeData(packetType.getDecodeClasses(), buffer);
             }
             catch (RuntimeException e)
-        {
+            {
                 LoggerMP.warning("Received malformed More Planets packet: {}", packetType.name());
                 return;
+            }
         }
-    }
         // The type is only set for a complete packet, handlers ignore the others
         this.type = packetType;
     }
@@ -141,8 +141,8 @@ public class PacketSimpleMP extends PacketBase
                 if (tile instanceof TileEntityShieldGenerator)
                 {
                     FMLClientHandler.instance().getClient().displayGuiScreen(isConfig ? new GuiShieldGeneratorConfig(player.inventory, (TileEntityShieldGenerator) tile) : new GuiShieldGenerator(player.inventory, (TileEntityShieldGenerator) tile));
-                player.openContainer.windowId = (Integer) this.data.get(1);
-            }
+                    player.openContainer.windowId = (Integer) this.data.get(1);
+                }
             }
             break;
         case C_REMOVE_GENERATOR_GUIDE_POS:
@@ -200,10 +200,10 @@ public class PacketSimpleMP extends PacketBase
         switch (this.type)
         {
         case S_BLACK_HOLE_STORAGE_OPTION:
-            tile = world.getTileEntity((BlockPos) this.data.get(0));
+            tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
             type = (String) this.data.get(1);
 
-            if (tile instanceof TileEntityBlackHoleStorage)
+            if (tile instanceof TileEntityBlackHoleStorage && player.getGameProfile().getId().toString().equals(((TileEntityBlackHoleStorage) tile).ownerUUID))
             {
                 TileEntityBlackHoleStorage storage = (TileEntityBlackHoleStorage) tile;
 

@@ -113,7 +113,7 @@ public class BlockBlackHoleStorage extends BlockBaseMP implements ITileEntityPro
                         storage.useHopper = itemStack.getTagCompound().getBoolean("Hopper");
                         storage.collectMode = itemStack.getTagCompound().getString("Mode");
                         ItemStackHelper.loadAllItems(itemStack.getTagCompound(), storage.inventory);
-                        storage.fluidTank.readFromNBT(itemStack.getTagCompound().getCompoundTag("XpFluid"));
+                        storage.readXpFluid(itemStack.getTagCompound());
                     }
                 }
             }
@@ -131,6 +131,13 @@ public class BlockBlackHoleStorage extends BlockBaseMP implements ITileEntityPro
             if (tile instanceof TileEntityBlackHoleStorage)
             {
                 TileEntityBlackHoleStorage storage = (TileEntityBlackHoleStorage) tile;
+
+                if (!player.getGameProfile().getId().toString().equals(storage.ownerUUID))
+                {
+                    player.sendMessage(JsonUtils.create(LangUtils.translate("gui.bh_storage_not_owner.message")).setStyle(JsonUtils.red()));
+                    return true;
+                }
+
                 FluidActionResult result = FluidUtil.interactWithFluidHandler(player.inventory.getCurrentItem(), storage.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, null), player);
 
                 if (result.isSuccess())
@@ -145,22 +152,15 @@ public class BlockBlackHoleStorage extends BlockBaseMP implements ITileEntityPro
                 }
                 else
                 {
-                    if (player.getGameProfile().getId().toString().equals(storage.ownerUUID))
+                    if (player.isSneaking() && storage.fluidTank.getFluidAmount() > 0)
                     {
-                        if (player.isSneaking() && storage.fluidTank.getFluidAmount() > 0)
-                        {
-                            Random rand = world.rand;
-                            storage.drainExp(player);
-                            world.playSound(null, player.getPosition(), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, SoundCategory.PLAYERS, 0.1F, 0.5F * ((rand.nextFloat() - rand.nextFloat()) * 0.7F + 1.8F));
-                        }
-                        else
-                        {
-                            player.openGui(MorePlanetsMod.MOD_ID, -1, world, pos.getX(), pos.getY(), pos.getZ());
-                        }
+                        Random rand = world.rand;
+                        storage.drainExp(player);
+                        world.playSound(null, player.getPosition(), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, SoundCategory.PLAYERS, 0.1F, 0.5F * ((rand.nextFloat() - rand.nextFloat()) * 0.7F + 1.8F));
                     }
                     else
                     {
-                        player.sendMessage(JsonUtils.create(LangUtils.translate("gui.bh_storage_not_owner.message")).setStyle(JsonUtils.red()));
+                        player.openGui(MorePlanetsMod.MOD_ID, -1, world, pos.getX(), pos.getY(), pos.getZ());
                     }
                 }
             }
@@ -197,6 +197,7 @@ public class BlockBlackHoleStorage extends BlockBaseMP implements ITileEntityPro
                 fluidNbt.setString("FluidName", "xpjuice");
                 fluidNbt.setInteger("Amount", storage.fluidTank.getFluidAmount());
                 nbt.setTag("XpFluid", fluidNbt);
+                TileEntityBlackHoleStorage.markXpConverted(nbt);
             }
 
             itemStack.setTagCompound(nbt);

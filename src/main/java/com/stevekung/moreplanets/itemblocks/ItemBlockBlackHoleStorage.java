@@ -6,7 +6,6 @@ import com.stevekung.lib.utils.JsonUtils;
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.lib.utils.client.ClientUtils;
 import com.stevekung.moreplanets.blocks.BlockBlackHoleStorage;
-import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.tileentity.TileEntityBlackHoleStorage;
 import com.stevekung.moreplanets.utils.IDescription;
 import com.stevekung.moreplanets.utils.itemblocks.ItemBlockDescriptionTESR;
@@ -23,6 +22,7 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.NonNullList;
+import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
@@ -43,24 +43,17 @@ public class ItemBlockBlackHoleStorage extends ItemBlockDescriptionTESR
     @Override
     public boolean placeBlockAt(ItemStack itemStack, EntityPlayer player, World world, BlockPos pos, EnumFacing facing, float hitX, float hitY, float hitZ, IBlockState state)
     {
-        for (int y = -24; y <= 24; y++)
-        {
-            for (int x = -24; x <= 24; x++)
-            {
-                for (int z = -24; z <= 24; z++)
-                {
-                    BlockPos posAt = pos.add(x, y, z);
-                    Block block = world.getBlockState(posAt).getBlock();
+        AxisAlignedBB area = new AxisAlignedBB(pos).grow(24.0D);
 
-                    if (block == MPBlocks.BLACK_HOLE_STORAGE)
-                    {
-                        if (world.isRemote)
-                        {
-                            ClientUtils.setOverlayMessage(JsonUtils.create(LangUtils.translate("gui.bh_storage.too_close.message")).setStyle(JsonUtils.red()));
-                        }
-                        return false;
-                    }
+        for (TileEntity tile : world.loadedTileEntityList)
+        {
+            if (tile instanceof TileEntityBlackHoleStorage && !tile.isInvalid() && area.intersects(new AxisAlignedBB(tile.getPos())))
+            {
+                if (world.isRemote)
+                {
+                    ClientUtils.setOverlayMessage(JsonUtils.create(LangUtils.translate("gui.bh_storage.too_close.message")).setStyle(JsonUtils.red()));
                 }
+                return false;
             }
         }
         for (int y2 = 0; y2 < 3; y2++)
@@ -135,7 +128,7 @@ public class ItemBlockBlackHoleStorage extends ItemBlockDescriptionTESR
 
                         if (nbt.hasKey("XpFluid", Constants.NBT.TAG_COMPOUND))
                         {
-                            list.add(LangUtils.translate("desc.bhs_xp.name") + ": " + TextFormatting.GREEN + nbt.getCompoundTag("XpFluid").getInteger("Amount") + "/" + storage.getMaxXP());
+                            list.add(LangUtils.translate("desc.bhs_xp.name") + ": " + TextFormatting.GREEN + TileEntityBlackHoleStorage.liquidToXp(TileEntityBlackHoleStorage.getSavedLiquidXp(nbt)) + "/" + storage.getMaxXP());
                         }
 
                         NBTTagList nbtlist = nbt.getTagList("Items", 10);
