@@ -1,5 +1,7 @@
 package com.stevekung.moreplanets.client.renderer;
 
+import java.util.function.Predicate;
+
 import com.stevekung.moreplanets.planets.nibiru.client.model.ModelNuclearWasteTank;
 import com.stevekung.moreplanets.utils.ClientRendererUtils;
 
@@ -9,6 +11,7 @@ import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 
@@ -20,13 +23,18 @@ public class MultiblockRendererUtils
 
     public static void renderBlock(double x, double y, double z, BlockPos pos, IBlockState state)
     {
+        MultiblockRendererUtils.renderBlock(x, y, z, pos, state, side -> true);
+    }
+
+    public static void renderBlock(double x, double y, double z, BlockPos pos, IBlockState state, Predicate<EnumFacing> visibleSide)
+    {
         GlStateManager.pushMatrix();
         GlStateManager.disableDepth();
         GlStateManager.enableBlend();
         GlStateManager.disableLighting();
         GlStateManager.color(1.0F, 1.0F, 1.0F, 0.4F);
         GlStateManager.translate(x + pos.getX(), y + pos.getY(), z + pos.getZ() + 1);
-        ClientRendererUtils.renderModel(state);
+        ClientRendererUtils.renderModel(state, visibleSide);
         GlStateManager.enableDepth();
         GlStateManager.enableLighting();
         GlStateManager.popMatrix();

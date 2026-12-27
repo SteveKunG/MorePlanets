@@ -1,6 +1,7 @@
 package com.stevekung.moreplanets.utils;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 import com.stevekung.lib.utils.client.GLConstants;
 import com.stevekung.lib.utils.client.RenderUtils;
@@ -28,6 +29,14 @@ public class ClientRendererUtils
 {
     public static void renderModel(IBlockState state)
     {
+        ClientRendererUtils.renderModel(state, side -> true);
+    }
+
+    /**
+     * @param visibleSide sides of the block in the world, hidden sides are not rendered
+     */
+    public static void renderModel(IBlockState state, Predicate<EnumFacing> visibleSide)
+    {
         Minecraft mc = Minecraft.getMinecraft();
         mc.renderEngine.bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
         GlStateManager.rotate(90.0F, 0.0F, 1.0F, 0.0F);
@@ -41,14 +50,18 @@ public class ClientRendererUtils
         float f = (i >> 16 & 255) / 255.0F;
         float f1 = (i >> 8 & 255) / 255.0F;
         float f2 = (i & 255) / 255.0F;
-        ClientRendererUtils.renderModelBrightnessColor(state, model, 1.0F, f, f1, f2);
+        ClientRendererUtils.renderModelBrightnessColor(state, model, 1.0F, f, f1, f2, visibleSide);
     }
 
-    public static void renderModelBrightnessColor(IBlockState state, IBakedModel model, float brightness, float red, float green, float blue)
+    public static void renderModelBrightnessColor(IBlockState state, IBakedModel model, float brightness, float red, float green, float blue, Predicate<EnumFacing> visibleSide)
     {
         for (EnumFacing facing : CachedEnum.facingValues)
         {
-            ClientRendererUtils.renderModelBrightnessColorQuads(brightness, red, green, blue, model.getQuads(state, facing, 0L));
+            // The model is rotated by 90 degrees, so its sides face another direction in the world
+            if (visibleSide.test(facing.getAxis().isHorizontal() ? facing.rotateYCCW() : facing))
+            {
+                ClientRendererUtils.renderModelBrightnessColorQuads(brightness, red, green, blue, model.getQuads(state, facing, 0L));
+            }
         }
         ClientRendererUtils.renderModelBrightnessColorQuads(brightness, red, green, blue, model.getQuads(state, null, 0L));
     }

@@ -158,7 +158,7 @@ public class ClientEventHandler
                     if (tile instanceof TileEntityNuclearWasteGenerator)
                     {
                         TileEntityNuclearWasteGenerator generator = (TileEntityNuclearWasteGenerator) tile;
-                        generator.multiBlockClientLists.forEach((pos, state) -> MultiblockRendererUtils.renderBlock(renderPos.getX() - manager.renderPosX, renderPos.getY() - manager.renderPosY, renderPos.getZ() - manager.renderPosZ, pos, state));
+                        generator.multiBlockClientLists.forEach((pos, state) -> MultiblockRendererUtils.renderBlock(renderPos.getX() - manager.renderPosX, renderPos.getY() - manager.renderPosY, renderPos.getZ() - manager.renderPosZ, pos, state, side -> generator.isGuideSideVisible(pos, state, side)));
                         generator.multiTileClientLists.forEach(pos -> MultiblockRendererUtils.renderTankTile(renderPos.getX() - manager.renderPosX, renderPos.getY() - manager.renderPosY, renderPos.getZ() - manager.renderPosZ, pos));
                     }
                     GlStateManager.popMatrix();

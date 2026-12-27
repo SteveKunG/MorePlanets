@@ -15,6 +15,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.SoundCategory;
@@ -30,40 +31,46 @@ public class TileEntityNuclearWasteGenerator extends TileBaseUniversalElectrical
     @NetworkedField(targetSide = Side.CLIENT)
     public float generateTick;
     @NetworkedField(targetSide = Side.CLIENT)
-    public boolean disabled = false;
+    public boolean disabled;
     @NetworkedField(targetSide = Side.CLIENT)
-    public int disableCooldown = 0;
+    public int disableCooldown;
     @NetworkedField(targetSide = Side.CLIENT)
     public boolean missingTank;
     @NetworkedField(targetSide = Side.CLIENT)
     public boolean missingWaste;
+    @NetworkedField(targetSide = Side.CLIENT)
+    public int sourceCount;
     private int alertTick;
-    public static final Map<BlockPos, IBlockState> multiBlockLists = new HashMap<>();
+    private static final int CHECK_INTERVAL = 10;
+    private static final int DEPLETE_CHANCE = 5000000;
+    private static final BlockPos[] TANKS = { new BlockPos(3, 0, 0), new BlockPos(-3, 0, 0), new BlockPos(0, 0, 3), new BlockPos(0, 0, -3), new BlockPos(2, 0, 2), new BlockPos(-2, 0, 2), new BlockPos(2, 0, -2), new BlockPos(-2, 0, -2) };
+    private static final BlockPos[] WASTES = { new BlockPos(1, -1, 0), new BlockPos(-1, -1, 0), new BlockPos(0, -1, 1), new BlockPos(0, -1, -1), new BlockPos(1, -1, 1), new BlockPos(-1, -1, 1), new BlockPos(-1, -1, -1), new BlockPos(1, -1, -1) };
+    private static final Map<BlockPos, IBlockState> MULTI_BLOCK_LISTS = new HashMap<>();
     public final List<BlockPos> multiTileClientLists = new ArrayList<>();
     public final Map<BlockPos, IBlockState> multiBlockClientLists = new HashMap<>();
     public boolean initMultiBlock;
 
     static
     {
-        multiBlockLists.put(new BlockPos(1, -1, 0), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
-        multiBlockLists.put(new BlockPos(1, -1, 1), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
-        multiBlockLists.put(new BlockPos(1, -1, -1), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
-        multiBlockLists.put(new BlockPos(-1, -1, -1), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
-        multiBlockLists.put(new BlockPos(-1, -1, 1), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
-        multiBlockLists.put(new BlockPos(-1, -1, 0), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
-        multiBlockLists.put(new BlockPos(0, -1, 1), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
-        multiBlockLists.put(new BlockPos(0, -1, -1), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(1, -1, 0), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(1, -1, 1), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(1, -1, -1), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(-1, -1, -1), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(-1, -1, 1), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(-1, -1, 0), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(0, -1, 1), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(0, -1, -1), MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState());
 
-        multiBlockLists.put(new BlockPos(3, 0, 0), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
-        multiBlockLists.put(new BlockPos(2, 0, 2), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
-        multiBlockLists.put(new BlockPos(2, 0, -2), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(3, 0, 0), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(2, 0, 2), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(2, 0, -2), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
 
-        multiBlockLists.put(new BlockPos(-3, 0, 0), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
-        multiBlockLists.put(new BlockPos(-2, 0, -2), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
-        multiBlockLists.put(new BlockPos(-2, 0, 2), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(-3, 0, 0), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(-2, 0, -2), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(-2, 0, 2), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
 
-        multiBlockLists.put(new BlockPos(0, 0, 3), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
-        multiBlockLists.put(new BlockPos(0, 0, -3), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(0, 0, 3), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
+        MULTI_BLOCK_LISTS.put(new BlockPos(0, 0, -3), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
     }
 
     public TileEntityNuclearWasteGenerator()
@@ -98,7 +105,7 @@ public class TileEntityNuclearWasteGenerator extends TileBaseUniversalElectrical
             this.multiTileClientLists.add(new BlockPos(-2, 0, 2));
             this.multiTileClientLists.add(new BlockPos(0, 0, 3));
             this.multiTileClientLists.add(new BlockPos(0, 0, -3));
-            this.multiBlockClientLists.putAll(multiBlockLists);
+            this.multiBlockClientLists.putAll(MULTI_BLOCK_LISTS);
             this.initMultiBlock = false;
         }
 
@@ -110,30 +117,21 @@ public class TileEntityNuclearWasteGenerator extends TileBaseUniversalElectrical
                 {
                     this.receiveEnergyGC(null, this.generateTick, false);
 
-                    for (int x = -1; x < 2; x++)
+                    // Roll the chance first, looking up all blocks every tick is expensive
+                    for (BlockPos offset : WASTES)
                     {
-                        for (int z = -1; z < 2; z++)
+                        if (this.world.rand.nextInt(DEPLETE_CHANCE) == 0 && this.getWaste(this.getPos().add(offset)))
                         {
-                            if (this.world.rand.nextInt(5000000) == 0 && this.getWaste(this.getPos().add(x, -1, z)))
-                            {
-                                this.world.setBlockState(this.getPos().add(x, -1, z), Blocks.OBSIDIAN.getDefaultState());
-                            }
+                            this.world.setBlockState(this.getPos().add(offset), Blocks.OBSIDIAN.getDefaultState());
                         }
                     }
-                    for (int x = -3; x < 4; x++)
+                    for (BlockPos offset : TANKS)
                     {
-                        for (int z = -3; z < 4; z++)
+                        if (this.world.rand.nextInt(DEPLETE_CHANCE) == 0 && this.getTank(this.getPos().add(offset)))
                         {
-                            if (this.getTank(this.getPos().add(x, 0, z)))
-                            {
-                                this.world.setBlockState(this.getPos().add(x, 0, z), MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState());
-
-                                if (this.world.getTileEntity(this.getPos().add(x, 0, z)) instanceof TileEntityNuclearWasteTank)
-                                {
-                                    TileEntityNuclearWasteTank tank = (TileEntityNuclearWasteTank) this.world.getTileEntity(this.getPos().add(x, 0, z));
-                                    tank.hasRod = this.world.rand.nextInt(5000000) != 0;
-                                }
-                            }
+                            TileEntity tank = this.world.getTileEntity(this.getPos().add(offset));
+                            ((TileEntityNuclearWasteTank) tank).hasRod = false;
+                            tank.markDirty();
                         }
                     }
 
@@ -152,10 +150,15 @@ public class TileEntityNuclearWasteGenerator extends TileBaseUniversalElectrical
                     }
                 }
 
-                this.missingWaste = !this.hasValidWaste();
-                this.missingTank = !this.hasValidTank();
+                // The first check has to be right after loading, the saved values can be outdated
+                if (this.alertTick % CHECK_INTERVAL == 1)
+                {
+                    this.missingWaste = !this.hasValidWaste();
+                    this.missingTank = !this.hasValidTank();
+                    this.sourceCount = this.countSources();
+                }
 
-                if (this.hasValidSource())
+                if (!this.missingWaste && !this.missingTank)
                 {
                     this.generateTick = Math.min(this.generateTick + Math.max(this.generateTick * 0.005F, 1.0F), MAX_GENERATE);
                 }
@@ -172,8 +175,8 @@ public class TileEntityNuclearWasteGenerator extends TileBaseUniversalElectrical
         {
             for (BlockPos renderPos : ClientEventHandler.WASTE_RENDER_POS)
             {
-                this.multiBlockClientLists.entrySet().removeIf(entry -> this.world.isRemote && this.pos.equals(renderPos) && this.world.getBlockState(this.pos.add(entry.getKey())) == entry.getValue());
-                this.multiTileClientLists.removeIf(pos -> this.world.isRemote && this.pos.equals(renderPos) && this.world.getTileEntity(this.pos.add(pos)) != null && this.world.getTileEntity(this.pos.add(pos)).getClass().equals(TileEntityNuclearWasteTank.class));
+                this.multiBlockClientLists.entrySet().removeIf(entry -> this.pos.equals(renderPos) && this.world.getBlockState(this.pos.add(entry.getKey())) == entry.getValue());
+                this.multiTileClientLists.removeIf(pos -> this.pos.equals(renderPos) && this.world.getTileEntity(this.pos.add(pos)) instanceof TileEntityNuclearWasteTank);
             }
         }
     }
@@ -187,6 +190,7 @@ public class TileEntityNuclearWasteGenerator extends TileBaseUniversalElectrical
         this.disableCooldown = nbt.getInteger("DisabledCooldown");
         this.missingTank = nbt.getBoolean("MissingTank");
         this.missingWaste = nbt.getBoolean("MissingWaste");
+        this.sourceCount = nbt.getInteger("SourceCount");
     }
 
     @Override
@@ -198,6 +202,7 @@ public class TileEntityNuclearWasteGenerator extends TileBaseUniversalElectrical
         nbt.setBoolean("Disabled", this.getDisabled(0));
         nbt.setBoolean("MissingTank", this.missingTank);
         nbt.setBoolean("MissingWaste", this.missingWaste);
+        nbt.setInteger("SourceCount", this.sourceCount);
         return nbt;
     }
 
@@ -299,6 +304,14 @@ public class TileEntityNuclearWasteGenerator extends TileBaseUniversalElectrical
         {
             return TextFormatting.GOLD + LangUtils.translate("gui.status.disabled.name");
         }
+        if (this.sourceCount == 0)
+        {
+            return TextFormatting.RED + LangUtils.translate("gui.status.power_source_not_detected.name");
+        }
+        if (this.sourceCount < WASTES.length + TANKS.length)
+        {
+            return TextFormatting.RED + LangUtils.translate("gui.status.power_source_incomplete.name");
+        }
         if (this.missingTank && this.missingWaste)
         {
             return TextFormatting.RED + LangUtils.translate("gui.status.waste_and_tank_depleted.name");
@@ -318,19 +331,63 @@ public class TileEntityNuclearWasteGenerator extends TileBaseUniversalElectrical
         return TextFormatting.DARK_RED + LangUtils.translate("gui.status.no_waste_sources.name");
     }
 
-    private boolean hasValidSource()
+    /**
+     * Sides between two guide blocks of the same kind are hidden
+     */
+    public boolean isGuideSideVisible(BlockPos offset, IBlockState state, EnumFacing side)
     {
-        return this.hasValidWaste() && this.hasValidTank();
+        IBlockState neighbour = this.multiBlockClientLists.get(offset.offset(side));
+        return neighbour == null || neighbour != state;
+    }
+
+    /**
+     * Depleted waste (obsidian) and tanks without a rod are still sources, they only have to be refilled
+     */
+    private int countSources()
+    {
+        int count = 0;
+
+        for (BlockPos offset : WASTES)
+        {
+            IBlockState blockState = this.world.getBlockState(this.getPos().add(offset));
+
+            if (blockState == MPBlocks.NUCLEAR_WASTE_FLUID_BLOCK.getDefaultState() || blockState == Blocks.OBSIDIAN.getDefaultState())
+            {
+                count++;
+            }
+        }
+        for (BlockPos offset : TANKS)
+        {
+            if (this.world.getBlockState(this.getPos().add(offset)) == MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState())
+            {
+                count++;
+            }
+        }
+        return count;
     }
 
     private boolean hasValidTank()
     {
-        return this.getTank(this.getPos().add(3, 0, 0)) && this.getTank(this.getPos().add(-3, 0, 0)) && this.getTank(this.getPos().add(0, 0, 3)) && this.getTank(this.getPos().add(0, 0, -3)) && this.getTank(this.getPos().add(2, 0, 2)) && this.getTank(this.getPos().add(-2, 0, 2)) && this.getTank(this.getPos().add(2, 0, -2)) && this.getTank(this.getPos().add(-2, 0, -2));
+        for (BlockPos offset : TANKS)
+        {
+            if (!this.getTank(this.getPos().add(offset)))
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     private boolean hasValidWaste()
     {
-        return this.getWaste(this.getPos().add(1, -1, 0)) && this.getWaste(this.getPos().add(-1, -1, 0)) && this.getWaste(this.getPos().add(0, -1, 1)) && this.getWaste(this.getPos().add(0, -1, -1)) && this.getWaste(this.getPos().add(1, -1, 1)) && this.getWaste(this.getPos().add(-1, -1, 1)) && this.getWaste(this.getPos().add(-1, -1, -1)) && this.getWaste(this.getPos().add(1, -1, -1));
+        for (BlockPos offset : WASTES)
+        {
+            if (!this.getWaste(this.getPos().add(offset)))
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     private boolean getWaste(BlockPos pos)
@@ -342,7 +399,7 @@ public class TileEntityNuclearWasteGenerator extends TileBaseUniversalElectrical
     {
         if (this.world.getBlockState(pos) == MPBlocks.NUCLEAR_WASTE_TANK.getDefaultState())
         {
-            return this.world.getTileEntity(pos) instanceof TileEntityNuclearWasteTank && ((TileEntityNuclearWasteTank)this.world.getTileEntity(pos)).hasRod;
+            return this.world.getTileEntity(pos) instanceof TileEntityNuclearWasteTank && ((TileEntityNuclearWasteTank) this.world.getTileEntity(pos)).hasRod;
         }
         return false;
     }

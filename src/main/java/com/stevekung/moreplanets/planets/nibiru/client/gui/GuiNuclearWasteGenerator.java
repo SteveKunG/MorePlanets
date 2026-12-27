@@ -22,7 +22,6 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -60,7 +59,6 @@ public class GuiNuclearWasteGenerator extends GuiContainerMP implements ICheckBo
         int y = (this.height - this.ySize) / 2;
         this.electricInfoRegion = new GuiElementInfoRegionMP(x + 46, y + 24, 56, 9, new ArrayList<>(), this.width, this);
         this.infoRegions.add(this.electricInfoRegion);
-        this.infoRegions.add(new GuiElementInfoRegionMP(x + 121, y + 19, 18, 18, Arrays.asList(LangUtils.translate("gui.battery_slot.desc.0"), LangUtils.translate("gui.battery_slot.desc.1")), this.width, this));
         this.infoRegions.add(new GuiElementInfoRegionMP(x + 155, y + 87, 13, 13, Collections.singletonList(LangUtils.translate("gui.multiblock_guide.desc")), this.width, this));
         this.buttonList.add(this.buttonEnable = new GuiButton(0, this.width / 2 - 36, this.height / 2 - 19, 72, 20, this.tile.getDisabled(0) ? LangUtils.translate("gui.button.enable.name") : LangUtils.translate("gui.button.disable.name")));
         this.buttonEnable.enabled = this.tile.disableCooldown == 0;
@@ -77,7 +75,13 @@ public class GuiNuclearWasteGenerator extends GuiContainerMP implements ICheckBo
         String displayString = this.tile.getName();
         this.fontRenderer.drawString(displayString, this.xSize / 2 - this.fontRenderer.getStringWidth(displayString) / 2, 7, 4210752);
         displayString = LangUtils.translate("gui.message.status.name") + ": " + this.tile.getStatus();
-        this.fontRenderer.drawString(displayString, this.xSize / 2 - this.fontRenderer.getStringWidth(displayString) / 2, 45 + 23 - 46 + offsetY, 4210752);
+        // Long status texts are scaled down to stay inside the GUI
+        float scale = Math.min(1.0F, (this.xSize - 14) / (float) this.fontRenderer.getStringWidth(displayString));
+        GlStateManager.pushMatrix();
+        GlStateManager.translate(this.xSize / 2.0F, 45 + 23 - 46 + offsetY + 4 * (1.0F - scale), 0.0F);
+        GlStateManager.scale(scale, scale, 1.0F);
+        this.fontRenderer.drawString(displayString, -this.fontRenderer.getStringWidth(displayString) / 2, 0, 4210752);
+        GlStateManager.popMatrix();
         displayString = LangUtils.translate("gui.message.generating.name") + ": " + (this.tile.generateTick > 0 ? EnergyDisplayHelper.getEnergyDisplayS(this.tile.generateTick) + "/t" : LangUtils.translate("gui.status.not_generating.name"));
         this.fontRenderer.drawString(displayString, this.xSize / 2 - this.fontRenderer.getStringWidth(displayString) / 2, 34 + 23 - 46 + offsetY, 4210752);
         this.fontRenderer.drawString(LangUtils.translate("container.inventory"), 8, this.ySize - 94, 4210752);
