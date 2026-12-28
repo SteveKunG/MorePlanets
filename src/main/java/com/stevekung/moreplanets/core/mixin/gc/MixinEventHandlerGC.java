@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(EventHandlerGC.class)
-public class MixinEventHandlerGC
+class MixinEventHandlerGC
 {
     @ModifyArg(method = "onPlayerRightClickedBlock", remap = false, at = @At(value = "INVOKE", target = "net/minecraftforge/event/entity/player/PlayerInteractEvent$RightClickBlock.setCanceled(Z)V", ordinal = 4, remap = false))
     private boolean moreplanets$enableIgnitedItem(boolean original, @Local Block blockClicked)

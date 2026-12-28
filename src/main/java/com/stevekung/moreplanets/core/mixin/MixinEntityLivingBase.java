@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * without a data parameter, which could use the same id as another mod.
  */
 @Mixin(EntityLivingBase.class)
-public abstract class MixinEntityLivingBase extends Entity
+abstract class MixinEntityLivingBase extends Entity
 {
     @Unique
     private boolean moreplanets$infectedPurlonite;

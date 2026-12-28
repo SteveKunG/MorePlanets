@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Pseudo
 @Mixin(targets = "asmodeuscore.core.astronomy.dimension.world.worldengine.WE_WorldProviderSpace")
-public class MixinWE_WorldProviderSpace
+class MixinWE_WorldProviderSpace
 {
     @Inject(method = "netherPortalsOperational", cancellable = true, remap = false, at = @At("HEAD"))
     private void moreplanets$enablePortal(CallbackInfoReturnable<Boolean> info)

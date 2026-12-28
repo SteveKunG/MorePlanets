@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(RenderPainting.class)
-public class MixinRenderPainting
+class MixinRenderPainting
 {
     @Unique
     private static final ResourceLocation TEXTURE = new ResourceLocation("moreplanets:textures/painting/paintings_more_planets.png");

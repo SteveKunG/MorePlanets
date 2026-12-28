@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(EntityRenderer.class)
-public class MixinEntityRenderer
+class MixinEntityRenderer
 {
     @Shadow
     @Final

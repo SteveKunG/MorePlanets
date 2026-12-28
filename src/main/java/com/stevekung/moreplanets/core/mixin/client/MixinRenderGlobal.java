@@ -21,7 +21,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Mixin(RenderGlobal.class)
-public class MixinRenderGlobal
+class MixinRenderGlobal
 {
     @Shadow
     @Final

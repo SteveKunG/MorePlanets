@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Slice;
 
 @Mixin(Entity.class)
-public class MixinEntity
+class MixinEntity
 {
     @ModifyConstant(
             method = "onEntityUpdate",

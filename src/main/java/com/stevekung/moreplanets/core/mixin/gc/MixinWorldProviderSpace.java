@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(WorldProviderSpace.class)
-public class MixinWorldProviderSpace
+class MixinWorldProviderSpace
 {
     @Inject(method = "netherPortalsOperational", cancellable = true, remap = false, at = @At("HEAD"))
     private void moreplanets$enablePortal(CallbackInfoReturnable<Boolean> info)
