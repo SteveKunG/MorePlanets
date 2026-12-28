@@ -151,7 +151,8 @@ public class BlockNuclearWasteTank extends BlockBaseMP implements ITileEntityPro
             TileEntityNuclearWasteTank tank = (TileEntityNuclearWasteTank) tile;
             tank.onCreate(world, pos);
 
-            if (itemStack.hasTagCompound())
+            // A renamed item has a tag without saved settings
+            if (itemStack.hasTagCompound() && itemStack.getTagCompound().hasKey("HasRod"))
             {
                 NBTTagCompound nbt = itemStack.getTagCompound();
                 tank.rodCreateTime = nbt.getInteger("RodCreateTime");

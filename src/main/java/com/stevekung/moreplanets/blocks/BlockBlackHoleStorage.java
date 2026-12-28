@@ -104,7 +104,8 @@ public class BlockBlackHoleStorage extends BlockBaseMP implements ITileEntityPro
                     TileEntityBlackHoleStorage storage = (TileEntityBlackHoleStorage) tile;
                     storage.ownerUUID = player.getGameProfile().getId().toString();
 
-                    if (itemStack.hasTagCompound())
+                    // A renamed item has a tag without saved settings
+                    if (itemStack.hasTagCompound() && itemStack.getTagCompound().hasKey("Mode"))
                     {
                         storage.inventory = NonNullList.withSize(storage.getSizeInventory(), ItemStack.EMPTY);
                         storage.disableBlackHole = itemStack.getTagCompound().getBoolean("Disable");

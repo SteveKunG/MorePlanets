@@ -75,7 +75,8 @@ public class BlockShieldGenerator extends BlockAdvancedTileMP implements IDescri
             TileEntityShieldGenerator shield = (TileEntityShieldGenerator) tile;
             shield.onCreate(world, pos);
 
-            if (itemStack.hasTagCompound())
+            // A renamed item has a tag without saved settings
+            if (itemStack.hasTagCompound() && itemStack.getTagCompound().hasKey("ShieldSize"))
             {
                 NBTTagCompound nbt = itemStack.getTagCompound();
                 shield.storage.setEnergyStored(nbt.getFloat("EnergyStored"));

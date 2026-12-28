@@ -114,7 +114,7 @@ public class ItemBlockBlackHoleStorage extends ItemBlockDescriptionTESR
                 }
                 else
                 {
-                    if (itemStack.hasTagCompound())
+                    if (itemStack.hasTagCompound() && itemStack.getTagCompound().hasKey("Mode"))
                     {
                         NBTTagCompound nbt = itemStack.getTagCompound();
                         String mode = nbt.getString("Mode").equals("item") ? "Item" : nbt.getString("Mode").equals("item_and_xp") ? "Item/EXP" : "EXP";

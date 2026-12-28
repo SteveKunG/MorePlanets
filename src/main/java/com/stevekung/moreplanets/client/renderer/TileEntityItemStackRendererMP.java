@@ -129,7 +129,7 @@ public class TileEntityItemStackRendererMP extends TileEntityItemStackRenderer
             boolean createRod = false;
             int amount = 0;
 
-            if (itemStack.hasTagCompound())
+            if (itemStack.hasTagCompound() && itemStack.getTagCompound().hasKey("HasRod"))
             {
                 hasRod = itemStack.getTagCompound().getBoolean("HasRod");
                 createRod = itemStack.getTagCompound().getBoolean("CreateRod");
