@@ -309,10 +309,7 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
         }
         else
         {
-            FluidTank compositeTank = new FluidTank(this.fluidTank.getCapacity());
-            int capacity = this.fluidTank.getCapacity();
-            compositeTank.setCapacity(capacity);
-            return new FluidTankInfo[] { compositeTank.getInfo() };
+            return new FluidTankInfo[] { this.fluidTank.getInfo() };
         }
     }
 

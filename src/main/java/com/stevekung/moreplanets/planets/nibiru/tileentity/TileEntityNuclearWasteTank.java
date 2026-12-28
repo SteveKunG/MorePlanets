@@ -22,7 +22,6 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.FluidTank;
 import net.minecraftforge.fluids.FluidTankInfo;
 import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 import net.minecraftforge.fml.client.FMLClientHandler;
@@ -185,10 +184,7 @@ public class TileEntityNuclearWasteTank extends TileEntityDummy implements IMult
     @Override
     public FluidTankInfo[] getTankInfo(EnumFacing from)
     {
-        FluidTank compositeTank = new FluidTank(this.fluidTank.getCapacity());
-        int capacity = this.fluidTank.getCapacity();
-        compositeTank.setCapacity(capacity);
-        return new FluidTankInfo[] { compositeTank.getInfo() };
+        return new FluidTankInfo[] { this.fluidTank.getInfo() };
     }
 
     @Override
