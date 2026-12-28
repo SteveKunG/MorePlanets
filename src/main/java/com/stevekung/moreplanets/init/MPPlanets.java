@@ -67,7 +67,8 @@ public class MPPlanets
 
     public static void register()
     {
-        TeleportTypeMoon teleport = new TeleportTypeMoon();
+        TeleportTypeMoon teleportTypeMoon = new TeleportTypeMoon();
+        TeleportTypeOverworld teleportTypeOverworld = new TeleportTypeOverworld();
 
         CelestialRegistryUtils.register(MPPlanets.LAZENDUS_SOLAR_SYSTEM);
 
@@ -76,11 +77,11 @@ public class MPPlanets
         CelestialRegistryUtils.register(MPPlanets.NIBIRU);
         CelestialRegistryUtils.register(MPPlanets.FRONOS);
         CelestialRegistryUtils.register(MPPlanets.KOENTUS);
-        CelestialRegistryUtils.registerTeleportType(WorldProviderDiona.class, teleport);
-        CelestialRegistryUtils.registerTeleportType(WorldProviderChalos.class, teleport);
-        CelestialRegistryUtils.registerTeleportType(WorldProviderNibiru.class, teleport);
-        CelestialRegistryUtils.registerTeleportType(WorldProviderKoentus.class, teleport);
-        CelestialRegistryUtils.registerTeleportType(WorldProviderFronos.class, new TeleportTypeOverworld());
+        CelestialRegistryUtils.registerTeleportType(WorldProviderDiona.class, teleportTypeMoon);
+        CelestialRegistryUtils.registerTeleportType(WorldProviderChalos.class, teleportTypeOverworld);
+        CelestialRegistryUtils.registerTeleportType(WorldProviderNibiru.class, teleportTypeOverworld);
+        CelestialRegistryUtils.registerTeleportType(WorldProviderKoentus.class, teleportTypeMoon);
+        CelestialRegistryUtils.registerTeleportType(WorldProviderFronos.class, teleportTypeOverworld);
         CelestialRegistryUtils.registerRocketGui(WorldProviderDiona.class, "diona");
         CelestialRegistryUtils.registerRocketGui(WorldProviderChalos.class, "chalos");
         CelestialRegistryUtils.registerRocketGui(WorldProviderNibiru.class, "nibiru");
