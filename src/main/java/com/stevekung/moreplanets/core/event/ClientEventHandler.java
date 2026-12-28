@@ -141,8 +141,8 @@ public class ClientEventHandler
                         der.multiBlockClientLists.forEach((pos, state) -> MultiblockRendererUtils.renderBlock(renderPos.getX() - manager.renderPosX, renderPos.getY() - manager.renderPosY, renderPos.getZ() - manager.renderPosZ, pos, state));
                         der.multiTileClientLists.forEach((pos, tile2) -> MultiblockRendererUtils.renderTile(renderPos.getX() - manager.renderPosX, renderPos.getY() - manager.renderPosY, renderPos.getZ() - manager.renderPosZ, pos, tile2));
                     }
-                }
                 GlStateManager.popMatrix();
+            }
             }
             if (!ClientEventHandler.WASTE_RENDER_POS.isEmpty())
             {
