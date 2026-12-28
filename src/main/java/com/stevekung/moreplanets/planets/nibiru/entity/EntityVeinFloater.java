@@ -4,6 +4,7 @@ import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.lib.utils.JsonUtils;
 import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.init.MPItems;
+import com.stevekung.moreplanets.planets.nibiru.dimension.WorldProviderNibiru;
 import com.stevekung.moreplanets.planets.nibiru.entity.projectile.EntityVeinBall;
 import com.stevekung.moreplanets.planets.nibiru.entity.weather.EntityNibiruLightningBolt;
 import com.stevekung.moreplanets.utils.BossType;
@@ -35,7 +36,6 @@ import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.BossInfo;
 import net.minecraft.world.BossInfoServer;
 import net.minecraft.world.World;
-import net.minecraft.world.storage.WorldInfo;
 import net.minecraftforge.fml.common.network.NetworkRegistry.TargetPoint;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -45,6 +45,7 @@ import java.util.UUID;
 
 public class EntityVeinFloater extends EntityMob implements IMorePlanetsBoss, IEntityBreathable, ISpaceMob, IEntityMultiPart
 {
+    private static final int STORM_TIME = 100;
     private TileEntityDungeonSpawner<?> spawner;
     public int deathTicks;
     private int entitiesWithinLast;
@@ -123,7 +124,6 @@ public class EntityVeinFloater extends EntityMob implements IMorePlanetsBoss, IE
 
         if (this.getHealth() <= 0.0F)
         {
-            this.updateWeather(false);
             this.dataManager.set(VINE_PULL, false);
             return;
         }
@@ -133,7 +133,7 @@ public class EntityVeinFloater extends EntityMob implements IMorePlanetsBoss, IE
 
         if (this.getHealth() <= this.getMaxHealth() / 3)
         {
-            this.updateWeather(true);
+            this.updateStorm();
 
             if (this.rand.nextFloat() > 0.975F && !this.isDead)
             {
@@ -215,20 +215,12 @@ public class EntityVeinFloater extends EntityMob implements IMorePlanetsBoss, IE
         }
     }
 
-    private void updateWeather(boolean thunder)
+    private void updateStorm()
     {
-        if (this.world.isRemote)
+        if (!this.world.isRemote && this.world.provider instanceof WorldProviderNibiru)
         {
-            return;
+            ((WorldProviderNibiru) this.world.provider).setBossStorm(STORM_TIME);
         }
-
-        int time = (300 + this.rand.nextInt(600)) * 20;
-        WorldInfo worldInfo = this.world.getMinecraftServer().worlds[0].getWorldInfo();
-        worldInfo.setCleanWeatherTime(0);
-        worldInfo.setRainTime(time);
-        worldInfo.setThunderTime(time);
-        worldInfo.setRaining(true);
-        worldInfo.setThundering(thunder);
     }
 
     @Override

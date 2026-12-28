@@ -36,6 +36,8 @@ import java.util.List;
 
 public class WorldProviderNibiru extends WorldProviderMP
 {
+    private int bossStormTime;
+
     @Override
     public Vector3 getFogColor()
     {
@@ -124,6 +126,31 @@ public class WorldProviderNibiru extends WorldProviderMP
     {
         super.updateWeatherOverride();
         return false;
+    }
+
+    @Override
+    public void updateWeather()
+    {
+        float rain = this.world.rainingStrength;
+        float thunder = this.world.thunderingStrength;
+        super.updateWeather();
+
+        if (!this.world.isRemote && this.bossStormTime > 0)
+        {
+            this.bossStormTime--;
+            this.world.prevRainingStrength = rain;
+            this.world.rainingStrength = Math.min(rain + 0.01F, 1.0F);
+            this.world.prevThunderingStrength = thunder;
+            this.world.thunderingStrength = Math.min(thunder + 0.01F, 1.0F);
+        }
+    }
+
+    /**
+     * Start a storm on Nibiru only. The world info can't be used, all dimensions share it with the Overworld
+     */
+    public void setBossStorm(int time)
+    {
+        this.bossStormTime = time;
     }
 
     @Override
