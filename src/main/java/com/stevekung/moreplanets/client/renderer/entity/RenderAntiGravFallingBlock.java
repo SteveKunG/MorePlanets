@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.client.renderer.entity;
 
 import com.stevekung.lib.utils.client.GLConstants;
 import com.stevekung.moreplanets.entity.EntityAntiGravFallingBlock;
-
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockRendererDispatcher;

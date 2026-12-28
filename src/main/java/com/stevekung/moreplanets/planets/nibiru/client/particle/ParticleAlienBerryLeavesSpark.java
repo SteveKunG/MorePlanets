@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.planets.nibiru.client.particle;
 
 import com.stevekung.moreplanets.init.MPBlocks;
-
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.Particle;

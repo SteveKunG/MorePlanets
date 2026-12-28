@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.diona.client.renderer;
 
 import com.stevekung.lib.utils.client.GLConstants;
 import com.stevekung.lib.utils.client.RenderUtils;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;

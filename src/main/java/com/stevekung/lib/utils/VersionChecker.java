@@ -1,7 +1,5 @@
 package com.stevekung.lib.utils;
 
-import java.util.Map;
-
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.event.ClickEvent;
@@ -9,6 +7,8 @@ import net.minecraft.util.text.event.HoverEvent;
 import net.minecraftforge.common.ForgeVersion;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.versioning.ComparableVersion;
+
+import java.util.Map;
 
 public class VersionChecker
 {

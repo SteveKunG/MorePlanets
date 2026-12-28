@@ -1,13 +1,13 @@
 package com.stevekung.lib.mixin;
 
+import com.llamalad7.mixinextras.sugar.Local;
+import com.stevekung.lib.utils.EventHooksCommon;
+import net.minecraft.world.WorldServer;
+import net.minecraft.world.chunk.Chunk;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.world.WorldServer;
-import net.minecraft.world.chunk.Chunk;
-import com.stevekung.lib.utils.EventHooksCommon;
 
 @Mixin(WorldServer.class)
 class WorldServerMixin

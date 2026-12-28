@@ -6,7 +6,6 @@ import com.stevekung.moreplanets.items.capsule_effect.InfectedSporeProtectionEff
 import com.stevekung.moreplanets.planets.diona.potion.DarkEnergyEffect;
 import com.stevekung.moreplanets.planets.diona.potion.InfectedPurloniteEffect;
 import com.stevekung.moreplanets.planets.nibiru.potion.InfectedSporeEffect;
-
 import net.minecraft.potion.Potion;
 
 public class MPPotions

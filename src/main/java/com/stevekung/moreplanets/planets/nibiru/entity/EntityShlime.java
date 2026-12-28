@@ -1,16 +1,12 @@
 package com.stevekung.moreplanets.planets.nibiru.entity;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-
 import com.google.common.collect.Sets;
 import com.stevekung.moreplanets.init.*;
 import com.stevekung.moreplanets.planets.nibiru.entity.ai.EntityAIFleeNibiruThunder;
 import com.stevekung.moreplanets.planets.nibiru.entity.ai.EntityAIShlimeEatGrass;
 import com.stevekung.moreplanets.utils.entity.ISpaceMob;
 import com.stevekung.moreplanets.utils.entity.ai.PathNavigateGroundMP;
-
+import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityAgeable;
@@ -49,9 +45,10 @@ import net.minecraftforge.common.IShearable;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
-
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 public class EntityShlime extends EntityAnimal implements IShearable, ISpaceMob, IEntityBreathable
 {

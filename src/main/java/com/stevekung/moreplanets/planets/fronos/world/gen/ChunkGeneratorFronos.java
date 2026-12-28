@@ -6,7 +6,6 @@ import com.stevekung.lib.world.gen.MapGenRavineBase;
 import com.stevekung.lib.world.gen.WorldGenLiquidLake;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.utils.world.gen.ChunkGeneratorBaseMP;
-
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.math.BlockPos;

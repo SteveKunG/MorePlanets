@@ -1,12 +1,11 @@
 package com.stevekung.moreplanets.core.mixin.gs;
 
+import com.stevekung.moreplanets.utils.SurvivalPlanetUtils;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import com.stevekung.moreplanets.utils.SurvivalPlanetUtils;
 
 @Pseudo
 @Mixin(targets = "asmodeuscore.core.astronomy.dimension.world.worldengine.WE_WorldProviderSpace")

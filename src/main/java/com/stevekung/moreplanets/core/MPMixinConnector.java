@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.core;
 
 import org.spongepowered.asm.mixin.Mixins;
 import org.spongepowered.asm.mixin.connect.IMixinConnector;
-
 import zone.rong.mixinbooter.service.ModDiscoverer;
 
 public class MPMixinConnector implements IMixinConnector

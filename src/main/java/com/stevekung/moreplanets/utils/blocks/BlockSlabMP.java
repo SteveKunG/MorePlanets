@@ -1,9 +1,6 @@
 package com.stevekung.moreplanets.utils.blocks;
 
-import java.util.Random;
-
 import com.stevekung.moreplanets.core.MorePlanetsMod;
-
 import net.minecraft.block.BlockSlab;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
@@ -14,6 +11,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.World;
+
+import java.util.Random;
 
 public abstract class BlockSlabMP extends BlockSlab implements MorePlanetsBlock, ISlab
 {

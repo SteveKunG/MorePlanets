@@ -1,10 +1,6 @@
 package com.stevekung.moreplanets.utils.client.renderer;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
 import com.stevekung.moreplanets.utils.CompatibilityManagerMP;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.state.IBlockState;
@@ -12,6 +8,9 @@ import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.renderer.block.statemap.StateMapperBase;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @SideOnly(Side.CLIENT)
 public class StateMapperCTM extends StateMapperBase

@@ -1,7 +1,5 @@
 package com.stevekung.moreplanets.blocks;
 
-import java.util.Random;
-
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.lib.utils.JsonUtils;
 import com.stevekung.lib.utils.LangUtils;
@@ -16,7 +14,7 @@ import com.stevekung.moreplanets.utils.ItemDescription;
 import com.stevekung.moreplanets.utils.blocks.BlockBaseMP;
 import com.stevekung.moreplanets.utils.blocks.MPBlockCategory;
 import com.stevekung.moreplanets.utils.itemblocks.ItemRarity;
-
+import micdoodle8.mods.galacticraft.core.util.FluidUtil;
 import net.minecraft.block.Block;
 import net.minecraft.block.ITileEntityProvider;
 import net.minecraft.block.SoundType;
@@ -40,7 +38,7 @@ import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.core.util.FluidUtil;
+import java.util.Random;
 
 public class BlockBlackHoleStorage extends BlockBaseMP implements ITileEntityProvider, IDescription
 {

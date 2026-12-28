@@ -4,7 +4,6 @@ import com.stevekung.moreplanets.planets.chalos.client.model.ModelCheeseCubeEyeB
 import com.stevekung.moreplanets.planets.chalos.client.renderer.entity.layer.LayerCheeseCubeEyeBoss;
 import com.stevekung.moreplanets.planets.chalos.client.renderer.entity.layer.LayerCheeseCubeEyeBossDeath;
 import com.stevekung.moreplanets.planets.chalos.entity.EntityCheeseCubeEyeBoss;
-
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;

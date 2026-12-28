@@ -1,11 +1,11 @@
 package com.stevekung.moreplanets.items;
 
-import java.util.List;
-
 import com.stevekung.lib.utils.JsonUtils;
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.utils.items.ItemBaseMP;
-
+import micdoodle8.mods.galacticraft.api.world.IGalacticraftWorldProvider;
+import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
+import micdoodle8.mods.galacticraft.core.util.WorldUtil;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -18,11 +18,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.api.world.IGalacticraftWorldProvider;
-import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
-import micdoodle8.mods.galacticraft.core.util.WorldUtil;
-
 import javax.annotation.Nullable;
+import java.util.List;
 
 public class ItemSpaceWarperCore extends ItemBaseMP
 {

@@ -1,7 +1,5 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen;
 
-import java.util.List;
-
 import com.google.common.collect.Sets;
 import com.stevekung.lib.world.gen.MapGenCavesBase;
 import com.stevekung.lib.world.gen.MapGenRavineBase;
@@ -13,7 +11,7 @@ import com.stevekung.moreplanets.planets.nibiru.world.gen.structure.*;
 import com.stevekung.moreplanets.utils.world.gen.ChunkGeneratorBaseMP;
 import com.stevekung.moreplanets.utils.world.gen.dungeon.DungeonConfigurationMP;
 import com.stevekung.moreplanets.utils.world.gen.feature.WorldGenSpaceDungeons;
-
+import micdoodle8.mods.galacticraft.core.GCBlocks;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.init.Blocks;
@@ -24,7 +22,7 @@ import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.ChunkPrimer;
 
-import micdoodle8.mods.galacticraft.core.GCBlocks;
+import java.util.List;
 
 public class ChunkGeneratorNibiru extends ChunkGeneratorBaseMP
 {

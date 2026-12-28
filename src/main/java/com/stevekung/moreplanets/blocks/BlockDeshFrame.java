@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.blocks;
 
 import com.stevekung.moreplanets.utils.blocks.BlockBaseMP;
-
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.BlockFaceShape;

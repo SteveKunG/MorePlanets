@@ -1,11 +1,7 @@
 package com.stevekung.moreplanets.client.renderer;
 
-import java.io.IOException;
-import java.util.*;
-
 import com.google.common.base.Function;
 import com.google.common.collect.ImmutableMap;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.IBakedModel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -20,6 +16,9 @@ import net.minecraftforge.client.model.ModelLoaderRegistry;
 import net.minecraftforge.client.model.obj.OBJModel;
 import net.minecraftforge.common.model.IModelState;
 import net.minecraftforge.common.model.TRSRTransformation;
+
+import java.io.IOException;
+import java.util.*;
 
 public class OBJLoaderMP implements ICustomModelLoader
 {

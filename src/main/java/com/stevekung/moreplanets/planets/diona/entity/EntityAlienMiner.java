@@ -1,7 +1,5 @@
 package com.stevekung.moreplanets.planets.diona.entity;
 
-import java.util.Random;
-
 import com.google.common.base.Predicate;
 import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.init.MPBlocks;
@@ -10,7 +8,7 @@ import com.stevekung.moreplanets.init.MPPotions;
 import com.stevekung.moreplanets.init.MPSounds;
 import com.stevekung.moreplanets.utils.EnumParticleTypesMP;
 import com.stevekung.moreplanets.utils.entity.ISpaceMob;
-
+import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -35,9 +33,8 @@ import net.minecraftforge.fml.client.FMLClientHandler;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
-
 import javax.annotation.Nullable;
+import java.util.Random;
 
 public class EntityAlienMiner extends EntityMob implements IEntityBreathable, ISpaceMob
 {

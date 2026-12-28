@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.chalos.blocks;
 
 import com.stevekung.moreplanets.planets.chalos.tileentity.TileEntityChalosTreasureChest;
 import com.stevekung.moreplanets.utils.blocks.BlockTreasureChestMP;
-
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;

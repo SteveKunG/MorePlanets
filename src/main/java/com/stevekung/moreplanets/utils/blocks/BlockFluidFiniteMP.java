@@ -1,8 +1,7 @@
 package com.stevekung.moreplanets.utils.blocks;
 
-import com.stevekung.moreplanets.utils.blocks.fluid.LiquidUtils;
 import com.stevekung.moreplanets.utils.ModelNameGatherer;
-
+import com.stevekung.moreplanets.utils.blocks.fluid.LiquidUtils;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;

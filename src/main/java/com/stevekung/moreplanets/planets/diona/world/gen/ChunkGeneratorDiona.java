@@ -16,7 +16,6 @@ import com.stevekung.moreplanets.utils.world.gen.ChunkGeneratorBaseMP;
 import com.stevekung.moreplanets.utils.world.gen.dungeon.DungeonConfigurationMP;
 import com.stevekung.moreplanets.utils.world.gen.dungeon.RoomChestMP;
 import com.stevekung.moreplanets.utils.world.gen.feature.WorldGenSpaceDungeons;
-
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;

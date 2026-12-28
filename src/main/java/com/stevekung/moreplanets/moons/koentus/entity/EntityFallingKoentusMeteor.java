@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.moons.koentus.entity;
 
 import com.stevekung.moreplanets.init.MPBlocks;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;

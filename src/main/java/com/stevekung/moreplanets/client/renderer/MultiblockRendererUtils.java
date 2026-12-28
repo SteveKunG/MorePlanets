@@ -1,10 +1,7 @@
 package com.stevekung.moreplanets.client.renderer;
 
-import java.util.function.Predicate;
-
 import com.stevekung.moreplanets.planets.nibiru.client.model.ModelNuclearWasteTank;
 import com.stevekung.moreplanets.utils.ClientRendererUtils;
-
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
@@ -14,6 +11,8 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
+
+import java.util.function.Predicate;
 
 public class MultiblockRendererUtils
 {

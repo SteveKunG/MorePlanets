@@ -1,12 +1,9 @@
 package com.stevekung.moreplanets.planets.nibiru.blocks;
 
-import java.util.List;
-
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPSounds;
 import com.stevekung.moreplanets.utils.blocks.BlockBushMP;
 import com.stevekung.moreplanets.utils.blocks.MPBlockCategory;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
@@ -18,6 +15,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.fluids.BlockFluidBase;
 
 import javax.annotation.Nullable;
+import java.util.List;
 
 public class BlockSporelily extends BlockBushMP
 {

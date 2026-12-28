@@ -1,16 +1,16 @@
 package com.stevekung.moreplanets.items;
 
-import java.util.List;
-
 import com.stevekung.moreplanets.entity.projectile.EntityLaserBullet;
 import com.stevekung.moreplanets.entity.projectile.EntityLaserBullet.LaserType;
 import com.stevekung.moreplanets.init.MPItems;
 import com.stevekung.moreplanets.init.MPSounds;
 import com.stevekung.moreplanets.utils.BlocksItemsRegistry;
-import com.stevekung.moreplanets.utils.items.MPItemCategory;
 import com.stevekung.moreplanets.utils.items.ItemBaseMP;
+import com.stevekung.moreplanets.utils.items.MPItemCategory;
 import com.stevekung.moreplanets.utils.items.MorePlanetsItem;
-
+import micdoodle8.mods.galacticraft.api.item.ElectricItemHelper;
+import micdoodle8.mods.galacticraft.api.item.IItemElectric;
+import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
@@ -27,11 +27,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.api.item.ElectricItemHelper;
-import micdoodle8.mods.galacticraft.api.item.IItemElectric;
-import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
-
 import javax.annotation.Nullable;
+import java.util.List;
 
 public class ItemLaserGun extends ItemBaseMP implements MorePlanetsItem, IItemElectric
 {

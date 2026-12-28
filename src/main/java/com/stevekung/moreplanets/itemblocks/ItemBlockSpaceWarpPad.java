@@ -1,12 +1,10 @@
 package com.stevekung.moreplanets.itemblocks;
 
-import java.util.List;
-
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.lib.utils.client.ClientUtils;
 import com.stevekung.moreplanets.utils.IDescription;
 import com.stevekung.moreplanets.utils.itemblocks.ItemBlockMP;
-
+import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
 import net.minecraft.block.Block;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.ItemStack;
@@ -15,9 +13,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
-
 import javax.annotation.Nullable;
+import java.util.List;
 
 public class ItemBlockSpaceWarpPad extends ItemBlockMP
 {

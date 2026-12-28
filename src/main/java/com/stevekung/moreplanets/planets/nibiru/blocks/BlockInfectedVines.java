@@ -5,7 +5,6 @@ import com.stevekung.moreplanets.utils.blocks.BlockVinesMP;
 import com.stevekung.moreplanets.utils.blocks.MPBlockCategory;
 import com.stevekung.moreplanets.utils.entity.ISpaceMob;
 import com.stevekung.moreplanets.utils.entity.ISpaceMob.EnumMobType;
-
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;

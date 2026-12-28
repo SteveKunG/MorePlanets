@@ -1,7 +1,5 @@
 package com.stevekung.moreplanets.init;
 
-import static net.minecraftforge.common.BiomeDictionary.Type.*;
-
 import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.planets.chalos.world.gen.biome.BiomeChalosMountains;
 import com.stevekung.moreplanets.planets.chalos.world.gen.biome.BiomeChalosPlains;
@@ -12,8 +10,9 @@ import com.stevekung.moreplanets.planets.fronos.world.gen.biome.BiomeFronosFores
 import com.stevekung.moreplanets.planets.fronos.world.gen.biome.BiomeFronosMeadow;
 import com.stevekung.moreplanets.planets.nibiru.world.gen.biome.*;
 import com.stevekung.moreplanets.utils.world.gen.biome.BiomeMP;
-
 import net.minecraft.world.biome.Biome;
+
+import static net.minecraftforge.common.BiomeDictionary.Type.*;
 
 public class MPBiomes
 {

@@ -1,10 +1,9 @@
 package com.stevekung.moreplanets.utils;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
 import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.core.config.ConfigManagerMP;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class LoggerMP
 {

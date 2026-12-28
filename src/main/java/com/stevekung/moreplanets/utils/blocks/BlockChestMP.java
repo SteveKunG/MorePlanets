@@ -4,7 +4,6 @@ import com.stevekung.lib.utils.BlockStateProperty;
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.moreplanets.utils.itemblocks.ItemRarity;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityChestMP;
-
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.BlockFaceShape;

@@ -1,9 +1,5 @@
 package com.stevekung.moreplanets.utils.blocks;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Random;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockVine;
 import net.minecraft.block.SoundType;
@@ -25,6 +21,10 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.IShearable;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
 
 public class BlockVinesMP extends BlockBaseMP implements IShearable
 {

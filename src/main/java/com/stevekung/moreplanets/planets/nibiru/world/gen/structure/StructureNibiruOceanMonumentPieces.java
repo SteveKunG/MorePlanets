@@ -1,10 +1,7 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.structure;
 
-import java.util.*;
-
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityInfectedElderGuardian;
-
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
@@ -16,6 +13,8 @@ import net.minecraft.world.gen.structure.MapGenStructureIO;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.template.TemplateManager;
+
+import java.util.*;
 
 public class StructureNibiruOceanMonumentPieces
 {

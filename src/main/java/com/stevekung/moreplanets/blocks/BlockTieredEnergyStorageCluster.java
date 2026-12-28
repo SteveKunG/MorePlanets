@@ -1,7 +1,5 @@
 package com.stevekung.moreplanets.blocks;
 
-import java.util.Locale;
-
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.tileentity.TileEntityDarkEnergyStorageCluster;
@@ -13,7 +11,9 @@ import com.stevekung.moreplanets.utils.blocks.BlockTileMP;
 import com.stevekung.moreplanets.utils.blocks.MPBlockCategory;
 import com.stevekung.moreplanets.utils.itemblocks.ItemRarity;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityEnergyStorageClusterMP;
-
+import micdoodle8.mods.galacticraft.core.tile.IMachineSides;
+import micdoodle8.mods.galacticraft.core.tile.IMachineSidesProperties;
+import micdoodle8.mods.galacticraft.core.tile.IMachineSidesProperties.MachineSidesModel;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -35,9 +35,7 @@ import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
-import micdoodle8.mods.galacticraft.core.tile.IMachineSides;
-import micdoodle8.mods.galacticraft.core.tile.IMachineSidesProperties;
-import micdoodle8.mods.galacticraft.core.tile.IMachineSidesProperties.MachineSidesModel;
+import java.util.Locale;
 
 public class BlockTieredEnergyStorageCluster extends BlockTileMP implements IDescription
 {

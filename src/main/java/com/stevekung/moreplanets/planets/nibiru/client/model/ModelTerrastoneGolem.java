@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.planets.nibiru.client.model;
 
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityTerrastoneGolem;
-
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;

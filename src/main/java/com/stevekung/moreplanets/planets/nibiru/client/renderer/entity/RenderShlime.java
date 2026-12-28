@@ -3,7 +3,6 @@ package com.stevekung.moreplanets.planets.nibiru.client.renderer.entity;
 import com.stevekung.moreplanets.planets.nibiru.client.model.ModelShlime;
 import com.stevekung.moreplanets.planets.nibiru.client.renderer.entity.layer.LayerShlimeWool;
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityShlime;
-
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;

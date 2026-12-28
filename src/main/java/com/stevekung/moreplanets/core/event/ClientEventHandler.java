@@ -1,11 +1,5 @@
 package com.stevekung.moreplanets.core.event;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.util.*;
-
-import org.lwjgl.input.Keyboard;
-
 import com.google.common.collect.Maps;
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.lib.utils.client.ClientUtils;
@@ -32,7 +26,11 @@ import com.stevekung.moreplanets.utils.IMorePlanetsBoss;
 import com.stevekung.moreplanets.utils.SurvivalPlanetUtils;
 import com.stevekung.moreplanets.utils.blocks.fluid.LiquidUtils;
 import com.stevekung.moreplanets.utils.itemblocks.ItemRarity;
-
+import micdoodle8.mods.galacticraft.api.event.client.CelestialBodyRenderEvent;
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+import micdoodle8.mods.galacticraft.core.client.gui.screen.GuiCelestialSelection;
+import micdoodle8.mods.galacticraft.core.proxy.ClientProxyCore;
+import micdoodle8.mods.galacticraft.core.proxy.ClientProxyCore.EventSpecialRender;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.client.gui.GuiScreen;
@@ -69,12 +67,11 @@ import net.minecraftforge.fml.common.gameevent.TickEvent.PlayerTickEvent;
 import net.minecraftforge.fml.common.network.FMLNetworkEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+import org.lwjgl.input.Keyboard;
 
-import micdoodle8.mods.galacticraft.api.event.client.CelestialBodyRenderEvent;
-import micdoodle8.mods.galacticraft.core.GalacticraftCore;
-import micdoodle8.mods.galacticraft.core.client.gui.screen.GuiCelestialSelection;
-import micdoodle8.mods.galacticraft.core.proxy.ClientProxyCore;
-import micdoodle8.mods.galacticraft.core.proxy.ClientProxyCore.EventSpecialRender;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.util.*;
 
 public class ClientEventHandler
 {

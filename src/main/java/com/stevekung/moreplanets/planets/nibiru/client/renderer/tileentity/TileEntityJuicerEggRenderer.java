@@ -1,11 +1,9 @@
 package com.stevekung.moreplanets.planets.nibiru.client.renderer.tileentity;
 
-import java.util.Random;
-
 import com.stevekung.lib.utils.client.RenderUtils;
 import com.stevekung.moreplanets.planets.nibiru.client.model.ModelJuicerEgg;
 import com.stevekung.moreplanets.planets.nibiru.tileentity.TileEntityJuicerEgg;
-
+import micdoodle8.mods.galacticraft.planets.venus.entities.EntityJuicer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;
@@ -16,7 +14,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.planets.venus.entities.EntityJuicer;
+import java.util.Random;
 
 @SideOnly(Side.CLIENT)
 public class TileEntityJuicerEggRenderer extends TileEntitySpecialRenderer<TileEntityJuicerEgg>

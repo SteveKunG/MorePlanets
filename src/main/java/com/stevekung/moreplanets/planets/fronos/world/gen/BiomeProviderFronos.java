@@ -4,7 +4,6 @@ import com.stevekung.moreplanets.init.MPBiomes;
 import com.stevekung.moreplanets.planets.fronos.world.gen.biome.layer.GenLayerFronosBiome;
 import com.stevekung.moreplanets.planets.fronos.world.gen.biome.layer.GenLayerFronosRiver;
 import com.stevekung.moreplanets.planets.fronos.world.gen.biome.layer.GenLayerFronosRiverMix;
-
 import net.minecraft.init.Biomes;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.BiomeCache;

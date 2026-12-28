@@ -1,11 +1,11 @@
 package com.stevekung.lib.utils;
 
-import java.awt.Desktop;
-import java.net.URI;
-
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.network.IGuiHandler;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
+
+import java.awt.*;
+import java.net.URI;
 
 public class CommonUtils
 {

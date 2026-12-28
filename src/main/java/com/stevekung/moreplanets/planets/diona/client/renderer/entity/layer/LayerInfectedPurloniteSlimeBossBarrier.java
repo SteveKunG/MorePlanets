@@ -3,7 +3,6 @@ package com.stevekung.moreplanets.planets.diona.client.renderer.entity.layer;
 import com.stevekung.moreplanets.planets.diona.client.model.ModelInfectedPurloniteSlimeBoss;
 import com.stevekung.moreplanets.planets.diona.client.renderer.entity.RenderInfectedPurloniteSlimeBoss;
 import com.stevekung.moreplanets.planets.diona.entity.EntityInfectedPurloniteSlimeBoss;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.layers.LayerRenderer;

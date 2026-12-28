@@ -1,8 +1,8 @@
 package com.stevekung.lib.utils;
 
-import java.util.UUID;
-
 import net.minecraft.client.Minecraft;
+
+import java.util.UUID;
 
 public class GameProfileUtils
 {

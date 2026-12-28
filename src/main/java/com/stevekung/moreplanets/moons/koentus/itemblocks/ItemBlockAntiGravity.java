@@ -1,11 +1,9 @@
 package com.stevekung.moreplanets.moons.koentus.itemblocks;
 
 import com.stevekung.moreplanets.utils.itemblocks.ItemBlockMP;
-
+import micdoodle8.mods.galacticraft.core.TransformerHooks;
 import net.minecraft.block.Block;
 import net.minecraft.entity.item.EntityItem;
-
-import micdoodle8.mods.galacticraft.core.TransformerHooks;
 
 public class ItemBlockAntiGravity extends ItemBlockMP
 {

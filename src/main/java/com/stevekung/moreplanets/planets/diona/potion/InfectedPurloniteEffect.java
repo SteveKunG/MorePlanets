@@ -4,7 +4,6 @@ import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.moreplanets.init.MPPotions;
 import com.stevekung.moreplanets.utils.DamageSourceMP;
 import com.stevekung.moreplanets.utils.PotionMP;
-
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
 

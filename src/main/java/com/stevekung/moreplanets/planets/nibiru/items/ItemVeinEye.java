@@ -6,7 +6,6 @@ import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.planets.nibiru.blocks.BlockVeinFrame;
 import com.stevekung.moreplanets.planets.nibiru.entity.projectile.EntityVeinEye;
 import com.stevekung.moreplanets.utils.items.ItemBaseMP;
-
 import net.minecraft.block.state.BlockWorldState;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.block.state.pattern.BlockPattern;

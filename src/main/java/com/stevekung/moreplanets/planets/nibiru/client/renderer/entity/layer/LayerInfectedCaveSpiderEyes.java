@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.nibiru.client.renderer.entity.layer;
 
 import com.stevekung.moreplanets.planets.nibiru.client.renderer.entity.RenderInfectedCaveSpider;
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityInfectedCaveSpider;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;

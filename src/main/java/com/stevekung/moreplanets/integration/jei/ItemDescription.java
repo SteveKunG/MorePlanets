@@ -1,11 +1,10 @@
 package com.stevekung.moreplanets.integration.jei;
 
-import java.util.Locale;
-
 import com.stevekung.lib.utils.enums.CachedEnum;
 import com.stevekung.moreplanets.init.MPBlocks;
-
 import net.minecraft.util.text.TextFormatting;
+
+import java.util.Locale;
 
 public class ItemDescription
 {

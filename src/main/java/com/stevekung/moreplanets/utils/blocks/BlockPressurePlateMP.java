@@ -1,9 +1,6 @@
 package com.stevekung.moreplanets.utils.blocks;
 
-import java.util.List;
-
 import com.stevekung.moreplanets.core.MorePlanetsMod;
-
 import net.minecraft.block.BlockBasePressurePlate;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -17,6 +14,8 @@ import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+
+import java.util.List;
 
 public class BlockPressurePlateMP extends BlockBasePressurePlate implements MorePlanetsBlock
 {

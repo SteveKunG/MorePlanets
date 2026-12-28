@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.inventory;
 
 import com.stevekung.moreplanets.init.MPBlocks;
-
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.Item;

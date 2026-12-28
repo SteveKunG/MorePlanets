@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.core.capability;
 
 import com.stevekung.lib.utils.CommonUtils;
 import com.stevekung.moreplanets.core.MorePlanetsMod;
-
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTBase;

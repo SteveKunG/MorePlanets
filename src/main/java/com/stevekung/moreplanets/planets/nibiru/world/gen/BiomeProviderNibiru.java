@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.nibiru.world.gen;
 
 import com.stevekung.moreplanets.init.MPBiomes;
 import com.stevekung.moreplanets.planets.nibiru.world.gen.biome.layer.*;
-
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.BiomeCache;
 import net.minecraft.world.biome.BiomeProvider;

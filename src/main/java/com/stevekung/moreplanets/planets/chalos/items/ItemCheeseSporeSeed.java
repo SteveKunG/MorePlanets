@@ -1,9 +1,8 @@
 package com.stevekung.moreplanets.planets.chalos.items;
 
 import com.stevekung.moreplanets.init.MPBlocks;
-import com.stevekung.moreplanets.utils.items.MPItemCategory;
 import com.stevekung.moreplanets.utils.items.ItemBaseMP;
-
+import com.stevekung.moreplanets.utils.items.MPItemCategory;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;

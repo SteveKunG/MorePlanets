@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.nibiru.blocks;
 
 import com.stevekung.moreplanets.planets.nibiru.tileentity.TileEntityNibiruTreasureChest;
 import com.stevekung.moreplanets.utils.blocks.BlockTreasureChestMP;
-
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;

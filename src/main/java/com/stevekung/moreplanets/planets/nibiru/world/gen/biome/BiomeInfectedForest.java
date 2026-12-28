@@ -1,13 +1,12 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.biome;
 
-import java.util.Random;
-
 import com.stevekung.lib.utils.WorldDecorateUtils;
 import com.stevekung.moreplanets.planets.nibiru.world.gen.feature.WorldGenInfectedRoofedTree;
-
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenAbstractTree;
+
+import java.util.Random;
 
 public class BiomeInfectedForest extends BiomeNibiru
 {

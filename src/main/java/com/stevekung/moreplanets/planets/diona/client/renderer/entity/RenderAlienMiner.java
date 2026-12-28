@@ -4,7 +4,6 @@ import com.stevekung.lib.utils.client.GLConstants;
 import com.stevekung.moreplanets.planets.diona.client.model.ModelAlienMiner;
 import com.stevekung.moreplanets.planets.diona.client.renderer.entity.layer.LayerGlowingAlienMiner;
 import com.stevekung.moreplanets.planets.diona.entity.EntityAlienMiner;
-
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;

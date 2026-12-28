@@ -1,14 +1,12 @@
 package com.stevekung.moreplanets.planets.nibiru.blocks;
 
-import java.util.Random;
-
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.moreplanets.init.MPSounds;
 import com.stevekung.moreplanets.planets.nibiru.tileentity.TileEntityJuicerEgg;
 import com.stevekung.moreplanets.utils.blocks.BlockBaseMP;
 import com.stevekung.moreplanets.utils.blocks.MPBlockCategory;
 import com.stevekung.moreplanets.utils.itemblocks.ItemRarity;
-
+import micdoodle8.mods.galacticraft.planets.venus.entities.EntityJuicer;
 import net.minecraft.block.ITileEntityProvider;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.BlockFaceShape;
@@ -22,7 +20,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
-import micdoodle8.mods.galacticraft.planets.venus.entities.EntityJuicer;
+import java.util.Random;
 
 public class BlockJuicerEgg extends BlockBaseMP implements ITileEntityProvider
 {

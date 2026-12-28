@@ -1,9 +1,6 @@
 package com.stevekung.moreplanets.utils.world.gen.feature;
 
-import java.util.Random;
-
 import com.stevekung.moreplanets.init.MPBlocks;
-
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.template.ITemplateProcessor;
@@ -11,6 +8,7 @@ import net.minecraft.world.gen.structure.template.PlacementSettings;
 import net.minecraft.world.gen.structure.template.Template;
 
 import javax.annotation.Nullable;
+import java.util.Random;
 
 public class ElectricFireBlockProcessor implements ITemplateProcessor
 {

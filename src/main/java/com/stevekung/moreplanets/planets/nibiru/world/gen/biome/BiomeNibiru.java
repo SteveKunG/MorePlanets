@@ -1,7 +1,5 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.biome;
 
-import java.util.Random;
-
 import com.stevekung.lib.world.gen.WorldGenFlowersBase;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.planets.nibiru.entity.*;
@@ -11,7 +9,6 @@ import com.stevekung.moreplanets.planets.nibiru.world.gen.feature.WorldGenInfect
 import com.stevekung.moreplanets.planets.nibiru.world.gen.feature.WorldGenInfectedVinesDirt;
 import com.stevekung.moreplanets.planets.nibiru.world.gen.feature.WorldGenNibiruFossils;
 import com.stevekung.moreplanets.utils.world.gen.biome.BiomeMP;
-
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
@@ -21,6 +18,8 @@ import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.ChunkPrimer;
 import net.minecraft.world.gen.feature.WorldGenAbstractTree;
 import net.minecraft.world.gen.feature.WorldGenerator;
+
+import java.util.Random;
 
 public class BiomeNibiru extends BiomeMP
 {

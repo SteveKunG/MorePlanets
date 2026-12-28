@@ -1,8 +1,7 @@
 package com.stevekung.moreplanets.utils.items;
 
-import net.minecraft.entity.item.EntityItem;
-
 import micdoodle8.mods.galacticraft.core.TransformerHooks;
+import net.minecraft.entity.item.EntityItem;
 
 public class ItemAntiGravity extends ItemBaseMP
 {

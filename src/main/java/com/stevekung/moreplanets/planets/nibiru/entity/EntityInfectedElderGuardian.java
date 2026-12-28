@@ -4,7 +4,6 @@ import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.init.MPLootTables;
 import com.stevekung.moreplanets.init.MPPotions;
 import com.stevekung.moreplanets.utils.EnumParticleTypesMP;
-
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.MobEffects;

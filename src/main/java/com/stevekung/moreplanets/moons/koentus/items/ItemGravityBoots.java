@@ -4,14 +4,12 @@ import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.moreplanets.utils.itemblocks.ItemRarity;
 import com.stevekung.moreplanets.utils.items.MPItemCategory;
 import com.stevekung.moreplanets.utils.items.armor.ItemArmorMP;
-
+import micdoodle8.mods.galacticraft.api.item.IArmorGravity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-
-import micdoodle8.mods.galacticraft.api.item.IArmorGravity;
 
 public class ItemGravityBoots extends ItemArmorMP implements IArmorGravity
 {

@@ -1,11 +1,9 @@
 package com.stevekung.moreplanets.integration.waila;
 
-import java.util.List;
-
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.utils.blocks.BlockFurnaceMP;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityFurnaceMP;
-
+import mcp.mobius.waila.api.*;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -14,7 +12,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-import mcp.mobius.waila.api.*;
+import java.util.List;
 
 public class HUDHandlerFurnaceMP implements IWailaDataProvider
 {

@@ -1,14 +1,9 @@
 package com.stevekung.moreplanets.utils.blocks;
 
-import java.util.ArrayList;
-import java.util.Locale;
-import java.util.Random;
-
 import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPItems;
 import com.stevekung.moreplanets.utils.EnumParticleTypesMP;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLeaves;
 import net.minecraft.block.BlockPlanks;
@@ -26,6 +21,10 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+
+import java.util.ArrayList;
+import java.util.Locale;
+import java.util.Random;
 
 public class BlockLeavesMP extends BlockLeaves implements MorePlanetsBlock
 {

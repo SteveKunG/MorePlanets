@@ -1,13 +1,10 @@
 package com.stevekung.moreplanets.planets.fronos.entity;
 
-import java.util.UUID;
-
 import com.stevekung.moreplanets.init.MPItems;
 import com.stevekung.moreplanets.init.MPLootTables;
 import com.stevekung.moreplanets.planets.fronos.entity.ai.EntityAIFaceTexture;
 import com.stevekung.moreplanets.planets.fronos.entity.ai.EntityAIFronosPanic;
 import com.stevekung.moreplanets.planets.fronos.entity.ai.EntityAIFronosTempt;
-
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -20,6 +17,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
 
 import javax.annotation.Nullable;
+import java.util.UUID;
 
 public class EntityBearry extends EntityFronosPet
 {

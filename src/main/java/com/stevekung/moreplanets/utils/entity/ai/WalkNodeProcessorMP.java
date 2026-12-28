@@ -1,8 +1,5 @@
 package com.stevekung.moreplanets.utils.entity.ai;
 
-import java.util.HashSet;
-import java.util.Set;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLiving;
@@ -13,6 +10,9 @@ import net.minecraft.pathfinding.WalkNodeProcessor;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.fluids.BlockFluidBase;
+
+import java.util.HashSet;
+import java.util.Set;
 
 public class WalkNodeProcessorMP extends WalkNodeProcessor
 {

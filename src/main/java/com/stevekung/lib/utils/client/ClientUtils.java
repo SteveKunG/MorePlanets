@@ -1,5 +1,6 @@
 package com.stevekung.lib.utils.client;
 
+import com.stevekung.lib.utils.JsonUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.util.text.ITextComponent;
@@ -7,7 +8,6 @@ import net.minecraft.util.text.Style;
 import net.minecraftforge.client.ClientCommandHandler;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.relauncher.Side;
-import com.stevekung.lib.utils.JsonUtils;
 
 public class ClientUtils
 {

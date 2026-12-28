@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.nibiru.client.renderer.entity;
 
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityTerrasquid;
 import com.stevekung.moreplanets.utils.client.renderer.entity.layer.LayerGlowingTexture;
-
 import net.minecraft.client.model.ModelSquid;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderLiving;

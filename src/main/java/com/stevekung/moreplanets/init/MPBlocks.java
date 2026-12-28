@@ -1,10 +1,5 @@
 package com.stevekung.moreplanets.init;
 
-import java.util.Collections;
-import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.StreamSupport;
-
 import com.google.common.collect.Sets;
 import com.stevekung.lib.utils.BlockUtils;
 import com.stevekung.lib.utils.ColorUtils;
@@ -35,7 +30,6 @@ import com.stevekung.moreplanets.utils.blocks.*;
 import com.stevekung.moreplanets.utils.blocks.BlockStairsMP.EnumStairsType;
 import com.stevekung.moreplanets.utils.blocks.fluid.FluidMP;
 import com.stevekung.moreplanets.utils.itemblocks.*;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFire;
 import net.minecraft.block.SoundType;
@@ -44,6 +38,11 @@ import net.minecraft.item.EnumDyeColor;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
+
+import java.util.Collections;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 public class MPBlocks
 {

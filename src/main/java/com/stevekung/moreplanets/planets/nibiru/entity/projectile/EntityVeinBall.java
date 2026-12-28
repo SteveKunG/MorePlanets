@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.planets.nibiru.entity.projectile;
 
 import com.stevekung.moreplanets.utils.entity.EntityFireballMP;
-
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.math.RayTraceResult;

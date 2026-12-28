@@ -1,12 +1,12 @@
 package com.stevekung.moreplanets.planets.diona.world.gen.structure;
 
-import java.util.Random;
-
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.MapGenStructure;
 import net.minecraft.world.gen.structure.MapGenStructureIO;
 import net.minecraft.world.gen.structure.StructureStart;
+
+import java.util.Random;
 
 public class MapGenDionaMineshaft extends MapGenStructure
 {

@@ -1,13 +1,10 @@
 package com.stevekung.moreplanets.planets.nibiru.blocks;
 
-import java.util.Random;
-
 import com.stevekung.lib.utils.BlockStateProperty;
 import com.stevekung.lib.utils.BlockUtils;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPItems;
 import com.stevekung.moreplanets.utils.blocks.BlockBushMP;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.BlockStateContainer;
@@ -24,6 +21,8 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+
+import java.util.Random;
 
 public class BlockInfectedSugarCane extends BlockBushMP
 {

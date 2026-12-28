@@ -1,13 +1,11 @@
 package com.stevekung.moreplanets.init;
 
-import java.util.Random;
-
 import com.stevekung.moreplanets.core.MorePlanetsMod;
-
+import micdoodle8.mods.galacticraft.api.GalacticraftRegistry;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 
-import micdoodle8.mods.galacticraft.api.GalacticraftRegistry;
+import java.util.Random;
 
 public class MPLootTables
 {

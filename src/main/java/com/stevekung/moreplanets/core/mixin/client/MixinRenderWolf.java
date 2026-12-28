@@ -1,14 +1,13 @@
 package com.stevekung.moreplanets.core.mixin.client;
 
+import net.minecraft.client.renderer.entity.RenderWolf;
+import net.minecraft.entity.passive.EntityWolf;
+import net.minecraft.util.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import net.minecraft.client.renderer.entity.RenderWolf;
-import net.minecraft.entity.passive.EntityWolf;
-import net.minecraft.util.ResourceLocation;
 
 @Mixin(RenderWolf.class)
 public class MixinRenderWolf

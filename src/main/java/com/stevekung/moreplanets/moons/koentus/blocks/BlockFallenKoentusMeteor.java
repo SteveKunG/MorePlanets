@@ -1,14 +1,11 @@
 package com.stevekung.moreplanets.moons.koentus.blocks;
 
-import java.util.Random;
-
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.moons.koentus.entity.EntityFallingKoentusMeteor;
 import com.stevekung.moreplanets.utils.EnumParticleTypesMP;
 import com.stevekung.moreplanets.utils.blocks.BlockFallingMP;
 import com.stevekung.moreplanets.utils.blocks.MPBlockCategory;
-
 import net.minecraft.block.BlockFalling;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.BlockFaceShape;
@@ -25,6 +22,8 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+
+import java.util.Random;
 
 public class BlockFallenKoentusMeteor extends BlockFallingMP
 {

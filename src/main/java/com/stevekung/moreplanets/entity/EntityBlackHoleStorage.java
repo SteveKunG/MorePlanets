@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.entity;
 
 import com.stevekung.moreplanets.tileentity.TileEntityBlackHoleStorage;
-
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.MoverType;
 import net.minecraft.entity.item.EntityItem;

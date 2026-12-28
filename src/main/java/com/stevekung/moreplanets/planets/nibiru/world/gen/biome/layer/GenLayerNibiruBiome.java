@@ -1,17 +1,16 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.biome.layer;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.google.common.collect.ImmutableList;
 import com.stevekung.lib.utils.enums.CachedEnum;
 import com.stevekung.moreplanets.init.MPBiomes;
-
 import net.minecraft.util.WeightedRandom;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 import net.minecraftforge.common.BiomeManager;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class GenLayerNibiruBiome extends GenLayer
 {

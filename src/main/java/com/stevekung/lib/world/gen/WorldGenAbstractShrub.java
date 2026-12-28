@@ -1,10 +1,10 @@
 package com.stevekung.lib.world.gen;
 
-import java.util.Random;
-
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+
+import java.util.Random;
 
 public abstract class WorldGenAbstractShrub extends WorldGenAbstractTree
 {

@@ -1,8 +1,5 @@
 package com.stevekung.moreplanets.planets.nibiru.dimension;
 
-import java.util.Arrays;
-import java.util.List;
-
 import com.stevekung.moreplanets.core.config.ConfigManagerMP;
 import com.stevekung.moreplanets.init.*;
 import com.stevekung.moreplanets.planets.nibiru.client.sky.CloudRendererNibiru;
@@ -11,7 +8,14 @@ import com.stevekung.moreplanets.planets.nibiru.client.sky.WeatherRendererNibiru
 import com.stevekung.moreplanets.planets.nibiru.world.gen.BiomeProviderNibiru;
 import com.stevekung.moreplanets.planets.nibiru.world.gen.ChunkGeneratorNibiru;
 import com.stevekung.moreplanets.utils.dimension.WorldProviderMP;
-
+import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
+import micdoodle8.mods.galacticraft.api.recipe.SchematicRegistry;
+import micdoodle8.mods.galacticraft.api.vector.Vector3;
+import micdoodle8.mods.galacticraft.core.GCItems;
+import micdoodle8.mods.galacticraft.core.entities.player.GCPlayerStats;
+import micdoodle8.mods.galacticraft.planets.asteroids.items.AsteroidsItems;
+import micdoodle8.mods.galacticraft.planets.mars.items.MarsItems;
+import micdoodle8.mods.galacticraft.planets.venus.VenusItems;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
@@ -27,14 +31,8 @@ import net.minecraft.world.gen.IChunkGenerator;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
-import micdoodle8.mods.galacticraft.api.recipe.SchematicRegistry;
-import micdoodle8.mods.galacticraft.api.vector.Vector3;
-import micdoodle8.mods.galacticraft.core.GCItems;
-import micdoodle8.mods.galacticraft.core.entities.player.GCPlayerStats;
-import micdoodle8.mods.galacticraft.planets.asteroids.items.AsteroidsItems;
-import micdoodle8.mods.galacticraft.planets.mars.items.MarsItems;
-import micdoodle8.mods.galacticraft.planets.venus.VenusItems;
+import java.util.Arrays;
+import java.util.List;
 
 public class WorldProviderNibiru extends WorldProviderMP
 {

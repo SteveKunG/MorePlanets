@@ -3,7 +3,6 @@ package com.stevekung.moreplanets.client.renderer.tileentity;
 import com.stevekung.lib.client.event.ClientEventHandler;
 import com.stevekung.moreplanets.client.model.ModelShieldGenerator;
 import com.stevekung.moreplanets.tileentity.TileEntityShieldGenerator;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;

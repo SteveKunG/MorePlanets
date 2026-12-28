@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.fronos.client.render.entity;
 
 import com.stevekung.moreplanets.planets.fronos.client.model.ModelGiantBlueberry;
 import com.stevekung.moreplanets.planets.fronos.entity.EntityGiantBlueberry;
-
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;

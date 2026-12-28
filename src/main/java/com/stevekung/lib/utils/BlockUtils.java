@@ -1,5 +1,6 @@
 package com.stevekung.lib.utils;
 
+import com.stevekung.lib.utils.enums.EnumHarvestLevel;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.init.Blocks;
@@ -7,7 +8,6 @@ import net.minecraft.item.Item;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.BlockFluidBase;
-import com.stevekung.lib.utils.enums.EnumHarvestLevel;
 
 public class BlockUtils
 {

@@ -3,7 +3,6 @@ package com.stevekung.moreplanets.client.renderer.entity;
 import com.stevekung.lib.utils.client.GLConstants;
 import com.stevekung.moreplanets.entity.projectile.EntitySpaceFishHook;
 import com.stevekung.moreplanets.init.MPItems;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;

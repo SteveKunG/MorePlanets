@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.nibiru.entity.ai;
 
 import com.stevekung.moreplanets.init.MPItems;
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityNibiruVillager;
-
 import net.minecraft.entity.ai.EntityAIWatchClosest2;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.init.Items;

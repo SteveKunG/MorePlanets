@@ -3,7 +3,6 @@ package com.stevekung.moreplanets.planets.nibiru.blocks;
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.moreplanets.utils.blocks.BlockBreakableMP;
 import com.stevekung.moreplanets.utils.blocks.MPBlockCategory;
-
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;

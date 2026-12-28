@@ -2,9 +2,8 @@ package com.stevekung.moreplanets.planets.nibiru.items;
 
 import com.stevekung.lib.utils.BlockStateProperty;
 import com.stevekung.moreplanets.init.MPBlocks;
-import com.stevekung.moreplanets.utils.items.MPItemCategory;
 import com.stevekung.moreplanets.utils.items.ItemBaseMP;
-
+import com.stevekung.moreplanets.utils.items.MPItemCategory;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockSnow;
 import net.minecraft.block.SoundType;

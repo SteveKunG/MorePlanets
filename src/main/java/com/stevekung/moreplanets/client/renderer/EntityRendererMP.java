@@ -36,7 +36,6 @@ import com.stevekung.moreplanets.planets.nibiru.entity.*;
 import com.stevekung.moreplanets.planets.nibiru.entity.projectile.*;
 import com.stevekung.moreplanets.planets.nibiru.entity.weather.EntityNibiruLightningBolt;
 import com.stevekung.moreplanets.utils.client.renderer.entity.RenderSnowballMP;
-
 import net.minecraft.item.ItemStack;
 
 public class EntityRendererMP

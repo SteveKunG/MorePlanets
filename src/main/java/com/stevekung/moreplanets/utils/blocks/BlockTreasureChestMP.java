@@ -3,7 +3,6 @@ package com.stevekung.moreplanets.utils.blocks;
 import com.stevekung.lib.utils.BlockStateProperty;
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.moreplanets.utils.itemblocks.ItemRarity;
-
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.block.state.BlockStateContainer;

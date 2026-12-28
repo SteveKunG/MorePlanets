@@ -1,14 +1,9 @@
 package com.stevekung.moreplanets.planets.fronos.blocks;
 
-import java.util.EnumMap;
-import java.util.Locale;
-import java.util.Map;
-
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.moreplanets.init.MPSounds;
 import com.stevekung.moreplanets.utils.blocks.BlockBreakableMP;
 import com.stevekung.moreplanets.utils.blocks.MPBlockCategory;
-
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
@@ -20,6 +15,9 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
+import java.util.EnumMap;
+import java.util.Locale;
+import java.util.Map;
 
 public class BlockJelly extends BlockBreakableMP
 {

@@ -4,7 +4,6 @@ import com.stevekung.lib.utils.enums.CachedEnum;
 import com.stevekung.moreplanets.planets.nibiru.client.model.ModelShlimeFur;
 import com.stevekung.moreplanets.planets.nibiru.client.renderer.entity.RenderShlime;
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityShlime;
-
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.layers.LayerRenderer;
 import net.minecraft.entity.passive.EntitySheep;

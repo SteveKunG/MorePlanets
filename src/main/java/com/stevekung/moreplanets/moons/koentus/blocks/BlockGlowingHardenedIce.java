@@ -1,9 +1,6 @@
 package com.stevekung.moreplanets.moons.koentus.blocks;
 
-import java.util.Random;
-
 import com.stevekung.moreplanets.utils.blocks.BlockIceMP;
-
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.passive.EntitySheep;
@@ -19,6 +16,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
+import java.util.Random;
 
 public class BlockGlowingHardenedIce extends BlockIceMP
 {

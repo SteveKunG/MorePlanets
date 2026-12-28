@@ -27,7 +27,6 @@ import com.stevekung.moreplanets.planets.fronos.entity.EntityMarshmallow;
 import com.stevekung.moreplanets.planets.nibiru.entity.*;
 import com.stevekung.moreplanets.planets.nibiru.entity.projectile.*;
 import com.stevekung.moreplanets.planets.nibiru.entity.weather.EntityNibiruLightningBolt;
-
 import net.minecraft.entity.EntityLiving.SpawnPlacementType;
 
 public class MPEntities

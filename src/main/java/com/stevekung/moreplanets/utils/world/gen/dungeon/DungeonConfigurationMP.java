@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.utils.world.gen.dungeon;
 
 import com.stevekung.moreplanets.utils.LoggerMP;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.nbt.NBTTagCompound;

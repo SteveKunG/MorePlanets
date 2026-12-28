@@ -1,10 +1,10 @@
 package com.stevekung.moreplanets.integration.jei;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class MPJEIRecipes
 {

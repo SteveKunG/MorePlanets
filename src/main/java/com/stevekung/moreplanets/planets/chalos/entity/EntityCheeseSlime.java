@@ -5,7 +5,6 @@ import com.stevekung.moreplanets.init.MPItems;
 import com.stevekung.moreplanets.init.MPLootTables;
 import com.stevekung.moreplanets.utils.EnumParticleTypesMP;
 import com.stevekung.moreplanets.utils.entity.EntitySlimeBaseMP;
-
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;

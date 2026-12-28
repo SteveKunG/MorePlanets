@@ -7,7 +7,6 @@ import com.stevekung.moreplanets.planets.fronos.entity.ai.EntityAIFaceTexture;
 import com.stevekung.moreplanets.planets.fronos.entity.ai.EntityAIFronosPanic;
 import com.stevekung.moreplanets.planets.fronos.entity.ai.EntityAIFronosTempt;
 import com.stevekung.moreplanets.utils.entity.ai.PathNavigateGroundMP;
-
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;

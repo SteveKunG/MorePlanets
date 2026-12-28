@@ -1,13 +1,11 @@
 package com.stevekung.moreplanets.core.mixin.gc;
 
+import com.stevekung.moreplanets.utils.SurvivalPlanetUtils;
+import micdoodle8.mods.galacticraft.api.prefab.world.gen.WorldProviderSpace;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import com.stevekung.moreplanets.utils.SurvivalPlanetUtils;
-
-import micdoodle8.mods.galacticraft.api.prefab.world.gen.WorldProviderSpace;
 
 @Mixin(WorldProviderSpace.class)
 public class MixinWorldProviderSpace

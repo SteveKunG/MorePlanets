@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.utils.items;
 
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.init.MPBlocks;
-
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.MobEffects;

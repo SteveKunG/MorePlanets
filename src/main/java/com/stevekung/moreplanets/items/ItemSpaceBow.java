@@ -6,7 +6,7 @@ import com.stevekung.moreplanets.init.MPItems;
 import com.stevekung.moreplanets.utils.itemblocks.ItemRarity;
 import com.stevekung.moreplanets.utils.items.MPItemCategory;
 import com.stevekung.moreplanets.utils.items.MorePlanetsItem;
-
+import micdoodle8.mods.galacticraft.planets.mars.items.MarsItems;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EntityLivingBase;
@@ -24,8 +24,6 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
-
-import micdoodle8.mods.galacticraft.planets.mars.items.MarsItems;
 
 public class ItemSpaceBow extends ItemBow implements MorePlanetsItem
 {

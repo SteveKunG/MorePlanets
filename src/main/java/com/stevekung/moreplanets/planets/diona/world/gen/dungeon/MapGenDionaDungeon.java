@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.diona.world.gen.dungeon;
 
 import com.stevekung.moreplanets.utils.world.gen.dungeon.DungeonConfigurationMP;
 import com.stevekung.moreplanets.utils.world.gen.dungeon.MapGenDungeonMP;
-
 import net.minecraft.world.gen.structure.MapGenStructureIO;
 
 public class MapGenDionaDungeon extends MapGenDungeonMP

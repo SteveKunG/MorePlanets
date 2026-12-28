@@ -1,10 +1,8 @@
 package com.stevekung.moreplanets.utils;
 
-import java.util.List;
-
 import com.stevekung.moreplanets.client.renderer.OBJLoaderMP;
 import com.stevekung.moreplanets.utils.client.model.ModelBipedTranslucent;
-
+import micdoodle8.mods.galacticraft.core.wrappers.ModelTransformWrapper;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.renderer.block.model.IBakedModel;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
@@ -15,7 +13,7 @@ import net.minecraftforge.common.model.IModelState;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.core.wrappers.ModelTransformWrapper;
+import java.util.List;
 
 @SideOnly(Side.CLIENT)
 public class ModelRegistryUtils

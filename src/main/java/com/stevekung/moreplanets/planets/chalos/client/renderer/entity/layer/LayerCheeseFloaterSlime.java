@@ -3,7 +3,6 @@ package com.stevekung.moreplanets.planets.chalos.client.renderer.entity.layer;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.planets.chalos.client.renderer.entity.RenderCheeseFloater;
 import com.stevekung.moreplanets.planets.chalos.entity.EntityCheeseFloater;
-
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.renderer.entity.layers.LayerRenderer;

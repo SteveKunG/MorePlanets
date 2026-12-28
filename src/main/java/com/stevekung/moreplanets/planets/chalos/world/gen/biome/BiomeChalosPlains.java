@@ -1,13 +1,12 @@
 package com.stevekung.moreplanets.planets.chalos.world.gen.biome;
 
-import java.util.Random;
-
 import com.stevekung.lib.utils.WorldDecorateUtils;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.utils.world.gen.feature.WorldGenDoublePlantMP;
-
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+
+import java.util.Random;
 
 public class BiomeChalosPlains extends BiomeChalos
 {

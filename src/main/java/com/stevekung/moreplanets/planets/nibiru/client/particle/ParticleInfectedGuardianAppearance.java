@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.planets.nibiru.client.particle;
 
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityInfectedElderGuardian;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.renderer.BufferBuilder;

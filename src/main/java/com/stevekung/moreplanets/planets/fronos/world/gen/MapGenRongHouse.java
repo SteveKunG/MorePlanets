@@ -1,17 +1,16 @@
 package com.stevekung.moreplanets.planets.fronos.world.gen;
 
-import java.util.Collections;
-import java.util.Random;
-
 import com.stevekung.moreplanets.init.MPBiomes;
 import com.stevekung.moreplanets.utils.LoggerMP;
-
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.MapGenStructure;
 import net.minecraft.world.gen.structure.MapGenStructureIO;
 import net.minecraft.world.gen.structure.StructureStart;
+
+import java.util.Collections;
+import java.util.Random;
 
 public class MapGenRongHouse extends MapGenStructure
 {

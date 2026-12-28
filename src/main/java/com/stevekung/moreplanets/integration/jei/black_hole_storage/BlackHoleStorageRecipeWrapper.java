@@ -1,11 +1,11 @@
 package com.stevekung.moreplanets.integration.jei.black_hole_storage;
 
-import java.util.ArrayList;
-
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.ingredients.VanillaTypes;
 import mezz.jei.api.recipe.IRecipeWrapper;
 import micdoodle8.mods.galacticraft.api.recipe.INasaWorkbenchRecipe;
+
+import java.util.ArrayList;
 
 public class BlackHoleStorageRecipeWrapper implements IRecipeWrapper
 {

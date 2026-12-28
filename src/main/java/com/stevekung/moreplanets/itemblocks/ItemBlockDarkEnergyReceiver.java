@@ -6,7 +6,6 @@ import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.lib.utils.client.ClientUtils;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.utils.itemblocks.ItemBlockDescriptionTESR;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;

@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.nibiru.client.renderer.entity;
 
 import com.stevekung.lib.utils.client.GLConstants;
 import com.stevekung.moreplanets.planets.nibiru.entity.projectile.EntityVeinBall;
-
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;

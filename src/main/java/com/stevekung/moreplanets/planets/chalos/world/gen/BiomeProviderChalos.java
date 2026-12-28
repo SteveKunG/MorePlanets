@@ -4,7 +4,6 @@ import com.stevekung.moreplanets.init.MPBiomes;
 import com.stevekung.moreplanets.planets.chalos.world.gen.biome.layer.GenLayerChalosBiomes;
 import com.stevekung.moreplanets.planets.chalos.world.gen.biome.layer.GenLayerSlimelyStream;
 import com.stevekung.moreplanets.planets.chalos.world.gen.biome.layer.GenLayerSlimelyStreamMix;
-
 import net.minecraft.world.biome.BiomeCache;
 import net.minecraft.world.biome.BiomeProvider;
 import net.minecraft.world.gen.layer.GenLayer;

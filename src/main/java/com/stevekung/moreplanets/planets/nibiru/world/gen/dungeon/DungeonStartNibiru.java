@@ -1,14 +1,13 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.dungeon;
 
+import com.stevekung.moreplanets.utils.LoggerMP;
+import com.stevekung.moreplanets.utils.world.gen.dungeon.DungeonConfigurationMP;
+import net.minecraft.world.gen.structure.StructureBoundingBox;
+import net.minecraft.world.gen.structure.StructureComponent;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-
-import com.stevekung.moreplanets.utils.LoggerMP;
-import com.stevekung.moreplanets.utils.world.gen.dungeon.DungeonConfigurationMP;
-
-import net.minecraft.world.gen.structure.StructureBoundingBox;
-import net.minecraft.world.gen.structure.StructureComponent;
 
 public class DungeonStartNibiru extends EntranceCraterNibiru
 {

@@ -1,14 +1,13 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.dungeon;
 
-import java.util.List;
-import java.util.Random;
-
 import com.stevekung.moreplanets.utils.world.gen.dungeon.DungeonConfigurationMP;
 import com.stevekung.moreplanets.utils.world.gen.dungeon.MapGenDungeonMP;
-
 import net.minecraft.world.gen.structure.MapGenStructureIO;
 import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.StructureStart;
+
+import java.util.List;
+import java.util.Random;
 
 public class MapGenNibiruDungeon extends MapGenDungeonMP
 {

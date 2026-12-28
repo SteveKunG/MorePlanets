@@ -3,7 +3,6 @@ package com.stevekung.moreplanets.planets.nibiru.client.renderer.entity;
 import com.stevekung.lib.utils.client.GLConstants;
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityInfectedElderGuardian;
 import com.stevekung.moreplanets.utils.client.model.ModelGuardianMP;
-
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;

@@ -6,7 +6,6 @@ import com.stevekung.moreplanets.planets.diona.client.renderer.entity.layer.Laye
 import com.stevekung.moreplanets.planets.diona.entity.EntityInfectedPurloniteSlimeBoss;
 import com.stevekung.moreplanets.utils.ClientRendererUtils;
 import com.stevekung.moreplanets.utils.client.renderer.entity.layer.LayerGlowingTexture;
-
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderDragon;
 import net.minecraft.client.renderer.entity.RenderLiving;

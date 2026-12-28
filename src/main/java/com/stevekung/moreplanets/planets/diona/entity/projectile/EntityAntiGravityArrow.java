@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.diona.entity.projectile;
 
 import com.stevekung.moreplanets.init.MPItems;
 import com.stevekung.moreplanets.utils.entity.EntityArrowMP;
-
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.SoundEvents;

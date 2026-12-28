@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.chalos.client.renderer.entity.layer;
 
 import com.stevekung.moreplanets.planets.chalos.client.renderer.entity.RenderCheeseCubeEyeBoss;
 import com.stevekung.moreplanets.planets.chalos.entity.EntityCheeseCubeEyeBoss;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;

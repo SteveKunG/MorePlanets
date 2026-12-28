@@ -1,13 +1,13 @@
 package com.stevekung.lib.utils;
 
+import com.stevekung.lib.client.event.ClientEventHandler;
+import com.stevekung.lib.utils.client.ClientUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import com.stevekung.lib.client.event.ClientEventHandler;
-import com.stevekung.lib.utils.client.ClientUtils;
 
 public class ColorUtils
 {

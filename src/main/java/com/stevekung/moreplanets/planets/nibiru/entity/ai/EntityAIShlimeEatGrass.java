@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.planets.nibiru.entity.ai;
 
 import com.stevekung.moreplanets.init.MPBlocks;
-
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.ai.EntityAIBase;

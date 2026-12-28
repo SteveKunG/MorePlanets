@@ -1,12 +1,10 @@
 package com.stevekung.moreplanets.utils;
 
-import java.lang.reflect.Method;
-
 import com.stevekung.moreplanets.init.MPPlanets;
-
+import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
 import net.minecraftforge.fml.common.Loader;
 
-import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
+import java.lang.reflect.Method;
 
 public class CompatibilityManagerMP
 {

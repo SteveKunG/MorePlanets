@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.planets.nibiru.tileentity;
 
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityMiniVeinFloater;
-
 import micdoodle8.mods.galacticraft.core.tile.TileEntityDungeonSpawner;
 import net.minecraft.nbt.NBTTagCompound;
 

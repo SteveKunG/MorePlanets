@@ -1,14 +1,12 @@
 package com.stevekung.moreplanets.planets.nibiru.client.renderer.entity;
 
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityInfectedWorm;
-
+import micdoodle8.mods.galacticraft.planets.mars.client.model.ModelSludgeling;
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-
-import micdoodle8.mods.galacticraft.planets.mars.client.model.ModelSludgeling;
 
 @SideOnly(Side.CLIENT)
 public class RenderInfectedWorm extends RenderLiving<EntityInfectedWorm>

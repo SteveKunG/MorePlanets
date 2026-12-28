@@ -4,7 +4,6 @@ import com.stevekung.moreplanets.planets.chalos.client.model.ModelCheeseFloater;
 import com.stevekung.moreplanets.planets.chalos.client.renderer.entity.layer.LayerCheeseFloaterEye;
 import com.stevekung.moreplanets.planets.chalos.client.renderer.entity.layer.LayerCheeseFloaterSlime;
 import com.stevekung.moreplanets.planets.chalos.entity.EntityCheeseFloater;
-
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;

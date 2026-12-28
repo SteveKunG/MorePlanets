@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.planets.nibiru.client.renderer.entity;
 
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityNibiruVillager;
-
 import net.minecraft.client.model.ModelVillager;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderLiving;

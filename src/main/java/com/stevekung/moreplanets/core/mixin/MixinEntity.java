@@ -1,14 +1,12 @@
 package com.stevekung.moreplanets.core.mixin;
 
+import com.stevekung.moreplanets.utils.SurvivalPlanetUtils;
+import net.minecraft.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Slice;
-
-import com.stevekung.moreplanets.utils.SurvivalPlanetUtils;
-
-import net.minecraft.entity.Entity;
 
 @Mixin(Entity.class)
 public class MixinEntity

@@ -1,7 +1,5 @@
 package com.stevekung.moreplanets.blocks;
 
-import java.util.Random;
-
 import com.stevekung.lib.utils.JsonUtils;
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.core.MorePlanetsMod;
@@ -11,7 +9,8 @@ import com.stevekung.moreplanets.tileentity.TileEntitySpaceWarpPadFull;
 import com.stevekung.moreplanets.utils.LoggerMP;
 import com.stevekung.moreplanets.utils.TeleportUtils;
 import com.stevekung.moreplanets.utils.blocks.BlockAdvancedTileMP;
-
+import micdoodle8.mods.galacticraft.api.block.IPartialSealableBlock;
+import micdoodle8.mods.galacticraft.core.tile.IMultiBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -33,8 +32,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.api.block.IPartialSealableBlock;
-import micdoodle8.mods.galacticraft.core.tile.IMultiBlock;
+import java.util.Random;
 
 public class BlockSpaceWarpPadFull extends BlockAdvancedTileMP implements IPartialSealableBlock
 {

@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.utils.client.renderer.entity.layer;
 
 import com.stevekung.moreplanets.utils.entity.EntitySlimeBaseMP;
-
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelSlime;
 import net.minecraft.client.renderer.GlStateManager;

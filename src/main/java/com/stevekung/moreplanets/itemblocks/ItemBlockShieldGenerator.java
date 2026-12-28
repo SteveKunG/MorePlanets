@@ -4,7 +4,6 @@ import com.stevekung.lib.utils.JsonUtils;
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.lib.utils.client.ClientUtils;
 import com.stevekung.moreplanets.utils.itemblocks.ItemBlockDescriptionTESR;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;

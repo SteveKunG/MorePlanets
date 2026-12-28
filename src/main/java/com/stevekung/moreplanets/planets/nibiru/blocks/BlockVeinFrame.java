@@ -1,8 +1,5 @@
 package com.stevekung.moreplanets.planets.nibiru.blocks;
 
-import java.util.List;
-import java.util.Random;
-
 import com.stevekung.lib.utils.BlockStateProperty;
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.moreplanets.init.MPSounds;
@@ -10,7 +7,6 @@ import com.stevekung.moreplanets.planets.nibiru.tileentity.TileEntityVeinFrame;
 import com.stevekung.moreplanets.utils.blocks.BlockBaseMP;
 import com.stevekung.moreplanets.utils.blocks.MPBlockCategory;
 import com.stevekung.moreplanets.utils.itemblocks.ItemRarity;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.ITileEntityProvider;
 import net.minecraft.block.material.Material;
@@ -33,6 +29,8 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import javax.annotation.Nullable;
+import java.util.List;
+import java.util.Random;
 
 public class BlockVeinFrame extends BlockBaseMP implements ITileEntityProvider
 {

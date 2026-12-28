@@ -1,9 +1,8 @@
 package com.stevekung.moreplanets.planets.nibiru.items;
 
 import com.stevekung.moreplanets.planets.nibiru.entity.projectile.EntityPurifiedSnowball;
-import com.stevekung.moreplanets.utils.items.MPItemCategory;
 import com.stevekung.moreplanets.utils.items.ItemBaseMP;
-
+import com.stevekung.moreplanets.utils.items.MPItemCategory;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.item.ItemStack;

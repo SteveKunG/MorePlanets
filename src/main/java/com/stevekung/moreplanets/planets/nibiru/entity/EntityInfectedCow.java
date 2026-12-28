@@ -6,7 +6,7 @@ import com.stevekung.moreplanets.init.MPPotions;
 import com.stevekung.moreplanets.planets.nibiru.entity.ai.EntityAIFleeNibiruThunder;
 import com.stevekung.moreplanets.utils.entity.ISpaceMob;
 import com.stevekung.moreplanets.utils.entity.ai.PathNavigateGroundMP;
-
+import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.ai.*;
@@ -15,8 +15,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.pathfinding.PathNavigate;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
-
-import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 
 public class EntityInfectedCow extends EntityCow implements ISpaceMob, IEntityBreathable
 {

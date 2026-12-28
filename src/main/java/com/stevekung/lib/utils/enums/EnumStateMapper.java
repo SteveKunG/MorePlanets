@@ -1,12 +1,12 @@
 package com.stevekung.lib.utils.enums;
 
+import com.stevekung.lib.utils.BlockStateProperty;
 import net.minecraft.block.BlockDoor;
 import net.minecraft.block.BlockFenceGate;
 import net.minecraft.block.BlockFire;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.properties.IProperty;
 import net.minecraftforge.fluids.BlockFluidBase;
-import com.stevekung.lib.utils.BlockStateProperty;
 
 public enum EnumStateMapper
 {

@@ -3,7 +3,6 @@ package com.stevekung.moreplanets.planets.diona.client.renderer.tileentity;
 import com.stevekung.lib.client.event.ClientEventHandler;
 import com.stevekung.moreplanets.planets.diona.client.model.ModelDarkEnergyGenerator;
 import com.stevekung.moreplanets.planets.diona.tileentity.TileEntityDarkEnergyGenerator;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;

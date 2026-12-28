@@ -2,12 +2,10 @@ package com.stevekung.moreplanets.planets.nibiru.entity;
 
 import com.stevekung.moreplanets.init.MPPotions;
 import com.stevekung.moreplanets.utils.entity.ISpaceMob;
-
+import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
-
-import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 
 public class EntityInfectedSquid extends EntitySquid implements IEntityBreathable, ISpaceMob
 {

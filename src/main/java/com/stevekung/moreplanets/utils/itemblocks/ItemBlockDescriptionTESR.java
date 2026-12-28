@@ -1,15 +1,14 @@
 package com.stevekung.moreplanets.utils.itemblocks;
 
-import java.util.List;
-import javax.annotation.Nullable;
-
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.lib.utils.client.ClientUtils;
 import com.stevekung.moreplanets.itemblocks.ItemBlockTESRMP;
 import com.stevekung.moreplanets.utils.IDescription;
 import com.stevekung.moreplanets.utils.blocks.BlockAdvancedTileMP;
 import com.stevekung.moreplanets.utils.blocks.BlockTileMP;
-
+import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
+import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseElectricBlock;
+import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseUniversalElectrical;
 import net.minecraft.block.Block;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.ItemStack;
@@ -19,9 +18,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
-import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseElectricBlock;
-import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseUniversalElectrical;
+import javax.annotation.Nullable;
+import java.util.List;
 
 public class ItemBlockDescriptionTESR extends ItemBlockTESRMP
 {

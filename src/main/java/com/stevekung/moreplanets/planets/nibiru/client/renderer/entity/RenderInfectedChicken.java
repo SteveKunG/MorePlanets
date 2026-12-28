@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.planets.nibiru.client.renderer.entity;
 
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityInfectedChicken;
-
 import net.minecraft.client.model.ModelChicken;
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;

@@ -1,10 +1,8 @@
 package com.stevekung.moreplanets.init;
 
 import com.stevekung.moreplanets.core.config.ConfigManagerMP;
-
-import net.minecraft.world.DimensionType;
-
 import micdoodle8.mods.galacticraft.core.util.WorldUtil;
+import net.minecraft.world.DimensionType;
 
 public class MPDimensions
 {

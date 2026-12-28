@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.planets.nibiru.entity.ai;
 
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityNibiruVillager;
-
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.util.math.BlockPos;

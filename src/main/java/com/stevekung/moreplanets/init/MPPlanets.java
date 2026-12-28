@@ -7,7 +7,6 @@ import com.stevekung.moreplanets.planets.diona.dimension.WorldProviderDiona;
 import com.stevekung.moreplanets.planets.fronos.dimension.WorldProviderFronos;
 import com.stevekung.moreplanets.planets.nibiru.dimension.WorldProviderNibiru;
 import com.stevekung.moreplanets.utils.CelestialRegistryUtils;
-
 import micdoodle8.mods.galacticraft.api.galaxies.Moon;
 import micdoodle8.mods.galacticraft.api.galaxies.Planet;
 import micdoodle8.mods.galacticraft.api.galaxies.SolarSystem;

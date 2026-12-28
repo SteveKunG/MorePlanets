@@ -1,9 +1,6 @@
 package com.stevekung.moreplanets.planets.diona.client.renderer.entity;
 
-import java.util.Random;
-
 import com.stevekung.moreplanets.planets.diona.entity.EntityDarkLightningBolt;
-
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
@@ -13,6 +10,8 @@ import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+
+import java.util.Random;
 
 @SideOnly(Side.CLIENT)
 public class RenderDarkLightningBolt extends Render<EntityDarkLightningBolt>

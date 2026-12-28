@@ -9,7 +9,6 @@ import com.stevekung.moreplanets.utils.items.IDungeonKey;
 import com.stevekung.moreplanets.utils.items.IDungeonKeyable;
 import com.stevekung.moreplanets.utils.items.ItemDoorMP;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityTreasureChestMP;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;

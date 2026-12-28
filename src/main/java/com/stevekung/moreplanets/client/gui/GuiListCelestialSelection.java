@@ -1,11 +1,7 @@
 package com.stevekung.moreplanets.client.gui;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-
 import com.stevekung.lib.utils.client.GLConstants;
-
+import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiListExtended;
 import net.minecraft.client.renderer.BufferBuilder;
@@ -15,9 +11,10 @@ import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
-
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 @SideOnly(Side.CLIENT)
 public class GuiListCelestialSelection extends GuiListExtended

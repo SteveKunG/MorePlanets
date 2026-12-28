@@ -1,7 +1,5 @@
 package com.stevekung.moreplanets.utils.blocks;
 
-import java.util.Random;
-
 import net.minecraft.block.BlockDoor;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -14,6 +12,8 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.World;
+
+import java.util.Random;
 
 public class BlockDoorMP extends BlockDoor
 {

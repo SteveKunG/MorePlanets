@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.items;
 
 import com.stevekung.moreplanets.utils.items.ItemFoodMP;
-
 import net.minecraft.item.ItemStack;
 
 public class ItemSpaceFish extends ItemFoodMP

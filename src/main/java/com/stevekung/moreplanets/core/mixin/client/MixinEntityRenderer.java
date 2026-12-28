@@ -1,15 +1,13 @@
 package com.stevekung.moreplanets.core.mixin.client;
 
+import com.stevekung.moreplanets.utils.WorldColorUtils;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.EntityRenderer;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-
-import com.stevekung.moreplanets.utils.WorldColorUtils;
-
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.EntityRenderer;
 
 @Mixin(EntityRenderer.class)
 public class MixinEntityRenderer

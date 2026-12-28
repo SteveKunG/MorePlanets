@@ -1,13 +1,11 @@
 package com.stevekung.moreplanets.utils;
 
 import com.stevekung.moreplanets.init.MPPotions;
-
+import micdoodle8.mods.galacticraft.core.entities.*;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.potion.PotionEffect;
-
-import micdoodle8.mods.galacticraft.core.entities.*;
 
 public class EntityEffectUtils
 {

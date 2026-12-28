@@ -1,7 +1,6 @@
 package com.stevekung.lib.utils;
 
-import java.util.function.Function;
-
+import com.stevekung.lib.utils.enums.EnumEntityTrackerType;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.dispenser.IBehaviorDispenseItem;
@@ -23,10 +22,10 @@ import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fml.common.registry.EntityRegistry;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.fml.common.registry.GameRegistry;
-import com.stevekung.lib.utils.enums.EnumEntityTrackerType;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.function.Function;
 
 public class CommonRegistryUtils
 {

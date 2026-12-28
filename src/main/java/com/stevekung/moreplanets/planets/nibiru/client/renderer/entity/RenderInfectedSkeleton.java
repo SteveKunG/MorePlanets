@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.nibiru.client.renderer.entity;
 
 import com.stevekung.moreplanets.planets.nibiru.client.model.ModelInfectedSkeleton;
 import com.stevekung.moreplanets.planets.nibiru.entity.EntityInfectedSkeleton;
-
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderBiped;
 import net.minecraft.client.renderer.entity.RenderManager;

@@ -1,8 +1,6 @@
 package com.stevekung.moreplanets.utils.blocks;
 
-import java.util.Locale;
-import java.util.Random;
-
+import micdoodle8.mods.galacticraft.api.block.IDetectableResource;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyBool;
 import net.minecraft.block.state.BlockStateContainer;
@@ -22,7 +20,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.api.block.IDetectableResource;
+import java.util.Locale;
+import java.util.Random;
 
 public class BlockDropableLitOre extends BlockBasicMP implements IDetectableResource
 {

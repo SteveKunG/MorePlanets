@@ -1,12 +1,7 @@
 package com.stevekung.moreplanets.utils.debug;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
-
 import com.stevekung.lib.utils.client.GLConstants;
 import com.stevekung.moreplanets.utils.LoggerMP;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiListExtended;
 import net.minecraft.client.renderer.BufferBuilder;
@@ -20,6 +15,9 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
 
 @SideOnly(Side.CLIENT)
 public class GuiListEntityFilter extends GuiListExtended

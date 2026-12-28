@@ -2,16 +2,14 @@ package com.stevekung.moreplanets.utils;
 
 import com.stevekung.moreplanets.core.config.ConfigManagerServerMP;
 import com.stevekung.moreplanets.core.event.WorldTickEventHandler;
-
-import javax.annotation.Nullable;
-
+import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
+import micdoodle8.mods.galacticraft.api.galaxies.GalaxyRegistry;
+import micdoodle8.mods.galacticraft.core.util.WorldUtil;
 import net.minecraft.util.StringUtils;
 import net.minecraft.world.WorldProvider;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 
-import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
-import micdoodle8.mods.galacticraft.api.galaxies.GalaxyRegistry;
-import micdoodle8.mods.galacticraft.core.util.WorldUtil;
+import javax.annotation.Nullable;
 
 public class SurvivalPlanetUtils
 {

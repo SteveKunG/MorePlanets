@@ -1,14 +1,12 @@
 package com.stevekung.moreplanets.recipe;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.stevekung.moreplanets.integration.jei.black_hole_storage.BlackHoleStorageRecipeWrapper;
 import com.stevekung.moreplanets.inventory.InventoryBlackHoleStorageSchematic;
-
+import micdoodle8.mods.galacticraft.api.recipe.INasaWorkbenchRecipe;
 import net.minecraft.item.ItemStack;
 
-import micdoodle8.mods.galacticraft.api.recipe.INasaWorkbenchRecipe;
+import java.util.ArrayList;
+import java.util.List;
 
 public class BlackHoleStorageRecipes
 {

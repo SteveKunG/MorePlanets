@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.diona.client.renderer.entity;
 
 import com.stevekung.moreplanets.planets.diona.client.model.ModelInfectedPurloniteBomb;
 import com.stevekung.moreplanets.planets.diona.entity.EntityInfectedPurloniteBomb;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;

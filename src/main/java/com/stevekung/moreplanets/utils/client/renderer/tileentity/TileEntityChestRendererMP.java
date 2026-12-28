@@ -3,7 +3,6 @@ package com.stevekung.moreplanets.utils.client.renderer.tileentity;
 import com.stevekung.lib.utils.CalendarUtils;
 import com.stevekung.moreplanets.utils.blocks.BlockChestMP;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityChestMP;
-
 import net.minecraft.block.Block;
 import net.minecraft.client.model.ModelChest;
 import net.minecraft.client.model.ModelLargeChest;

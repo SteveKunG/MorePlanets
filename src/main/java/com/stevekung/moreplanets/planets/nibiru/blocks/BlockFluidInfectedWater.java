@@ -9,7 +9,6 @@ import com.stevekung.moreplanets.utils.blocks.BlockFluidBaseMP;
 import com.stevekung.moreplanets.utils.blocks.IFishableLiquidBlock;
 import com.stevekung.moreplanets.utils.entity.ISpaceMob;
 import com.stevekung.moreplanets.utils.entity.ISpaceMob.EnumMobType;
-
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;

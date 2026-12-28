@@ -4,7 +4,6 @@ import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.planets.diona.tileentity.TileEntityDionaAncientChest;
 import com.stevekung.moreplanets.utils.blocks.BlockChestMP;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityChestMP;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.inventory.Container;

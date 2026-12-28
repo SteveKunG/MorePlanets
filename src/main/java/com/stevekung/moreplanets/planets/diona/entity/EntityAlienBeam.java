@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.planets.diona.entity;
 
 import com.stevekung.moreplanets.init.MPSounds;
-
 import net.minecraft.entity.Entity;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;

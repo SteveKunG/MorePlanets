@@ -3,7 +3,6 @@ package com.stevekung.moreplanets.client.renderer.tileentity;
 import com.stevekung.lib.client.event.ClientEventHandler;
 import com.stevekung.moreplanets.client.model.ModelBlackHoleStorage;
 import com.stevekung.moreplanets.tileentity.TileEntityBlackHoleStorage;
-
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;

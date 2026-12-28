@@ -1,8 +1,7 @@
 package com.stevekung.moreplanets.utils.tileentity;
 
-import net.minecraft.nbt.NBTTagCompound;
-
 import micdoodle8.mods.galacticraft.core.tile.TileEntityAdvanced;
+import net.minecraft.nbt.NBTTagCompound;
 
 public abstract class TileEntityAdvancedMP extends TileEntityAdvanced
 {

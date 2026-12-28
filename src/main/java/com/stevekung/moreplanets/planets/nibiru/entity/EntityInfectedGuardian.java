@@ -6,7 +6,7 @@ import com.stevekung.moreplanets.init.MPLootTables;
 import com.stevekung.moreplanets.init.MPPotions;
 import com.stevekung.moreplanets.planets.diona.entity.EntityAlienMiner;
 import com.stevekung.moreplanets.utils.entity.ISpaceMob;
-
+import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -24,8 +24,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
-
-import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 
 import javax.annotation.Nullable;
 

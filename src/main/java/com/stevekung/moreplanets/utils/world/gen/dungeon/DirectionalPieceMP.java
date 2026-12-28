@@ -1,11 +1,11 @@
 package com.stevekung.moreplanets.utils.world.gen.dungeon;
 
-import java.util.Random;
-
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.template.TemplateManager;
+
+import java.util.Random;
 
 public abstract class DirectionalPieceMP extends PieceMP
 {

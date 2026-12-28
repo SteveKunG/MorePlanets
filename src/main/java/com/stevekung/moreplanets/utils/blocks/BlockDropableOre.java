@@ -1,10 +1,8 @@
 package com.stevekung.moreplanets.utils.blocks;
 
-import java.util.Locale;
-import java.util.Random;
-
 import com.stevekung.moreplanets.init.MPItems;
-
+import micdoodle8.mods.galacticraft.api.block.IDetectableResource;
+import micdoodle8.mods.galacticraft.core.GCItems;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Items;
@@ -14,8 +12,8 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.IBlockAccess;
 
-import micdoodle8.mods.galacticraft.api.block.IDetectableResource;
-import micdoodle8.mods.galacticraft.core.GCItems;
+import java.util.Locale;
+import java.util.Random;
 
 public class BlockDropableOre extends BlockBasicMP implements IDetectableResource
 {

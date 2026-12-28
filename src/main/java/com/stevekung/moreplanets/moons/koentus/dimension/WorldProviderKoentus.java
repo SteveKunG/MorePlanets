@@ -1,8 +1,5 @@
 package com.stevekung.moreplanets.moons.koentus.dimension;
 
-import java.util.Collections;
-import java.util.List;
-
 import com.stevekung.moreplanets.core.config.ConfigManagerMP;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPDimensions;
@@ -11,7 +8,9 @@ import com.stevekung.moreplanets.moons.koentus.client.sky.SkyProviderKoentus;
 import com.stevekung.moreplanets.moons.koentus.world.gen.BiomeProviderKoentus;
 import com.stevekung.moreplanets.moons.koentus.world.gen.ChunkGeneratorKoentus;
 import com.stevekung.moreplanets.utils.dimension.WorldProviderMP;
-
+import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
+import micdoodle8.mods.galacticraft.api.vector.Vector3;
+import micdoodle8.mods.galacticraft.api.world.IExitHeight;
 import net.minecraft.block.Block;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
@@ -21,9 +20,8 @@ import net.minecraft.world.gen.IChunkGenerator;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
-import micdoodle8.mods.galacticraft.api.vector.Vector3;
-import micdoodle8.mods.galacticraft.api.world.IExitHeight;
+import java.util.Collections;
+import java.util.List;
 
 public class WorldProviderKoentus extends WorldProviderMP implements IExitHeight
 {

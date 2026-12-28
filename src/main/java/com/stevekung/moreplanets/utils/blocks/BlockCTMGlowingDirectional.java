@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.utils.blocks;
 
 import com.stevekung.lib.utils.BlockStateProperty;
 import com.stevekung.moreplanets.utils.CompatibilityManagerMP;
-
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;

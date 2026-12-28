@@ -1,7 +1,5 @@
 package com.stevekung.moreplanets.utils.items;
 
-import java.util.List;
-
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.lib.utils.client.ClientUtils;
@@ -11,7 +9,7 @@ import com.stevekung.moreplanets.planets.diona.entity.projectile.EntityAntiGravi
 import com.stevekung.moreplanets.planets.diona.entity.projectile.EntityInfectedPurloniteArrow;
 import com.stevekung.moreplanets.planets.nibiru.entity.projectile.EntityInfectedArrow;
 import com.stevekung.moreplanets.utils.BlocksItemsRegistry;
-
+import micdoodle8.mods.galacticraft.core.TransformerHooks;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
@@ -23,9 +21,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.core.TransformerHooks;
-
 import javax.annotation.Nullable;
+import java.util.List;
 
 public class ItemArrowMP extends ItemArrow implements MorePlanetsItem
 {

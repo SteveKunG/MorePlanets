@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.nibiru.blocks;
 
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.utils.blocks.BlockBaseMP;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;

@@ -6,7 +6,7 @@ import com.stevekung.moreplanets.entity.projectile.EntitySpaceFishHook;
 import com.stevekung.moreplanets.utils.itemblocks.ItemRarity;
 import com.stevekung.moreplanets.utils.items.MPItemCategory;
 import com.stevekung.moreplanets.utils.items.MorePlanetsItem;
-
+import micdoodle8.mods.galacticraft.planets.mars.items.MarsItems;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
@@ -20,8 +20,6 @@ import net.minecraft.util.*;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-
-import micdoodle8.mods.galacticraft.planets.mars.items.MarsItems;
 
 public class ItemSpaceFishingRod extends ItemFishingRod implements MorePlanetsItem
 {

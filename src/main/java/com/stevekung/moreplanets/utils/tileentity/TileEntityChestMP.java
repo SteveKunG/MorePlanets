@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.utils.tileentity;
 
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.utils.world.capability.DoubleChestItemHandlerMP;
-
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;

@@ -1,7 +1,5 @@
 package com.stevekung.moreplanets.utils;
 
-import java.util.*;
-
 import com.google.common.base.Function;
 import com.google.common.collect.Ordering;
 import com.stevekung.lib.utils.LangUtils;
@@ -14,7 +12,7 @@ import com.stevekung.moreplanets.utils.blocks.MorePlanetsBlock;
 import com.stevekung.moreplanets.utils.itemblocks.ItemBlockMP;
 import com.stevekung.moreplanets.utils.items.MPItemCategory;
 import com.stevekung.moreplanets.utils.items.MorePlanetsItem;
-
+import micdoodle8.mods.galacticraft.core.util.StackSorted;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.creativetab.CreativeTabs;
@@ -25,9 +23,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import micdoodle8.mods.galacticraft.core.util.StackSorted;
-
 import javax.annotation.Nullable;
+import java.util.*;
 
 public class BlocksItemsRegistry
 {

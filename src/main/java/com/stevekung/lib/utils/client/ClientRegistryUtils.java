@@ -1,7 +1,6 @@
 package com.stevekung.lib.utils.client;
 
-import javax.annotation.Nonnull;
-
+import com.stevekung.lib.utils.enums.EnumStateMapper;
 import net.minecraft.block.Block;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.client.Minecraft;
@@ -22,7 +21,8 @@ import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.client.registry.IRenderFactory;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
-import com.stevekung.lib.utils.enums.EnumStateMapper;
+
+import javax.annotation.Nonnull;
 
 public class ClientRegistryUtils
 {

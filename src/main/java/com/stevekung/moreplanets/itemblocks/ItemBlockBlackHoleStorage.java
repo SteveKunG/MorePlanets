@@ -1,7 +1,5 @@
 package com.stevekung.moreplanets.itemblocks;
 
-import java.util.List;
-
 import com.stevekung.lib.utils.JsonUtils;
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.lib.utils.client.ClientUtils;
@@ -9,7 +7,6 @@ import com.stevekung.moreplanets.blocks.BlockBlackHoleStorage;
 import com.stevekung.moreplanets.tileentity.TileEntityBlackHoleStorage;
 import com.stevekung.moreplanets.utils.IDescription;
 import com.stevekung.moreplanets.utils.itemblocks.ItemBlockDescriptionTESR;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -31,6 +28,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
+import java.util.List;
 
 public class ItemBlockBlackHoleStorage extends ItemBlockDescriptionTESR
 {

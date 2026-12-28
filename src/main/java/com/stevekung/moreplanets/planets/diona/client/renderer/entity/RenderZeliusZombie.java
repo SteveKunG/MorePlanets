@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.diona.client.renderer.entity;
 
 import com.stevekung.moreplanets.planets.diona.entity.EntityZeliusZombie;
 import com.stevekung.moreplanets.utils.client.renderer.entity.layer.LayerGlowingTexture;
-
 import net.minecraft.client.model.ModelZombie;
 import net.minecraft.client.renderer.entity.RenderBiped;
 import net.minecraft.client.renderer.entity.RenderManager;

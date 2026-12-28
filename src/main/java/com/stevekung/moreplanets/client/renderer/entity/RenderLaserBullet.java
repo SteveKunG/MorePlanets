@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.client.renderer.entity;
 
 import com.stevekung.moreplanets.client.model.ModelLaser;
 import com.stevekung.moreplanets.entity.projectile.EntityLaserBullet;
-
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.entity.Render;

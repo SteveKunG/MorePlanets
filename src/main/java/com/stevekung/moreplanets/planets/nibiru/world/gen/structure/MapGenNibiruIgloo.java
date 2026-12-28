@@ -1,18 +1,17 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.structure;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Random;
-
 import com.stevekung.moreplanets.init.MPBiomes;
 import com.stevekung.moreplanets.utils.LoggerMP;
-
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.gen.structure.MapGenStructure;
 import net.minecraft.world.gen.structure.MapGenStructureIO;
 import net.minecraft.world.gen.structure.StructureStart;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.Random;
 
 public class MapGenNibiruIgloo extends MapGenStructure
 {

@@ -1,9 +1,9 @@
 package com.stevekung.lib.utils;
 
+import com.stevekung.lib.utils.event.WeatherTickEvent;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraftforge.common.MinecraftForge;
-import com.stevekung.lib.utils.event.WeatherTickEvent;
 
 public class EventHooksCommon
 {

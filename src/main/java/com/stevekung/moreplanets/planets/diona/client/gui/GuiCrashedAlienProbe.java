@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.planets.diona.client.gui;
 
 import com.stevekung.moreplanets.utils.client.gui.GuiContainerMP;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.player.InventoryPlayer;

@@ -1,5 +1,6 @@
 package com.stevekung.lib.utils;
 
+import com.stevekung.lib.utils.enums.CachedEnum;
 import net.minecraft.block.properties.PropertyBool;
 import net.minecraft.block.properties.PropertyDirection;
 import net.minecraft.block.properties.PropertyEnum;
@@ -7,7 +8,6 @@ import net.minecraft.block.properties.PropertyInteger;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumFacing.Axis;
 import net.minecraft.util.IStringSerializable;
-import com.stevekung.lib.utils.enums.CachedEnum;
 
 public class BlockStateProperty
 {

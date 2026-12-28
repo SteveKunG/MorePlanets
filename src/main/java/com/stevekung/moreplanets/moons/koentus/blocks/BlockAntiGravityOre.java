@@ -1,12 +1,10 @@
 package com.stevekung.moreplanets.moons.koentus.blocks;
 
-import java.util.Random;
-
 import com.stevekung.moreplanets.entity.EntityAntiGravFallingBlock;
 import com.stevekung.moreplanets.init.MPItems;
 import com.stevekung.moreplanets.utils.CompatibilityManagerMP;
 import com.stevekung.moreplanets.utils.blocks.BlockBasicMP;
-
+import micdoodle8.mods.galacticraft.api.block.IDetectableResource;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFalling;
 import net.minecraft.block.material.Material;
@@ -18,7 +16,7 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
-import micdoodle8.mods.galacticraft.api.block.IDetectableResource;
+import java.util.Random;
 
 public class BlockAntiGravityOre extends BlockBasicMP implements IDetectableResource
 {

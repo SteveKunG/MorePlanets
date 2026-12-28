@@ -1,14 +1,9 @@
 package com.stevekung.moreplanets.planets.nibiru.world.gen.structure;
 
-import java.util.Map;
-import java.util.Map.Entry;
-import java.util.Random;
-
 import com.stevekung.lib.utils.enums.CachedEnum;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPLootTables;
 import com.stevekung.moreplanets.utils.tileentity.TileEntityChestMP;
-
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.MinecraftServer;
@@ -23,6 +18,10 @@ import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.template.PlacementSettings;
 import net.minecraft.world.gen.structure.template.Template;
 import net.minecraft.world.gen.structure.template.TemplateManager;
+
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Random;
 
 public class StructureNibiruIglooPieces extends StructureComponent
 {
