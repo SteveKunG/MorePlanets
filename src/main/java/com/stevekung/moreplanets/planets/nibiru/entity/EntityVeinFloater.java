@@ -260,6 +260,13 @@ public class EntityVeinFloater extends EntityMob implements IMorePlanetsBoss, IE
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
+    public AxisAlignedBB getRenderBoundingBox()
+    {
+        return this.getEntityBoundingBox().grow(3.0D, 2.5D, 3.0D);
+    }
+
+    @Override
     protected void collideWithEntity(Entity entity) {}
 
     @Override

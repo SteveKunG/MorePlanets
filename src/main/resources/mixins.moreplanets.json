@@ -15,6 +15,7 @@
     "client": [
     	"client.MixinEntityRenderer",
     	"client.MixinParticleDigging",
+    	"client.MixinRenderGlobal",
     	"client.MixinRenderPainting",
     	"client.MixinRenderWolf"
     ],
