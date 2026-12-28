@@ -52,17 +52,17 @@ public class BlockJuicerEgg extends BlockBaseMP implements ITileEntityProvider
     }
 
     @Override
-    public void onPlayerDestroy(World world, BlockPos pos, IBlockState state)
+    public boolean removedByPlayer(IBlockState state, World world, BlockPos pos, EntityPlayer player, boolean willHarvest)
     {
-        if (!world.isRemote)
+        boolean removed = super.removedByPlayer(state, world, pos, player, willHarvest);
+
+        if (removed && !world.isRemote && !player.isCreative() && world.rand.nextInt(5) == 0)
         {
-            if (world.rand.nextInt(5) == 0)
-            {
-                EntityJuicer juicer = new EntityJuicer(world);
-                juicer.setLocationAndAngles(pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D, 0.0F, 0.0F);
-                world.spawnEntity(juicer);
-            }
+            EntityJuicer juicer = new EntityJuicer(world);
+            juicer.setLocationAndAngles(pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D, 0.0F, 0.0F);
+            world.spawnEntity(juicer);
         }
+        return removed;
     }
 
     @Override
