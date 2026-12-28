@@ -269,6 +269,10 @@ public class EntityVeinFloater extends EntityMob implements IMorePlanetsBoss, IE
     @Override
     protected void collideWithEntity(Entity entity) {}
 
+    // Nothing pushes the boss, without this its own minions and parts would hurt it by entity cramming
+    @Override
+    protected void collideWithNearbyEntities() {}
+
     @Override
     public void onKillCommand()
     {
@@ -489,7 +493,11 @@ public class EntityVeinFloater extends EntityMob implements IMorePlanetsBoss, IE
     @Override
     public boolean attackEntityFromPart(MultiPartEntityPart part, DamageSource source, float damage)
     {
-        return super.attackEntityFrom(source, damage);
+        if (source == DamageSource.IN_FIRE || source == DamageSource.ON_FIRE || source == DamageSource.LAVA)
+        {
+            return false;
+        }
+        return this.attackEntityFrom(source, damage);
     }
 
     @Override
