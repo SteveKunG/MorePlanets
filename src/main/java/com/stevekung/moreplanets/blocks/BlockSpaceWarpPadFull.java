@@ -4,6 +4,7 @@ import com.stevekung.lib.utils.JsonUtils;
 import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPItems;
+import com.stevekung.moreplanets.items.ItemSpaceWarperCore;
 import com.stevekung.moreplanets.tileentity.TileEntitySpaceWarpPadFull;
 import com.stevekung.moreplanets.utils.LoggerMP;
 import com.stevekung.moreplanets.utils.TeleportUtils;
@@ -150,7 +151,7 @@ public class BlockSpaceWarpPadFull extends BlockAdvancedTileMP implements IParti
             ItemStack itemStack = player.getHeldItem(hand);
             TileEntity tile = world.getTileEntity(pos);
 
-            if (!itemStack.isEmpty() && itemStack.getItem() == MPItems.SPACE_WARPER_CORE && itemStack.hasTagCompound())
+            if (!itemStack.isEmpty() && itemStack.getItem() == MPItems.SPACE_WARPER_CORE && ItemSpaceWarperCore.isLinked(itemStack))
             {
                 // Don't replace a core that is already inside
                 if (tile instanceof TileEntitySpaceWarpPadFull && ((TileEntitySpaceWarpPadFull) tile).getStackInSlot(1).isEmpty())

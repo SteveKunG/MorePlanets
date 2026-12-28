@@ -112,7 +112,7 @@ public class WailaTileEntityProviderMP implements IWailaDataProvider, IWailaPlug
                 String name = LangUtils.translate("gui.status.unknown.name");
                 String dest = LangUtils.translate("gui.status.unknown.name");
 
-                if (warp.hasWarpCore() && warp.getInventory().get(1).hasTagCompound())
+                if (warp.hasDestination())
                 {
                     NBTTagCompound compound = warp.getInventory().get(1).getTagCompound();
                     dimension = String.valueOf(compound.getInteger("DimensionID"));
@@ -201,7 +201,7 @@ public class WailaTileEntityProviderMP implements IWailaDataProvider, IWailaPlug
             String name = LangUtils.translate("gui.status.unknown.name");
             String dest = LangUtils.translate("gui.status.unknown.name");
 
-            if (warp.hasWarpCore() && warp.getInventory().get(1).hasTagCompound())
+            if (warp.hasDestination())
             {
                 NBTTagCompound compound = warp.getInventory().get(1).getTagCompound();
                 dimension = String.valueOf(compound.getInteger("DimensionID"));

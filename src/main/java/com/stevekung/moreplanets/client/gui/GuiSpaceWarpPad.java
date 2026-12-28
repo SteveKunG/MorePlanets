@@ -72,7 +72,7 @@ public class GuiSpaceWarpPad extends GuiContainerMP
         this.fontRenderer.drawSplitString(LangUtils.translate("gui.message.status.name") + ": " + this.tile.getGUIStatus(), 46, 56, 120, 2536735);
         this.fontRenderer.drawString(LangUtils.translate("container.inventory"), 8, this.ySize - 90 + 2, 4210752);
 
-        if (this.tile.hasWarpCore() && this.tile.getInventory().get(1).hasTagCompound())
+        if (this.tile.hasDestination())
         {
             NBTTagCompound compound = this.tile.getInventory().get(1).getTagCompound();
             dimension = TextFormatting.GREEN + String.valueOf(compound.getInteger("DimensionID"));

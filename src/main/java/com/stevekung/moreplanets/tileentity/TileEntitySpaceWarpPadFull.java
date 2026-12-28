@@ -3,6 +3,7 @@ package com.stevekung.moreplanets.tileentity;
 import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPItems;
+import com.stevekung.moreplanets.items.ItemSpaceWarperCore;
 import micdoodle8.mods.galacticraft.core.blocks.BlockMulti.EnumBlockMultiType;
 import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
 import micdoodle8.mods.galacticraft.core.tile.IMultiBlock;
@@ -201,7 +202,7 @@ public class TileEntitySpaceWarpPadFull extends TileEntityDummy implements IMult
         {
             return TextFormatting.DARK_RED + LangUtils.translate("gui.status.warp_core_required.name");
         }
-        if (this.hasWarpCore() && !this.getInventory().get(1).hasTagCompound())
+        if (!this.hasDestination())
         {
             return TextFormatting.DARK_RED + LangUtils.translate("gui.status.empty_dimension_data.name");
         }
@@ -213,9 +214,14 @@ public class TileEntitySpaceWarpPadFull extends TileEntityDummy implements IMult
         return !this.getInventory().get(1).isEmpty();
     }
 
+    public boolean hasDestination()
+    {
+        return ItemSpaceWarperCore.isLinked(this.getInventory().get(1));
+    }
+
     public BlockPos getDestinationPos()
     {
-        if (this.hasWarpCore() && this.getInventory().get(1).hasTagCompound())
+        if (this.hasDestination())
         {
             NBTTagCompound compound = this.getInventory().get(1).getTagCompound();
             return new BlockPos(compound.getInteger("X"), compound.getInteger("Y"), compound.getInteger("Z"));
@@ -225,7 +231,7 @@ public class TileEntitySpaceWarpPadFull extends TileEntityDummy implements IMult
 
     public int getDimensionId()
     {
-        if (this.hasWarpCore() && this.getInventory().get(1).hasTagCompound())
+        if (this.hasDestination())
         {
             NBTTagCompound compound = this.getInventory().get(1).getTagCompound();
             return compound.getInteger("DimensionID");
@@ -235,7 +241,7 @@ public class TileEntitySpaceWarpPadFull extends TileEntityDummy implements IMult
 
     public String getDimensionName()
     {
-        if (this.hasWarpCore() && this.getInventory().get(1).hasTagCompound())
+        if (this.hasDestination())
         {
             NBTTagCompound compound = this.getInventory().get(1).getTagCompound();
             return compound.getString("DimensionName");
@@ -245,7 +251,7 @@ public class TileEntitySpaceWarpPadFull extends TileEntityDummy implements IMult
 
     public float getRotationPitch()
     {
-        if (this.hasWarpCore() && this.getInventory().get(1).hasTagCompound())
+        if (this.hasDestination())
         {
             NBTTagCompound compound = this.getInventory().get(1).getTagCompound();
             return compound.getFloat("Pitch");
@@ -255,7 +261,7 @@ public class TileEntitySpaceWarpPadFull extends TileEntityDummy implements IMult
 
     public float getRotationYaw()
     {
-        if (this.hasWarpCore() && this.getInventory().get(1).hasTagCompound())
+        if (this.hasDestination())
         {
             NBTTagCompound compound = this.getInventory().get(1).getTagCompound();
             return compound.getFloat("Yaw");

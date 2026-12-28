@@ -41,9 +41,12 @@ public class ItemSpaceWarperCore extends ItemBaseMP
             {
                 if (GCCoreUtil.getDimensionID(world) == 0 || world.provider instanceof IGalacticraftWorldProvider)
                 {
-                    if (!itemStack.hasTagCompound())
+                    if (!ItemSpaceWarperCore.isLinked(itemStack))
                     {
-                        itemStack.setTagCompound(new NBTTagCompound());
+                        if (!itemStack.hasTagCompound())
+                        {
+                            itemStack.setTagCompound(new NBTTagCompound());
+                        }
                         itemStack.getTagCompound().setInteger("DimensionID", GCCoreUtil.getDimensionID(world));
                         itemStack.getTagCompound().setString("DimensionName", WorldUtil.getProviderForDimensionServer(GCCoreUtil.getDimensionID(world)).getDimensionType().getName());
                         itemStack.getTagCompound().setInteger("X", MathHelper.floor(player.posX));
@@ -72,16 +75,21 @@ public class ItemSpaceWarperCore extends ItemBaseMP
     @SideOnly(Side.CLIENT)
     public void addInformation(ItemStack itemStack, @Nullable World world, List<String> list, ITooltipFlag flag)
     {
-        if (!itemStack.hasTagCompound())
+        if (!ItemSpaceWarperCore.isLinked(itemStack))
         {
             list.add(LangUtils.translate("desc.space_warper_core"));
             return;
         }
-        if (itemStack.getTagCompound().hasKey("DimensionID") || itemStack.getTagCompound().hasKey("X") || itemStack.getTagCompound().hasKey("Y") || itemStack.getTagCompound().hasKey("Z"))
-        {
-            list.add("Destination: " + itemStack.getTagCompound().getInteger("X") + " " + itemStack.getTagCompound().getInteger("Y") + " " + itemStack.getTagCompound().getInteger("Z"));
-            list.add("Dimension ID: " + itemStack.getTagCompound().getInteger("DimensionID"));
-            list.add("Dimension Name: " + itemStack.getTagCompound().getString("DimensionName"));
-        }
+        list.add("Destination: " + itemStack.getTagCompound().getInteger("X") + " " + itemStack.getTagCompound().getInteger("Y") + " " + itemStack.getTagCompound().getInteger("Z"));
+        list.add("Dimension ID: " + itemStack.getTagCompound().getInteger("DimensionID"));
+        list.add("Dimension Name: " + itemStack.getTagCompound().getString("DimensionName"));
+    }
+
+    /**
+     * An item can have a tag without a destination, for example after it was renamed in an anvil
+     */
+    public static boolean isLinked(ItemStack itemStack)
+    {
+        return itemStack.hasTagCompound() && itemStack.getTagCompound().hasKey("DimensionID");
     }
 }
