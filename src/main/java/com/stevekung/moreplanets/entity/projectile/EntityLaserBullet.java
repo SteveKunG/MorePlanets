@@ -21,6 +21,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.Vec3d;
@@ -36,6 +37,7 @@ import java.util.List;
 public class EntityLaserBullet extends Entity implements IProjectile, IEntityAdditionalSpawnData
 {
     private static final DataParameter<Integer> LASER_TYPE = EntityDataManager.createKey(EntityLaserBullet.class, DataSerializers.VARINT);
+    private static final float MAX_DAMAGE_SPEED = 5.0F;
     private Entity shootingEntity;
     private int ticksInAir;
     private double damage;
@@ -175,6 +177,14 @@ public class EntityLaserBullet extends Entity implements IProjectile, IEntityAdd
         }
 
         ++this.ticksInAir;
+
+        // Don't load or generate chunks along the path
+        if (!this.world.isRemote && !this.isPathLoaded())
+        {
+            this.setDead();
+            return;
+        }
+
         Vec3d vec31 = new Vec3d(this.posX, this.posY, this.posZ);
         Vec3d vec3 = new Vec3d(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
         RayTraceResult raytraceresult = this.world.rayTraceBlocks(vec31, vec3, false, true, false);
@@ -349,6 +359,12 @@ public class EntityLaserBullet extends Entity implements IProjectile, IEntityAdd
         this.dataManager.set(EntityLaserBullet.LASER_TYPE, type);
     }
 
+    private boolean isPathLoaded()
+    {
+        AxisAlignedBB path = this.getEntityBoundingBox().expand(this.motionX, this.motionY, this.motionZ);
+        return this.world.isAreaLoaded(new BlockPos(path.minX, 0.0D, path.minZ), new BlockPos(path.maxX, 0.0D, path.maxZ));
+    }
+
     @Nullable
     private Entity findEntityOnPath(Vec3d start, Vec3d end)
     {
@@ -358,7 +374,7 @@ public class EntityLaserBullet extends Entity implements IProjectile, IEntityAdd
 
         for (Entity entity1 : list)
         {
-            if (entity1 != this.shootingEntity || this.ticksInAir >= 5)
+            if (entity1.canBeCollidedWith() && (entity1 != this.shootingEntity || this.ticksInAir >= 5))
             {
                 AxisAlignedBB axisalignedbb = entity1.getEntityBoundingBox().grow(0.30000001192092896D);
                 RayTraceResult raytraceresult = axisalignedbb.calculateIntercept(start, end);
@@ -385,7 +401,7 @@ public class EntityLaserBullet extends Entity implements IProjectile, IEntityAdd
         if (entity != null)
         {
             float f2 = MathHelper.sqrt(this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ);
-            int l = MathHelper.ceil(f2 * this.damage);
+            int l = MathHelper.ceil(Math.min(f2, MAX_DAMAGE_SPEED) * this.damage);
 
             DamageSource damagesource;
 
