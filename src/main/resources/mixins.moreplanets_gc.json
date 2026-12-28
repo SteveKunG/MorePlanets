@@ -1,16 +1,17 @@
 {
-    "required": true,
-    "minVersion": "0.8.7",
-    "compatibilityLevel": "JAVA_8",
-    "package": "com.stevekung.moreplanets.core.mixin.gc",
-    "target": "@env(DEFAULT)",
-    "mixins": [
-    	"MixinEventHandlerGC",
-    	"MixinWorldProviderSpace"
-    ],
-    "client": [
-    ],
-    "injectors": {
-        "defaultRequire": 1
-    }
+  "required": true,
+  "minVersion": "0.8.7",
+  "compatibilityLevel": "JAVA_8",
+  "package": "com.stevekung.moreplanets.core.mixin.gc",
+  "refmap": "mixins.moreplanets.refmap.json",
+  "target": "@env(DEFAULT)",
+  "mixins": [
+    "MixinEventHandlerGC",
+    "MixinWorldProviderSpace"
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

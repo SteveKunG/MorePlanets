@@ -1,25 +1,26 @@
 {
-    "required": true,
-    "minVersion": "0.8.7",
-    "compatibilityLevel": "JAVA_8",
-    "package": "com.stevekung.moreplanets.core.mixin",
-    "plugin": "com.stevekung.moreplanets.core.MPMixinConfigPlugin",
-    "target": "@env(DEFAULT)",
-    "mixins": [
-        "MixinCommandLocate",
-        "MixinEntity",
-        "MixinEntityLivingBase",
-        
-        "magma.MixinEntity"
-    ],
-    "client": [
-    	"client.MixinEntityRenderer",
-    	"client.MixinParticleDigging",
-    	"client.MixinRenderGlobal",
-    	"client.MixinRenderPainting",
-    	"client.MixinRenderWolf"
-    ],
-    "injectors": {
-        "defaultRequire": 1
-    }
+  "required": true,
+  "minVersion": "0.8.7",
+  "compatibilityLevel": "JAVA_8",
+  "package": "com.stevekung.moreplanets.core.mixin",
+  "refmap": "mixins.moreplanets.refmap.json",
+  "plugin": "com.stevekung.moreplanets.core.MPMixinConfigPlugin",
+  "target": "@env(DEFAULT)",
+  "mixins": [
+    "MixinCommandLocate",
+    "MixinEntity",
+    "MixinEntityLivingBase",
+
+    "magma.MixinEntity"
+  ],
+  "client": [
+    "client.MixinEntityRenderer",
+    "client.MixinParticleDigging",
+    "client.MixinRenderGlobal",
+    "client.MixinRenderPainting",
+    "client.MixinRenderWolf"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

@@ -53,7 +53,7 @@ base {
     archivesName.set(propertyString("mod_id"))
 }
 
-tasks.decompressDecompiledSources.enabled !propertyBool("change_minecraft_sources") || !layout.buildDirectory.dir("rfg/minecraft-src").get().asFile.exists()
+tasks.decompressDecompiledSources.enabled = !propertyBool("change_minecraft_sources") || !layout.buildDirectory.dir("rfg/minecraft-src").get().asFile.exists()
 
 java {
     toolchain {
@@ -202,20 +202,23 @@ processResources {
     def filterList = ["mcmod.info", "pack.mcmeta"]
     filterList.addAll(propertyStringList("mixin_configs"))
 
+    // Resolved at configuration time, the project is not accessible at execution time with configuration cache
+    def expandProperties = [
+            "mod_id": propertyString("mod_id"),
+            "mod_name": propertyString("mod_name"),
+            "mod_version": propertyString("mod_version"),
+            "mod_description": propertyString("mod_description"),
+            "mod_authors": propertyStringList("mod_authors", ",").join(", "),
+            "mod_credits": propertyString("mod_credits"),
+            "mod_url": propertyString("mod_url"),
+            "mod_update_json": propertyString("mod_update_json"),
+            "mod_logo_path": propertyString("mod_logo_path"),
+            "mixin_refmap": propertyString("mixin_refmap"),
+            "mixin_package": propertyString("mixin_package")
+    ]
+
     filesMatching(filterList) { fcd ->
-        fcd.expand(
-                "mod_id": propertyString("mod_id"),
-                "mod_name": propertyString("mod_name"),
-                "mod_version": propertyString("mod_version"),
-                "mod_description": propertyString("mod_description"),
-                "mod_authors": "${propertyStringList("mod_authors", ",").join(", ")}",
-                "mod_credits": propertyString("mod_credits"),
-                "mod_url": propertyString("mod_url"),
-                "mod_update_json": propertyString("mod_update_json"),
-                "mod_logo_path": propertyString("mod_logo_path"),
-                "mixin_refmap": propertyString("mixin_refmap"),
-                "mixin_package": propertyString("mixin_package")
-        )
+        fcd.expand(expandProperties)
     }
 
     if (propertyBool("use_access_transformer")) {
@@ -327,10 +330,11 @@ String parserChangelog() {
 }
 
 tasks.register("generateMixinJson") {
-    group "cleanroom helpers"
+    group = "cleanroom helpers"
     def missingConfig = propertyStringList("mixin_configs").findAll(config -> !file("src/main/resources/${config}").exists())
+    def useMixins = propertyBool("use_mixins") && propertyBool("generate_mixins_json")
     onlyIf {
-        if (propertyBool("use_mixins") && propertyBool("generate_mixins_json")) {
+        if (useMixins) {
             return !missingConfig.empty
         }
         return false
@@ -359,7 +363,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 tasks.register("cleanroomAfterSync") {
-    group "cleanroom helpers"
+    group = "cleanroom helpers"
     dependsOn "injectTags", "generateMixinJson"
 }
 
@@ -370,8 +374,9 @@ if (propertyBool("use_modern_java_syntax")) {
 }
 
 tasks.named("injectTags", InjectTagsTask).configure {
+    def useTags = propertyBool("use_tags")
     onlyIf {
-        return propertyBool("use_tags") && !it.getTags().get().isEmpty()
+        return useTags && !it.getTags().get().isEmpty()
     }
     it.outputClassName.set(propertyString("tag_class_name"))
 }
@@ -401,8 +406,8 @@ if (propertyBool("publish_to_curseforge")) {
     assertProperty "curseforge_project_id"
     apply plugin: "net.darkhax.curseforgegradle"
     tasks.register("curseforge", TaskPublishCurseForge) {
-        group "publishing"
-        description "Uploads CurseForge project ${propertyString("curseforge_project_id")}"
+        group = "publishing"
+        description = "Uploads CurseForge project ${propertyString("curseforge_project_id")}"
     }
 }
 
