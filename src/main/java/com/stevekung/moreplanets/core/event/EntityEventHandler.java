@@ -241,7 +241,7 @@ public class EntityEventHandler
 
         TileEntityShieldGenerator.forEachLoaded(event.getWorld(), shield ->
         {
-            if (!shield.disabled && shield.isInsideShield(event.getEntityLiving().getPosition()))
+            if (shield.isShieldActive() && shield.isInsideShield(event.getEntityLiving().getPosition()))
             {
                 event.setResult(Result.DENY);
             }
@@ -253,7 +253,7 @@ public class EntityEventHandler
     {
         TileEntityShieldGenerator.forEachLoaded(event.getEntityLiving().getEntityWorld(), shield ->
         {
-            if (!shield.disabled && shield.isInsideShield(event.getEntityLiving().getPosition()))
+            if (shield.isShieldActive() && shield.isInsideShield(event.getEntityLiving().getPosition()))
             {
                 event.setCanceled(true);
             }
@@ -323,7 +323,7 @@ public class EntityEventHandler
 
     private void updateShieldTickingForMobs(EntityLivingBase living, TileEntityShieldGenerator shield)
     {
-        if (!living.world.isRemote && !living.isDead && shield.isInsideShield(living.getPosition()) && !shield.disabled && shield.enableShield && shield.shieldCapacity > 0)
+        if (!living.world.isRemote && !living.isDead && shield.isShieldActive() && shield.isInsideShield(living.getPosition()))
         {
             UUID uuid;
 

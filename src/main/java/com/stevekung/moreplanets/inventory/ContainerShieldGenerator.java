@@ -17,24 +17,29 @@ public class ContainerShieldGenerator extends Container
 
     public ContainerShieldGenerator(InventoryPlayer inventory, TileEntityShieldGenerator tile)
     {
-        this.tile = tile;
-        this.addSlotToContainer(new SlotSpecific(tile, 0, 164, 78, IItemElectric.class));
-        this.addSlotToContainer(new SlotShieldGeneratorUpgrade(tile, 1, 189, 24, "damage"));
-        this.addSlotToContainer(new SlotShieldGeneratorUpgrade(tile, 2, 189, 42, "size"));
-        this.addSlotToContainer(new SlotShieldGeneratorUpgrade(tile, 3, 189, 60, "capacity"));
-        int i;
-        int j;
+        this(inventory, tile, 164, 189, 20);
+    }
 
-        for (i = 0; i < 3; ++i)
+    protected ContainerShieldGenerator(InventoryPlayer inventory, TileEntityShieldGenerator tile, int batteryX, int upgradeX, int inventoryX)
+    {
+        this.tile = tile;
+        this.addSlotToContainer(new SlotSpecific(tile, 0, batteryX, 78, IItemElectric.class));
+        this.addSlotToContainer(new SlotShieldGeneratorUpgrade(tile, 1, upgradeX, 24, "damage"));
+        this.addSlotToContainer(new SlotShieldGeneratorUpgrade(tile, 2, upgradeX, 42, "size"));
+        this.addSlotToContainer(new SlotShieldGeneratorUpgrade(tile, 3, upgradeX, 60, "capacity"));
+        int row;
+        int column;
+
+        for (row = 0; row < 3; ++row)
         {
-            for (j = 0; j < 9; ++j)
+            for (column = 0; column < 9; ++column)
             {
-                this.addSlotToContainer(new Slot(inventory, j + i * 9 + 9, 20 + j * 18, 136 + i * 18));
+                this.addSlotToContainer(new Slot(inventory, column + row * 9 + 9, inventoryX + column * 18, 136 + row * 18));
             }
         }
-        for (i = 0; i < 9; ++i)
+        for (row = 0; row < 9; ++row)
         {
-            this.addSlotToContainer(new Slot(inventory, i, 20 + i * 18, 194));
+            this.addSlotToContainer(new Slot(inventory, row, inventoryX + row * 18, 194));
         }
     }
 

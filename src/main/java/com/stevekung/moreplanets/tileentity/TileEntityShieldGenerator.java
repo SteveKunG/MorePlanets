@@ -224,6 +224,10 @@ public class TileEntityShieldGenerator extends TileEntityDummy implements IMulti
                 this.maxShieldCapacity = 16000;
             }
 
+            // The settings must not stay above the limits after an upgrade was taken out
+            this.shieldDamage = Math.min(this.shieldDamage, this.maxShieldDamage);
+            this.maxShieldSize = Math.min(this.maxShieldSize, this.maxShieldSizeUpgrade);
+
             int sum = (int) (this.shieldDamage + this.shieldSize + capacityUpgradeCount) / 2;
             this.storage.setMaxExtract(250 * sum);
 
@@ -265,22 +269,24 @@ public class TileEntityShieldGenerator extends TileEntityDummy implements IMulti
             this.shieldCapacity = Math.min(Math.max(this.shieldCapacity, 0), this.maxShieldCapacity);
         }
 
+        if (!this.isShieldActive())
+        {
+            return;
+        }
+
         float range = this.shieldSize;
 
         for (Entity entity : this.world.getEntitiesWithinAABB(Entity.class, new AxisAlignedBB(this.pos.getX() - range, this.pos.getY() - range, this.pos.getZ() - range, this.pos.getX() + range, this.pos.getY() + range, this.pos.getZ() + range)))
         {
-            if (!this.disabled && this.enableShield && this.shieldCapacity > 0)
+            if (entity instanceof EntityArrow && !(((EntityArrow) entity).shootingEntity instanceof EntityPlayer) && !((EntityArrow) entity).inGround || entity instanceof EntityPotion && !(((EntityPotion) entity).getThrower() instanceof EntityPlayer) || entity instanceof EntityFireball || entity instanceof EntityShulkerBullet)
             {
-                if (entity instanceof EntityArrow && !(((EntityArrow) entity).shootingEntity instanceof EntityPlayer) && !((EntityArrow) entity).inGround || entity instanceof EntityPotion && !(((EntityPotion) entity).getThrower() instanceof EntityPlayer) || entity instanceof EntityFireball || entity instanceof EntityShulkerBullet)
+                if (this.world instanceof WorldServer)
                 {
-                    if (this.world instanceof WorldServer)
-                    {
-                        ((WorldServer) this.world).spawnParticle(EnumParticleTypes.CRIT_MAGIC, entity.posX, entity.posY, entity.posZ, 20, 0.0D, 0.5D, 0.0D, 1.0D);
-                    }
-                    float motion = MathHelper.sqrt(entity.motionX * entity.motionX + entity.motionZ * entity.motionZ);
-                    this.shieldCapacity -= (int) (motion * 2);
-                    entity.setDead();
+                    ((WorldServer) this.world).spawnParticle(EnumParticleTypes.CRIT_MAGIC, entity.posX, entity.posY, entity.posZ, 20, 0.0D, 0.5D, 0.0D, 1.0D);
                 }
+                float motion = MathHelper.sqrt(entity.motionX * entity.motionX + entity.motionZ * entity.motionZ);
+                this.shieldCapacity -= (int) (motion * 2);
+                entity.setDead();
             }
         }
     }
@@ -529,6 +535,11 @@ public class TileEntityShieldGenerator extends TileEntityDummy implements IMulti
             return TextFormatting.DARK_RED + LangUtils.translate("gui.status.shield_charging.name");
         }
         return TextFormatting.GREEN + LangUtils.translate("gui.status.active.name");
+    }
+
+    public boolean isShieldActive()
+    {
+        return !this.disabled && this.enableShield && this.shieldCapacity > 0;
     }
 
     public boolean isInsideShield(BlockPos pos)
