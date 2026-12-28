@@ -126,7 +126,11 @@ dependencies {
     implementation(rfg.deobf("curse.maven:codechicken-lib-1-8-242818:2779848"))
     implementation("mezz.jei:jei_1.12.2:${jei_version}")
     implementation(rfg.deobf("curse.maven:baubles-227083:2518667"))
-    implementation("maven.modrinth:sound-device-options:1.0.4")
+
+    // Development only
+    runtimeOnly("maven.modrinth:sound-device-options:1.0.4")
+    runtimeOnly("maven.modrinth:raw-mouse-input-blessed-edition:1.8.0")
+    runtimeOnly("net.java.jinput:jinput:2.0.5")
 
     api("curse.maven:mekanism-268560:2835176")
     api("com.mod-buildcraft:buildcraft-api:7.99.8.2")
