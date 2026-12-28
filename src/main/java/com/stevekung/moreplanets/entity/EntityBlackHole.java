@@ -26,6 +26,10 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 public class EntityBlackHole extends Entity
 {
+    private static final int DEFAULT_RANGE = 64;
+    private static final int DEFAULT_MAX_LIFE = 6000;
+    private static final int FALLING_BLOCK_INTERVAL = 4;
+    private static final int MAX_FALLING_BLOCKS = 256;
     private int lifeTick;
     private int spawnBlockRadiusTick;
     private static final DataParameter<Integer> RANGE = EntityDataManager.createKey(EntityBlackHole.class, DataSerializers.VARINT);
@@ -47,8 +51,8 @@ public class EntityBlackHole extends Entity
     @Override
     protected void entityInit()
     {
-        this.dataManager.register(RANGE, 0);
-        this.dataManager.register(MAX_LIFE, 0);
+        this.dataManager.register(RANGE, DEFAULT_RANGE);
+        this.dataManager.register(MAX_LIFE, DEFAULT_MAX_LIFE);
     }
 
     @Override
@@ -65,12 +69,15 @@ public class EntityBlackHole extends Entity
         for (Entity entity : this.world.getEntitiesWithinAABB(Entity.class, new AxisAlignedBB(this.posX - range, this.posY - range, this.posZ - range, this.posX + range, this.posY + range, this.posZ + range)))
         {
             this.applyGravityToEntities(0.4F, 5000, 2500, 0.3F, range, entity, this.posX - 0.5D, this.posY, this.posZ - 0.5D);
+        }
 
-            for (Entity nearest : this.world.getEntitiesWithinAABB(entity.getClass(), new AxisAlignedBB(this.posX - nearestRange, this.posY - nearestRange, this.posZ - nearestRange, this.posX + nearestRange, this.posY + nearestRange, this.posZ + nearestRange)))
+        if (!this.world.isRemote)
+        {
+            for (Entity nearest : this.world.getEntitiesWithinAABB(Entity.class, new AxisAlignedBB(this.posX - nearestRange, this.posY - nearestRange, this.posZ - nearestRange, this.posX + nearestRange, this.posY + nearestRange, this.posZ + nearestRange)))
             {
                 if (nearest instanceof EntityPlayer && ((EntityPlayer)nearest).capabilities.isCreativeMode || nearest instanceof IImmuneBlackHole && ((IImmuneBlackHole)nearest).isImmune())
                 {
-                    return;
+                    continue;
                 }
                 if (nearest instanceof EntityPlayer)
                 {
@@ -104,16 +111,20 @@ public class EntityBlackHole extends Entity
 
         if (!this.world.isRemote)
         {
-            if (this.lifeTick == this.getMaxLife())
+            if (this.lifeTick >= this.getMaxLife())
             {
                 this.setDead();
 
                 if (ConfigManagerMP.moreplanets_general.enableBlackHoleExplosion)
                 {
-                    this.world.createExplosion(null, this.posX, this.posY, this.posZ, 128.0F, true);
+                    this.world.createExplosion(null, this.posX, this.posY, this.posZ, ConfigManagerMP.moreplanets_general.blackHoleExplosionStrength, true);
                 }
+                return;
             }
-            this.spawnFallingBlock();
+            if (this.ticksExisted % FALLING_BLOCK_INTERVAL == 0)
+            {
+                this.spawnFallingBlock(MAX_FALLING_BLOCKS - fallingBlockSize);
+            }
         }
         else
         {
@@ -147,8 +158,16 @@ public class EntityBlackHole extends Entity
     {
         this.lifeTick = nbt.getInteger("LifeTick");
         this.spawnBlockRadiusTick = nbt.getInteger("SpawnBlockRadiusTick");
-        this.setRange(nbt.getInteger("Range"));
-        this.setMaxLife(nbt.getInteger("MaxLife"));
+
+        // Not available when it was created by the summon command
+        if (nbt.hasKey("Range"))
+        {
+            this.setRange(nbt.getInteger("Range"));
+        }
+        if (nbt.hasKey("MaxLife"))
+        {
+            this.setMaxLife(nbt.getInteger("MaxLife"));
+        }
     }
 
     @Override
@@ -180,7 +199,7 @@ public class EntityBlackHole extends Entity
         return this.dataManager.get(MAX_LIFE);
     }
 
-    private void spawnFallingBlock()
+    private void spawnFallingBlock(int limit)
     {
         int blockPosX = MathHelper.floor(this.posX);
         int blockPosY = MathHelper.floor(this.posY);
@@ -193,16 +212,29 @@ public class EntityBlackHole extends Entity
             {
                 for (int z = -radius; z < radius; z++)
                 {
+                    if (limit <= 0)
+                    {
+                        return;
+                    }
+
                     double dist = MathHelper.sqrt(x * x + y * y + z * z);
 
                     if (dist <= radius)
                     {
                         BlockPos pos = new BlockPos(blockPosX + x, blockPosY + y, blockPosZ + z);
+
+                        if (!this.world.isBlockLoaded(pos))
+                        {
+                            continue;
+                        }
+
                         IBlockState state = this.world.getBlockState(pos);
                         Block block = state.getBlock();
 
-                        if (!block.isAir(state, this.world, pos))
+                        // Unbreakable blocks like bedrock have to stay
+                        if (!block.isAir(state, this.world, pos) && state.getBlockHardness(this.world, pos) >= 0.0F)
                         {
+                            limit--;
                             this.world.setBlockToAir(pos);
                             EntityFallingBlock fallingBlock = new EntityFallingBlock(this.world, blockPosX + x, blockPosY + y, blockPosZ + z, state);
                             fallingBlock.fallTime = 1;
@@ -219,10 +251,16 @@ public class EntityBlackHole extends Entity
 
     private void applyGravityToEntities(float gravStrength, float maxGravXZ, float maxGravY, float minGrav, float range, Entity entity, double xCoord, double yCoord, double zCoord)
     {
+        if (entity instanceof EntityPlayer && ((EntityPlayer) entity).capabilities.isCreativeMode || entity.getIsInvulnerable() || entity instanceof IImmuneBlackHole && ((IImmuneBlackHole) entity).isImmune())
+        {
+            return;
+        }
+
         // distance formula
         double dist = Math.sqrt(Math.pow(xCoord + 0.5 - entity.posX, 2) + Math.pow(zCoord + 0.5 - entity.posZ, 2) + Math.pow(yCoord + 0.5 - entity.posY, 2));
 
-        if (dist > range)
+        // An entity right in the center would get a NaN motion
+        if (dist > range || dist == 0.0D)
         {
             return;
         }
@@ -235,11 +273,6 @@ public class EntityBlackHole extends Entity
         double phi = Math.atan2(yDisplacment, xDisplacment);
         // Gravity decreases linearly
         double gravForce = gravStrength * (1 - dist / range);
-
-        if (entity instanceof EntityPlayer && ((EntityPlayer)entity).capabilities.isCreativeMode || entity instanceof IImmuneBlackHole && ((IImmuneBlackHole)entity).isImmune())
-        {
-            return;
-        }
 
         gravForce *= 2.0D;
 

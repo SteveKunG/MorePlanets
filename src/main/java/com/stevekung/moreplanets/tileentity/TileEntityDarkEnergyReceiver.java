@@ -23,7 +23,6 @@ import micdoodle8.mods.miccore.Annotations.NetworkedField;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -136,7 +135,11 @@ public class TileEntityDarkEnergyReceiver extends TileEntityDummy implements IMu
     public void update()
     {
         super.update();
-        this.markDirty();
+
+        if (!this.world.isRemote && this.ticks % 20 == 0)
+        {
+            this.markDirty();
+        }
 
         if (this.initMultiBlock)
         {
@@ -156,7 +159,8 @@ public class TileEntityDarkEnergyReceiver extends TileEntityDummy implements IMu
         {
             if (this.activated && !this.disabled)
             {
-                if (!this.successful)
+                // The effect lasts for 10 seconds, no need to search for entities every tick
+                if (!this.successful && this.ticks % 20 == 0)
                 {
                     int radius = 32;
 
@@ -221,12 +225,20 @@ public class TileEntityDarkEnergyReceiver extends TileEntityDummy implements IMu
                     }
                 }
 
-                if (TileEntityDarkEnergyReceiver.checkValidMultiblock(this.pos, this.world) || this.getEnergyStoredGC() < 20000.0F)
+                if (this.getEnergyStoredGC() < 20000.0F)
                 {
                     this.failed = true;
                 }
 
-                for (int yRender = this.pos.getY(); yRender < 256; yRender++)
+                // Checking the structure and the whole sky column is expensive, do it once per second and right before it completes
+                boolean checkStructure = !this.failed && (this.ticks % 20 == 0 || this.activatedTick >= this.getSuccessfulTick());
+
+                if (checkStructure && TileEntityDarkEnergyReceiver.checkValidMultiblock(this.pos, this.world))
+                {
+                    this.failed = true;
+                }
+
+                for (int yRender = this.pos.getY(); checkStructure && !this.failed && yRender < 256; yRender++)
                 {
                     IBlockState state = this.world.getBlockState(new BlockPos(this.pos.getX(), yRender, this.pos.getZ()));
 
@@ -397,43 +409,12 @@ public class TileEntityDarkEnergyReceiver extends TileEntityDummy implements IMu
     @Override
     public void onDestroy(TileEntity tile)
     {
-        BlockPos thisBlock = this.getPos();
-        this.destroyBlock(thisBlock, true);
-
-        if (this.getBlockMetadata() == 0 || this.getBlockMetadata() == 2)
-        {
-            for (int i = -1; i < 2; i++)
-            {
-                BlockPos pos = new BlockPos(thisBlock.getX() + i, thisBlock.getY(), thisBlock.getZ());
-
-                if (this.world.isRemote && this.world.rand.nextDouble() < 0.1D)
-                {
-                    Minecraft.getMinecraft().effectRenderer.addBlockDestroyEffects(pos, MPBlocks.DARK_ENERGY_RECEIVER.getDefaultState());
-                }
-                if (this.world.getBlockState(pos).getBlock() == MPBlocks.DER_SOLAR1_DUMMY || this.world.getBlockState(pos).getBlock() == MPBlocks.DER_SOLAR2_DUMMY)
-                {
-                    this.world.destroyBlock(pos, false);
-                }
-                this.world.destroyBlock(this.getPos(), true);
-            }
-        }
-        else
-        {
-            for (int i = -1; i < 2; i++)
-            {
-                BlockPos pos = new BlockPos(thisBlock.getX(), thisBlock.getY(), thisBlock.getZ() + i);
-
-                if (this.world.isRemote && this.world.rand.nextDouble() < 0.1D)
-                {
-                    Minecraft.getMinecraft().effectRenderer.addBlockDestroyEffects(pos, MPBlocks.DARK_ENERGY_RECEIVER.getDefaultState());
-                }
-                if (this.world.getBlockState(pos).getBlock() == MPBlocks.DER_SOLAR3_DUMMY || this.world.getBlockState(pos).getBlock() == MPBlocks.DER_SOLAR4_DUMMY)
-                {
-                    this.world.destroyBlock(pos, false);
-                }
-                this.world.destroyBlock(this.getPos(), true);
-            }
-        }
+        this.destroyBlock(this.getPos(), true);
+        // The receiver is already gone here, so its direction can't be read anymore. Each side has its own dummy block
+        this.destroyDummy(EnumFacing.EAST, MPBlocks.DER_SOLAR1_DUMMY);
+        this.destroyDummy(EnumFacing.WEST, MPBlocks.DER_SOLAR2_DUMMY);
+        this.destroyDummy(EnumFacing.SOUTH, MPBlocks.DER_SOLAR3_DUMMY);
+        this.destroyDummy(EnumFacing.NORTH, MPBlocks.DER_SOLAR4_DUMMY);
     }
 
     @Override
@@ -592,6 +573,16 @@ public class TileEntityDarkEnergyReceiver extends TileEntityDummy implements IMu
             return TextFormatting.GOLD + LangUtils.translate("gui.status.ready.name");
         }
         return TextFormatting.DARK_GREEN + LangUtils.translate("gui.status.active.name");
+    }
+
+    private void destroyDummy(EnumFacing side, Block dummy)
+    {
+        BlockPos dummyPos = this.getPos().offset(side);
+
+        if (this.world.getBlockState(dummyPos).getBlock() == dummy)
+        {
+            this.world.destroyBlock(dummyPos, false);
+        }
     }
 
     private void destroyBlock(BlockPos pos, boolean dropBlock)

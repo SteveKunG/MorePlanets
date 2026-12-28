@@ -47,6 +47,11 @@ public class ConfigManagerMP
         @Config.Name(value = "Enable Black Hole Explosion")
         public boolean enableBlackHoleExplosion = true;
 
+        @Config.Name(value = "Black Hole Explosion Strength")
+        @Config.Comment(value = "High values freeze the server for a long time. (TNT is 4)")
+        @Config.RangeInt(min = 1, max = 128)
+        public int blackHoleExplosionStrength = 32;
+
         @Config.Name(value = "Enable Survival Planet Selection")
         @Config.RequiresMcRestart
         public boolean enableSurvivalPlanetSelection = false;
