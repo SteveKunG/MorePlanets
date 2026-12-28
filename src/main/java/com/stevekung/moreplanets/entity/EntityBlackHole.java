@@ -5,7 +5,6 @@ import com.stevekung.moreplanets.core.config.ConfigManagerMP;
 import com.stevekung.moreplanets.init.MPSounds;
 import com.stevekung.moreplanets.utils.DamageSourceMP;
 import com.stevekung.moreplanets.utils.EnumParticleTypesMP;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
@@ -23,6 +22,8 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+
+import java.util.Random;
 
 public class EntityBlackHole extends Entity
 {
@@ -130,18 +131,7 @@ public class EntityBlackHole extends Entity
         {
             for (int i = 0; i < 16; ++i)
             {
-                double d0;
-                double d1 = this.posY - 0.5D + this.rand.nextFloat();
-                double d2;
-                double d3;
-                double d4 = (this.rand.nextFloat() - 0.5D) * 0.5D;
-                double d5;
-                int j = this.rand.nextInt(2) * 2 - 1;
-                d0 = this.posX + 0.25D * j;
-                d3 = this.rand.nextFloat() * 2.0F * j;
-                d2 = this.posZ + 0.25D * j;
-                d5 = this.rand.nextFloat() * 2.0F * j;
-                MorePlanetsMod.PROXY.spawnParticle(EnumParticleTypesMP.DARK_PORTAL, d0, d1, d2, d3, d4, d5);
+                EntityBlackHole.spawnPortalParticle(this, this.rand, 3.0D);
             }
         }
     }
@@ -197,6 +187,27 @@ public class EntityBlackHole extends Entity
     private int getMaxLife()
     {
         return this.dataManager.get(MAX_LIFE);
+    }
+
+    /**
+     * The particle starts at a random point around the black hole and flies towards its center
+     */
+    public static void spawnPortalParticle(Entity entity, Random rand, double maxDistance)
+    {
+        // Random direction, evenly spread over a sphere
+        double directionY = rand.nextDouble() * 2.0D - 1.0D;
+        double horizontal = Math.sqrt(1.0D - directionY * directionY);
+        double angle = rand.nextDouble() * Math.PI * 2.0D;
+        double distance = 1.0D + rand.nextDouble() * (maxDistance - 1.0D);
+        double motionX = Math.cos(angle) * horizontal * distance;
+        // The particle also sinks by one block during its life, start lower to keep the sphere centered
+        double motionY = directionY * distance - 0.7D;
+        double motionZ = Math.sin(angle) * horizontal * distance;
+        // Do not let all particles end at the exact same point
+        double x = entity.posX + (rand.nextDouble() - 0.5D) * 0.5D;
+        double y = entity.posY + 0.5D + (rand.nextDouble() - 0.5D) * 0.5D;
+        double z = entity.posZ + (rand.nextDouble() - 0.5D) * 0.5D;
+        MorePlanetsMod.PROXY.spawnParticle(EnumParticleTypesMP.DARK_PORTAL, x, y, z, motionX, motionY, motionZ);
     }
 
     private void spawnFallingBlock(int limit)

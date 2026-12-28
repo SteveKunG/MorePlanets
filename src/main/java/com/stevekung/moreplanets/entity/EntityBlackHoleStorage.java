@@ -1,8 +1,6 @@
 package com.stevekung.moreplanets.entity;
 
-import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.tileentity.TileEntityBlackHoleStorage;
-import com.stevekung.moreplanets.utils.EnumParticleTypesMP;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.MoverType;
@@ -101,18 +99,7 @@ public class EntityBlackHoleStorage extends Entity
             {
                 for (int i = 0; i < 16; ++i)
                 {
-                    double d0;
-                    double d1 = this.posY + this.rand.nextFloat();
-                    double d2;
-                    double d3;
-                    double d4 = (this.rand.nextFloat() - 0.5D) * 0.5D;
-                    double d5;
-                    int j = this.rand.nextInt(2) * 2 - 1;
-                    d0 = this.posX + 0.25D * j;
-                    d3 = this.rand.nextFloat() * 2.0F * j;
-                    d2 = this.posZ + 0.25D * j;
-                    d5 = this.rand.nextFloat() * 2.0F * j;
-                    MorePlanetsMod.PROXY.spawnParticle(EnumParticleTypesMP.DARK_PORTAL, d0, d1, d2, d3, d4, d5);
+                    EntityBlackHole.spawnPortalParticle(this, this.rand, 2.0D);
                 }
             }
         }
