@@ -323,8 +323,12 @@ public class StructureDionaMineshaftPieces
                 else
                 {
                     this.fillWithBlocks(world, box, par3, par6, par5, par7, par6, par5, iblockstate, iblockstate2, false);
-                    this.randomlyPlaceBlock(world, box, rand, 0.05F, par3 + 1, par6, par5 - 1, MPBlocks.INFECTED_PURLONITE_TORCH.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.NORTH));
-                    this.randomlyPlaceBlock(world, box, rand, 0.05F, par3 + 1, par6, par5 + 1, MPBlocks.INFECTED_PURLONITE_TORCH.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.SOUTH));
+
+                    if (this.getBlockStateFromPos(world, par3 + 1, par6, par5, box) == iblockstate)
+                    {
+                        this.randomlyPlaceBlock(world, box, rand, 0.05F, par3 + 1, par6, par5 - 1, MPBlocks.INFECTED_PURLONITE_TORCH.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.NORTH));
+                        this.randomlyPlaceBlock(world, box, rand, 0.05F, par3 + 1, par6, par5 + 1, MPBlocks.INFECTED_PURLONITE_TORCH.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.SOUTH));
+                    }
                 }
             }
         }
