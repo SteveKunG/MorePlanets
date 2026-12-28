@@ -11,11 +11,7 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@v6
         with:
-          java-version: |
-            8
-            17
-            21
-            25
+          java-version: 25
           distribution: 'zulu'
 
       - name: Cache Gradle packages

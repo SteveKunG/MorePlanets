@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version (Example: mc1.12.2-v2.4.0)'
+        description: 'Version (Example: mc1.12.2-v2.4.2)'
         required: true
 
 jobs:
@@ -30,11 +30,7 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@v6
         with:
-          java-version: |
-            8
-            17
-            21
-            25
+          java-version: 25
           distribution: 'zulu'
 
       - name: Cache Gradle packages
