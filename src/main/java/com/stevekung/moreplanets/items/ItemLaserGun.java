@@ -106,36 +106,24 @@ public class ItemLaserGun extends ItemBaseMP implements MorePlanetsItem, IItemEl
             {
                 EntityLaserBullet laser = new EntityLaserBullet(world, player, 1.0F);
                 world.playSound(player, player.getPosition(), MPSounds.LASER_SHOOTED, SoundCategory.PLAYERS, 1.0F, 2.0F / (0.4F + 1.2F) + 0.5F);
-                int slot = -1;
 
-                if (bulletStack.isEmpty())
+                if (bulletStack.getItem() == MPItems.INFECTED_PURLONITE_LASER_BULLET)
                 {
-                    bulletStack = new ItemStack(MPItems.LASER_BULLET);
-                }
-                for (int i = 0; i < player.inventory.mainInventory.size(); ++i)
-                {
-                    if (!player.inventory.mainInventory.get(i).isEmpty() && player.inventory.mainInventory.get(i).getItem() == bulletStack.getItem())
-                    {
-                        if (bulletStack.getItem() == MPItems.LASER_BULLET)
-                        {
-                            laser.setLaserType(LaserType.NORMAL);
-                        }
-                        if (bulletStack.getItem() == MPItems.INFECTED_PURLONITE_LASER_BULLET)
-                        {
-                            laser.setLaserType(LaserType.INFECTED_PURLONITE);
-                        }
-                        slot = i;
-                        break;
-                    }
+                    laser.setLaserType(LaserType.INFECTED_PURLONITE);
                 }
                 if (!world.isRemote)
                 {
                     world.spawnEntity(laser);
                 }
-                if (!flag && slot >= 0)
+                if (!flag)
                 {
                     this.setElectricity(itemStack, this.getElectricityStored(itemStack) - 50.0F);
-                    player.inventory.decrStackSize(slot, 1);
+                    bulletStack.shrink(1);
+
+                    if (bulletStack.isEmpty())
+                    {
+                        player.inventory.deleteStack(bulletStack);
+                    }
                 }
             }
         }
