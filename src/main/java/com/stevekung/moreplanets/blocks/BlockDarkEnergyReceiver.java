@@ -43,7 +43,8 @@ import java.util.Random;
 
 public class BlockDarkEnergyReceiver extends BlockTileMP implements IDescription
 {
-    private static final AxisAlignedBB AABB = new AxisAlignedBB(0.225D, 0.0D, 0.225D, 0.775D, 0.7D, 0.775D);
+    // The height has to be a multiple of 1/16, otherwise items fall through the block on the client
+    private static final AxisAlignedBB AABB = new AxisAlignedBB(0.225D, 0.0D, 0.225D, 0.775D, 0.6875D, 0.775D);
 
     public BlockDarkEnergyReceiver(String name)
     {

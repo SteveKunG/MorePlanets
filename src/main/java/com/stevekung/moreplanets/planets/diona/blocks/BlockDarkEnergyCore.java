@@ -25,6 +25,10 @@ import net.minecraft.world.World;
 
 public class BlockDarkEnergyCore extends BlockBaseMP implements ITileEntityProvider, IDescription
 {
+    // Entity positions are sent in steps of 1/4096 block and rounded down. With a height between two steps,
+    // items end up slightly inside the block on the client and fall through it
+    private static final AxisAlignedBB AABB = new AxisAlignedBB(0.0D, 0.0D, 0.0D, 1.0D, 0.625D, 1.0D);
+
     public BlockDarkEnergyCore(String name)
     {
         super(name, Material.GROUND);
@@ -37,7 +41,7 @@ public class BlockDarkEnergyCore extends BlockBaseMP implements ITileEntityProvi
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess world, BlockPos pos)
     {
-        return new AxisAlignedBB(0.0D, 0.0D, 0.0D, 1.0D, 0.62225D, 1.0D);
+        return BlockDarkEnergyCore.AABB;
     }
 
     @Override

@@ -41,10 +41,11 @@ import java.util.Random;
 public class BlockDummy extends BlockContainerMP implements IPartialSealableBlock
 {
     private static final AxisAlignedBB AABB_WARP_PAD = new AxisAlignedBB(0.0D, 0.0D, 0.0D, 1.0D, 0.1875D, 1.0D);
-    private static final AxisAlignedBB AABB_DER_SOLAR1 = new AxisAlignedBB(-0.25D, 0.3D, 0.3D, 0.5D, 0.6D, 0.7D);
-    private static final AxisAlignedBB AABB_DER_SOLAR2 = new AxisAlignedBB(0.5D, 0.3D, 0.3D, 1.25D, 0.6D, 0.7D);
-    private static final AxisAlignedBB AABB_DER_SOLAR3 = new AxisAlignedBB(0.3D, 0.3D, -0.25D, 0.7D, 0.6D, 0.5D);
-    private static final AxisAlignedBB AABB_DER_SOLAR4 = new AxisAlignedBB(0.3D, 0.3D, 0.5D, 0.7D, 0.6D, 1.25D);
+    // Heights have to be a multiple of 1/16, otherwise items fall through the block on the client
+    private static final AxisAlignedBB AABB_DER_SOLAR1 = new AxisAlignedBB(-0.25D, 0.3D, 0.3D, 0.5D, 0.625D, 0.7D);
+    private static final AxisAlignedBB AABB_DER_SOLAR2 = new AxisAlignedBB(0.5D, 0.3D, 0.3D, 1.25D, 0.625D, 0.7D);
+    private static final AxisAlignedBB AABB_DER_SOLAR3 = new AxisAlignedBB(0.3D, 0.3D, -0.25D, 0.7D, 0.625D, 0.5D);
+    private static final AxisAlignedBB AABB_DER_SOLAR4 = new AxisAlignedBB(0.3D, 0.3D, 0.5D, 0.7D, 0.625D, 1.25D);
     private final BlockType type;
 
     public BlockDummy(String name, BlockType type)

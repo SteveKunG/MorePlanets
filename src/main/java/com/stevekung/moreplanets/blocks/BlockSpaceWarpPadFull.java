@@ -36,7 +36,8 @@ import java.util.Random;
 
 public class BlockSpaceWarpPadFull extends BlockAdvancedTileMP implements IPartialSealableBlock
 {
-    private static final AxisAlignedBB AABB = new AxisAlignedBB(0.0D, 0.0D, 0.0D, 1.0D, 0.4D, 1.0D);
+    // The height has to be a multiple of 1/16, otherwise items fall through the block on the client
+    private static final AxisAlignedBB AABB = new AxisAlignedBB(0.0D, 0.0D, 0.0D, 1.0D, 0.375D, 1.0D);
 
     public BlockSpaceWarpPadFull(String name)
     {
