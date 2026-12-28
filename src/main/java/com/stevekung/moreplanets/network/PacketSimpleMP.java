@@ -29,6 +29,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldProvider;
@@ -294,7 +295,7 @@ public class PacketSimpleMP extends PacketBase
 
                 if (stats.getChatCooldown() == 0)
                 {
-                    player.sendMessage(new TextComponentString(LangUtils.translate("gui.valid_key.message", this.data.get(0))));
+                    player.sendMessage(new TextComponentTranslation("gui.valid_key.message", this.data.get(0)));
                     stats.setChatCooldown(100);
                 }
                 break;

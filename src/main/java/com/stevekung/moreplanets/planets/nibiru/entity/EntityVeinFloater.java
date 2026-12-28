@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.planets.nibiru.entity;
 
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.lib.utils.JsonUtils;
-import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.init.MPItems;
 import com.stevekung.moreplanets.planets.nibiru.entity.projectile.EntityVeinBall;
@@ -32,6 +31,7 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.BossInfo;
 import net.minecraft.world.BossInfoServer;
 import net.minecraft.world.World;
@@ -393,7 +393,7 @@ public class EntityVeinFloater extends EntityMob implements IMorePlanetsBoss, IE
 
             if (entitiesWithin == 0 && this.entitiesWithinLast != 0)
             {
-                this.world.getEntitiesWithinAABB(EntityPlayer.class, this.spawner.getRangeBoundsPlus11()).forEach(player -> player.sendMessage(JsonUtils.create(LangUtils.translate("gui.skeleton_boss.message")).setStyle(JsonUtils.red())));
+                this.world.getEntitiesWithinAABB(EntityPlayer.class, this.spawner.getRangeBoundsPlus11()).forEach(player -> player.sendMessage(new TextComponentTranslation("gui.skeleton_boss.message").setStyle(JsonUtils.red())));
                 this.setDead();
                 return;
             }

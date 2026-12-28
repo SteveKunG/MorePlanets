@@ -2,7 +2,6 @@ package com.stevekung.moreplanets.blocks;
 
 import com.stevekung.lib.utils.ColorUtils;
 import com.stevekung.lib.utils.JsonUtils;
-import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.entity.EntityBlackHoleStorage;
 import com.stevekung.moreplanets.init.MPSounds;
@@ -31,6 +30,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.*;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.FluidActionResult;
@@ -133,7 +133,7 @@ public class BlockBlackHoleStorage extends BlockBaseMP implements ITileEntityPro
 
                 if (!player.getGameProfile().getId().toString().equals(storage.ownerUUID))
                 {
-                    player.sendMessage(JsonUtils.create(LangUtils.translate("gui.bh_storage_not_owner.message")).setStyle(JsonUtils.red()));
+                    player.sendMessage(new TextComponentTranslation("gui.bh_storage_not_owner.message").setStyle(JsonUtils.red()));
                     return true;
                 }
 

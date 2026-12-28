@@ -14,6 +14,7 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -50,17 +51,17 @@ public class ItemSpaceWarperCore extends ItemBaseMP
                         itemStack.getTagCompound().setInteger("Z", MathHelper.floor(player.posZ));
                         itemStack.getTagCompound().setFloat("Pitch", player.rotationPitch);
                         itemStack.getTagCompound().setFloat("Yaw", player.rotationYaw);
-                        player.sendMessage(JsonUtils.create(LangUtils.translate("gui.warp_core_data_add.message")));
+                        player.sendMessage(new TextComponentTranslation("gui.warp_core_data_add.message"));
                         return new ActionResult<>(EnumActionResult.SUCCESS, itemStack);
                     }
                     else
                     {
-                        player.sendMessage(JsonUtils.create(LangUtils.translate("gui.warp_core_data_add_fail.message")));
+                        player.sendMessage(new TextComponentTranslation("gui.warp_core_data_add_fail.message"));
                     }
                 }
                 else
                 {
-                    player.sendMessage(JsonUtils.create(LangUtils.translate("gui.space_dimension_only.message")).setStyle(JsonUtils.red()));
+                    player.sendMessage(new TextComponentTranslation("gui.space_dimension_only.message").setStyle(JsonUtils.red()));
                 }
             }
         }

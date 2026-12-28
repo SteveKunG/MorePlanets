@@ -1,7 +1,6 @@
 package com.stevekung.moreplanets.blocks;
 
 import com.stevekung.lib.utils.JsonUtils;
-import com.stevekung.lib.utils.LangUtils;
 import com.stevekung.moreplanets.core.MorePlanetsMod;
 import com.stevekung.moreplanets.init.MPBlocks;
 import com.stevekung.moreplanets.init.MPItems;
@@ -27,6 +26,7 @@ import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
@@ -180,7 +180,7 @@ public class BlockSpaceWarpPadFull extends BlockAdvancedTileMP implements IParti
                         {
                             if (warpPad.getDestinationPos() == null)
                             {
-                                player.sendMessage(JsonUtils.create(LangUtils.translate("gui.no_warp_destination.message")).setStyle(JsonUtils.red()));
+                                player.sendMessage(new TextComponentTranslation("gui.no_warp_destination.message").setStyle(JsonUtils.red()));
                             }
                             else
                             {
@@ -193,18 +193,18 @@ public class BlockSpaceWarpPadFull extends BlockAdvancedTileMP implements IParti
                                 }
                                 else
                                 {
-                                    player.sendMessage(JsonUtils.create(LangUtils.translate("gui.status.missingpower.name")).setStyle(JsonUtils.red()));
+                                    player.sendMessage(new TextComponentTranslation("gui.status.missingpower.name").setStyle(JsonUtils.red()));
                                 }
                             }
                         }
                         else
                         {
-                            player.sendMessage(JsonUtils.create(LangUtils.translate("gui.status.warp_core_required.name")).setStyle(JsonUtils.red()));
+                            player.sendMessage(new TextComponentTranslation("gui.status.warp_core_required.name").setStyle(JsonUtils.red()));
                         }
                     }
                     else
                     {
-                        player.sendMessage(JsonUtils.create(LangUtils.translate("gui.dark_energy_disabled.message")).setStyle(JsonUtils.red()));
+                        player.sendMessage(new TextComponentTranslation("gui.dark_energy_disabled.message").setStyle(JsonUtils.red()));
                     }
                     return true;
                 }

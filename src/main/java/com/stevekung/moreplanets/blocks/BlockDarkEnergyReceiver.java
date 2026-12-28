@@ -32,6 +32,8 @@ import net.minecraft.util.EnumHand;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
@@ -124,8 +126,8 @@ public class BlockDarkEnergyReceiver extends BlockTileMP implements IDescription
                             if (world.getBlockState(newPos) != blockstate)
                             {
                                 Item item = Item.getItemFromBlock(blockstate.getBlock());
-                                String name = item.getItemStackDisplayName(new ItemStack(item));
-                                player.sendMessage(JsonUtils.create(LangUtils.translate("gui.missing_block.message", name, newPos.getX(), newPos.getY(), newPos.getZ())).setStyle(JsonUtils.red()));
+                                ITextComponent name = new TextComponentTranslation(new ItemStack(item).getTranslationKey() + ".name");
+                                player.sendMessage(new TextComponentTranslation("gui.missing_block.message", name, newPos.getX(), newPos.getY(), newPos.getZ()).setStyle(JsonUtils.red()));
                             }
                         });
                     }
@@ -139,12 +141,12 @@ public class BlockDarkEnergyReceiver extends BlockTileMP implements IDescription
                                 {
                                     tile.setActivated(true);
                                     tile.getWorld().playSound(player, tile.getPos(), MPSounds.MACHINE_START, SoundCategory.BLOCKS, 1.0F, 1.0F);
-                                    player.sendMessage(JsonUtils.create(LangUtils.translate("gui.dark_energy_success.message")).setStyle(JsonUtils.green()));
+                                    player.sendMessage(new TextComponentTranslation("gui.dark_energy_success.message").setStyle(JsonUtils.green()));
                                     return true;
                                 }
                                 else
                                 {
-                                    player.sendMessage(JsonUtils.create(LangUtils.translate("gui.dark_energy_already_active.message")).setStyle(JsonUtils.red()));
+                                    player.sendMessage(new TextComponentTranslation("gui.dark_energy_already_active.message").setStyle(JsonUtils.red()));
                                     return false;
                                 }
                             }
@@ -152,14 +154,14 @@ public class BlockDarkEnergyReceiver extends BlockTileMP implements IDescription
                             {
                                 if (!tile.isActivated())
                                 {
-                                    player.sendMessage(JsonUtils.create(LangUtils.translate("gui.dark_energy_no_power.message")).setStyle(JsonUtils.red()));
+                                    player.sendMessage(new TextComponentTranslation("gui.dark_energy_no_power.message").setStyle(JsonUtils.red()));
                                     return false;
                                 }
                             }
                         }
                         else
                         {
-                            player.sendMessage(JsonUtils.create(LangUtils.translate("gui.dark_energy_disabled.message")).setStyle(JsonUtils.red()));
+                            player.sendMessage(new TextComponentTranslation("gui.dark_energy_disabled.message").setStyle(JsonUtils.red()));
                             return false;
                         }
                     }
@@ -175,7 +177,7 @@ public class BlockDarkEnergyReceiver extends BlockTileMP implements IDescription
                         {
                             s = "";
                         }
-                        player.sendMessage(JsonUtils.create(LangUtils.translate("gui.dark_energy_malfunction.message", CommonUtils.ticksToElapsedTime(failedTick)) + " second" + s + "!").setStyle(JsonUtils.red()));
+                        player.sendMessage(new TextComponentTranslation("gui.dark_energy_malfunction.message", CommonUtils.ticksToElapsedTime(failedTick)).appendText(" second" + s + "!").setStyle(JsonUtils.red()));
                         return false;
                     }
                     else
