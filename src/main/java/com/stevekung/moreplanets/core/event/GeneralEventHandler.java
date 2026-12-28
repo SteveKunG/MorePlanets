@@ -190,14 +190,6 @@ public class GeneralEventHandler
         {
             player.addPotionEffect(new PotionEffect(MPPotions.INFECTED_SPORE, 60));
         }
-
-        if (this.isShears(player))
-        {
-            if (sourceBlock == MPBlocks.RED_CANDY_CANE || sourceBlock == MPBlocks.GREEN_CANDY_CANE || sourceBlock == MPBlocks.BLUE_CANDY_CANE || sourceBlock == MPBlocks.ORANGE_CANDY_CANE || sourceBlock == MPBlocks.PINK_CANDY_CANE || sourceBlock == MPBlocks.YELLOW_CANDY_CANE || sourceBlock == MPBlocks.PURPLE_CANDY_CANE || sourceBlock == MPBlocks.RAINBOW_CANDY_CANE)
-            {
-                player.getActiveItemStack().damageItem(1, player);
-            }
-        }
     }
 
     @SubscribeEvent
@@ -263,6 +255,6 @@ public class GeneralEventHandler
 
     private boolean isShears(EntityPlayer player)
     {
-        return !player.getActiveItemStack().isEmpty() && player.getActiveItemStack().getItem() instanceof ItemShears;
+        return player.getHeldItemMainhand().getItem() instanceof ItemShears;
     }
 }

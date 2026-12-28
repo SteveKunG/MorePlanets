@@ -39,9 +39,8 @@ public class TileEntityDarkEnergyCore extends TileEntityRenderTickable
     {
         super.update();
         List<EntityItem> entityItemMain = this.world.getEntitiesWithinAABB(EntityItem.class, new AxisAlignedBB(this.pos.getX(), this.pos.getY(), this.pos.getZ(), this.pos.getX() + 1.0D, this.pos.getY() + 1.5D, this.pos.getZ() + 1.0D));
-        List<EntityItem> entityItemRequired = this.world.getEntitiesWithinAABB(EntityItem.class, new AxisAlignedBB(this.pos.getX(), this.pos.getY(), this.pos.getZ(), this.pos.getX() + 1.0D, this.pos.getY() + 1.5D, this.pos.getZ() + 1.0D));
 
-        if (entityItemMain.isEmpty() && entityItemRequired.isEmpty())
+        if (entityItemMain.isEmpty())
         {
             this.transformTime = -1;
             this.checkTransform = true;
@@ -59,7 +58,7 @@ public class TileEntityDarkEnergyCore extends TileEntityRenderTickable
                     {
                         ItemStack dataStackRequired = data.getInput().get(recipeList);
 
-                        for (EntityItem requiredItem : entityItemRequired)
+                        for (EntityItem requiredItem : entityItemMain)
                         {
                             ItemStack requiredItemStack = requiredItem.getItem();
 

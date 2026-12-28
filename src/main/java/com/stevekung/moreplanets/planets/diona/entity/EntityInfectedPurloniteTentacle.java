@@ -158,7 +158,7 @@ public class EntityInfectedPurloniteTentacle extends Entity
                 {
                     this.setDead();
                     this.world.getEntitiesWithinAABB(EntityLivingBase.class, this.getEntityBoundingBox().expand(4.0D, 4.0D, 4.0D)).forEach(entity -> entity.addPotionEffect(new PotionEffect(MPPotions.INFECTED_PURLONITE, 120, 0)));
-                    this.world.createExplosion(null, this.posX, this.posY, this.posZ, 1.0F + this.rand.nextFloat(), true);
+                    this.world.createExplosion(null, this.posX, this.posY, this.posZ, 1.0F + this.rand.nextFloat(), this.world.getGameRules().getBoolean("mobGriefing"));
                     this.world.playSound(null, this.getPosition(), MPSounds.ALIEN_EGG_DESTROYED, SoundCategory.HOSTILE, 1.0F, 1.0F);
                     int j = 1 + this.rand.nextInt(4);
 

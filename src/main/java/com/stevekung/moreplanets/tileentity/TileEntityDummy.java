@@ -53,8 +53,12 @@ public class TileEntityDummy extends TileBaseElectricBlock
     public void readFromNBT(NBTTagCompound nbt)
     {
         super.readFromNBT(nbt);
-        NBTTagCompound tag = nbt.getCompoundTag("mainBlockPosition");
-        this.mainBlockPosition = new BlockPos(tag.getInteger("x"), tag.getInteger("y"), tag.getInteger("z"));
+
+        if (nbt.hasKey("mainBlockPosition"))
+        {
+            NBTTagCompound tag = nbt.getCompoundTag("mainBlockPosition");
+            this.mainBlockPosition = new BlockPos(tag.getInteger("x"), tag.getInteger("y"), tag.getInteger("z"));
+        }
     }
 
     @Override

@@ -154,6 +154,14 @@ public class EntityKoentusMeteor extends Entity
             if (result != null)
             {
                 BlockPos pos = result.getBlockPos();
+
+                // There is no block position when an entity was hit
+                if (pos == null)
+                {
+                    BlockPos hitPos = result.entityHit != null ? result.entityHit.getPosition() : this.getPosition();
+                    pos = this.world.getTopSolidOrLiquidBlock(hitPos).down();
+                }
+
                 BlockPos above = pos.up();
 
                 if (this.world.getBlockState(above).getBlock() instanceof BlockAir)

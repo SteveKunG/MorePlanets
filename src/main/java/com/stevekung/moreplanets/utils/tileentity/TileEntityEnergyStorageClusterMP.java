@@ -4,6 +4,7 @@ import java.util.EnumSet;
 
 import com.stevekung.moreplanets.blocks.BlockTieredEnergyStorageCluster;
 
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -178,7 +179,14 @@ public abstract class TileEntityEnergyStorageClusterMP extends TileBaseUniversal
     @Override
     public EnumFacing byIndex()
     {
-        return this.world.getBlockState(this.getPos()).getValue(BlockTieredEnergyStorageCluster.FACING);
+        IBlockState state = this.world.getBlockState(this.getPos());
+
+        // The block can be already gone while the energy network still asks for the direction
+        if (state.getBlock() instanceof BlockTieredEnergyStorageCluster)
+        {
+            return state.getValue(BlockTieredEnergyStorageCluster.FACING);
+        }
+        return EnumFacing.NORTH;
     }
 
     @Override

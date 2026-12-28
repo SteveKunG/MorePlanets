@@ -66,6 +66,8 @@ public class EntityInfectedPurloniteWorm extends EntityMob implements IEntityBre
     @Override
     public void onDeath(DamageSource source)
     {
+        super.onDeath(source);
+
         if (!this.world.isRemote)
         {
             if (this.rand.nextInt(5) == 0)

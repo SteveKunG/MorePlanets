@@ -4,6 +4,7 @@ import com.stevekung.moreplanets.init.MPPotions;
 import com.stevekung.moreplanets.init.MPSounds;
 
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
@@ -40,7 +41,7 @@ public class EntityInfectedPurloniteBomb extends EntityThrowable
         {
             this.setDead();
             this.world.getEntitiesWithinAABB(EntityLivingBase.class, this.getEntityBoundingBox().grow(2.5D)).forEach(entity -> entity.addPotionEffect(new PotionEffect(MPPotions.INFECTED_PURLONITE, 128, 1)));
-            this.world.createExplosion(this, this.posX, this.posY, this.posZ, 1.0F + this.rand.nextFloat(), true);
+            this.world.createExplosion(this, this.posX, this.posY, this.posZ, 1.0F + this.rand.nextFloat(), this.getThrower() instanceof EntityPlayer || this.world.getGameRules().getBoolean("mobGriefing"));
             this.world.playSound(null, this.getPosition(), MPSounds.ALIEN_EGG_DESTROYED, SoundCategory.BLOCKS, 1.5F, 1.0F);
         }
     }

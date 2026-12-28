@@ -13,14 +13,12 @@ import com.stevekung.moreplanets.tileentity.TileEntityShieldGenerator;
 import com.stevekung.moreplanets.utils.*;
 import com.stevekung.moreplanets.world.IMeteorType;
 import micdoodle8.mods.galacticraft.api.event.oxygen.GCCoreOxygenSuffocationEvent;
-import micdoodle8.mods.galacticraft.api.vector.BlockVec3Dim;
 import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
-import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import micdoodle8.mods.galacticraft.core.util.OxygenUtil;
-import micdoodle8.mods.galacticraft.core.util.WorldUtil;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -28,11 +26,12 @@ import net.minecraft.init.Items;
 import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.PotionEffect;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldProvider;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.EntityEvent;
 import net.minecraftforge.event.entity.living.EnderTeleportEvent;
@@ -81,24 +80,26 @@ public class EntityEventHandler
     {
         if (event.getEntity() instanceof EntityInfectedZombie)
         {
-            EntityInfectedZombie zombie = new EntityInfectedZombie(event.getWorld());
-            event.setCustomSummonedAid(zombie);
-
-            if (zombie.getRNG().nextFloat() < zombie.getEntityAttribute(zombie.getReinforcementsAttribute()).getAttributeValue())
-            {
-                event.setResult(Result.ALLOW);
-            }
-            event.setResult(Result.DENY);
+            this.summonZombieAid(event, new EntityInfectedZombie(event.getWorld()));
         }
         if (event.getEntity() instanceof EntityZeliusZombie)
         {
-            EntityZeliusZombie zombie = new EntityZeliusZombie(event.getWorld());
-            event.setCustomSummonedAid(zombie);
+            this.summonZombieAid(event, new EntityZeliusZombie(event.getWorld()));
+        }
+    }
 
-            if (zombie.getRNG().nextFloat() < zombie.getEntityAttribute(zombie.getReinforcementsAttribute()).getAttributeValue())
-            {
-                event.setResult(Result.ALLOW);
-            }
+    private void summonZombieAid(SummonAidEvent event, EntityZombie zombie)
+    {
+        World world = event.getWorld();
+        event.setCustomSummonedAid(zombie);
+
+        // Same rules as vanilla, an allowed result skips them
+        if (event.getAttacker() != null && world.getDifficulty() == EnumDifficulty.HARD && world.rand.nextFloat() < event.getSummonChance() && world.getGameRules().getBoolean("doMobSpawning"))
+        {
+            event.setResult(Result.ALLOW);
+        }
+        else
+        {
             event.setResult(Result.DENY);
         }
     }
@@ -113,7 +114,11 @@ public class EntityEventHandler
             if (living instanceof EntityPlayerMP)
             {
                 EntityPlayerMP player = (EntityPlayerMP)living;
-                event.setCanceled(player.inventory.hasItemStack(new ItemStack(MPItems.GRAVITY_AMULET)));
+
+                if (player.inventory.hasItemStack(new ItemStack(MPItems.GRAVITY_AMULET)))
+                {
+                    event.setCanceled(true);
+                }
             }
         }
     }
@@ -235,11 +240,11 @@ public class EntityEventHandler
         }
 
         TileEntityShieldGenerator.forEachLoaded(event.getWorld(), shield ->
-                {
-                    if (!shield.disabled && shield.isInsideShield(event.getEntityLiving().getPosition()))
-                    {
-                        event.setResult(Result.DENY);
-                    }
+        {
+            if (!shield.disabled && shield.isInsideShield(event.getEntityLiving().getPosition()))
+            {
+                event.setResult(Result.DENY);
+            }
         });
     }
 
@@ -247,11 +252,11 @@ public class EntityEventHandler
     public void onEnderTeleport(EnderTeleportEvent event)
     {
         TileEntityShieldGenerator.forEachLoaded(event.getEntityLiving().getEntityWorld(), shield ->
+        {
+            if (!shield.disabled && shield.isInsideShield(event.getEntityLiving().getPosition()))
             {
-                    if (!shield.disabled && shield.isInsideShield(event.getEntityLiving().getPosition()))
-                    {
-                        event.setCanceled(true);
-                    }
+                event.setCanceled(true);
+            }
         });
     }
 
@@ -260,7 +265,7 @@ public class EntityEventHandler
         if (meteor.getMeteorSpawnFrequency() > 0.0D && ConfigManagerCore.meteorSpawnMod > 0.0D && meteor.getMeteorType() != null)
         {
             Entity meteorEntity = null;
-            int frequency = (int)(meteor.getMeteorSpawnFrequency() * 750.0D * (1.0D / ConfigManagerCore.meteorSpawnMod));
+            int frequency = Math.max((int)(meteor.getMeteorSpawnFrequency() * 750.0D * (1.0D / ConfigManagerCore.meteorSpawnMod)), 1);
             int serverDistance = world.getMinecraftServer().getPlayerList().getViewDistance();
             int x = world.rand.nextInt(20) + 160;
             int z = world.rand.nextInt(20) - 10;
@@ -346,7 +351,7 @@ public class EntityEventHandler
                 double d6 = living.posX - shield.getPos().getX();
                 double d8 = living.posY - shield.getPos().getY();
                 double d10 = living.posZ - shield.getPos().getZ();
-                double d11 = MathHelper.sqrt(d6 * d6 + d8 * d8 + d10 * d10);
+                double d11 = Math.max(MathHelper.sqrt(d6 * d6 + d8 * d8 + d10 * d10), 0.001D);
                 d6 /= d11;
                 d8 /= d11;
                 d10 /= d11;

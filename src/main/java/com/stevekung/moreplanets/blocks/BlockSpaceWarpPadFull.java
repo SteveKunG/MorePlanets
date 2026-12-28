@@ -153,11 +153,13 @@ public class BlockSpaceWarpPadFull extends BlockAdvancedTileMP implements IParti
 
             if (!itemStack.isEmpty() && itemStack.getItem() == MPItems.SPACE_WARPER_CORE && itemStack.hasTagCompound())
             {
-                if (tile instanceof TileEntitySpaceWarpPadFull)
+                // Don't replace a core that is already inside
+                if (tile instanceof TileEntitySpaceWarpPadFull && ((TileEntitySpaceWarpPadFull) tile).getStackInSlot(1).isEmpty())
                 {
                     TileEntitySpaceWarpPadFull warpPad = (TileEntitySpaceWarpPadFull) tile;
-
-                    warpPad.setInventorySlotContents(1, itemStack.copy());
+                    ItemStack core = itemStack.copy();
+                    core.setCount(1);
+                    warpPad.setInventorySlotContents(1, core);
 
                     if (!player.capabilities.isCreativeMode)
                     {
