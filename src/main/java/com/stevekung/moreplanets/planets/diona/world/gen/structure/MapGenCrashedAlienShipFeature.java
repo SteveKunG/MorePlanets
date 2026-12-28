@@ -61,18 +61,18 @@ public class MapGenCrashedAlienShipFeature extends MapGenStructure
     @Override
     protected StructureStart getStructureStart(int chunkX, int chunkZ)
     {
-        return new MapGenCrashedAlienShipFeature.Start(this.rand, chunkX, chunkZ);
+        return new MapGenCrashedAlienShipFeature.Start(this.world, this.rand, chunkX, chunkZ);
     }
 
     public static class Start extends StructureStart
     {
         public Start() {}
 
-        public Start(Random rand, int chunkX, int chunkZ)
+        public Start(World world, Random rand, int chunkX, int chunkZ)
         {
             super(chunkX, chunkZ);
             LoggerMP.debug("Generate Crashed Alien Ship at {} {}", chunkX * 16, chunkZ * 16);
-            ComponentCrashedAlienShipPieces component = new ComponentCrashedAlienShipPieces(rand, chunkX * 16, chunkZ * 16);
+            ComponentCrashedAlienShipPieces component = new ComponentCrashedAlienShipPieces(world, rand, chunkX * 16, chunkZ * 16);
             this.components.add(component);
             this.updateBoundingBox();
         }

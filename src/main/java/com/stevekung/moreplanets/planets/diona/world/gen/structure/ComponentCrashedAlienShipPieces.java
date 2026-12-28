@@ -32,93 +32,113 @@ import net.minecraft.world.gen.structure.template.PlacementSettings;
 import net.minecraft.world.gen.structure.template.Template;
 import net.minecraft.world.gen.structure.template.TemplateManager;
 
+import javax.annotation.Nullable;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 
 public class ComponentCrashedAlienShipPieces extends StructureComponent
 {
     private static final ResourceLocation ALIEN_SHIP_BRIGDE = new ResourceLocation("moreplanets:crashed_alien_ship/bridge");
     private static final ResourceLocation ALIEN_SHIP_STORAGE = new ResourceLocation("moreplanets:crashed_alien_ship/storage");
     private static final ResourceLocation ALIEN_SHIP_BOOSTER = new ResourceLocation("moreplanets:crashed_alien_ship/booster");
-    protected int width;
-    protected int height;
-    protected int depth;
-    protected int horizontalPos = -1;
+    // Position of the storage and booster next to the bridge, before the rotation
+    private static final BlockPos STORAGE_OFFSET = new BlockPos(11, 0, -2);
+    private static final BlockPos BOOSTER_OFFSET = new BlockPos(27, 0, -2);
+    private int horizontalPos = -1;
+    private int originX;
+    private int originZ;
+    // Null for a ship that was planned by an older version, its bounding box doesn't cover the whole ship
+    @Nullable
+    private Rotation rotation;
 
     public ComponentCrashedAlienShipPieces() {}
 
-    public ComponentCrashedAlienShipPieces(Random rand, int x, int z)
-    {
-        this(rand, x, 64, z, 8, 7, 8);
-    }
-
-    protected ComponentCrashedAlienShipPieces(Random rand, int x, int y, int z, int sizeX, int sizeY, int sizeZ)
+    public ComponentCrashedAlienShipPieces(World world, Random rand, int x, int z)
     {
         super(0);
-        this.width = sizeX;
-        this.height = sizeY;
-        this.depth = sizeZ;
-        this.setCoordBaseMode(EnumFacing.Plane.HORIZONTAL.random(rand));
+        this.originX = x;
+        this.originZ = z;
+        this.rotation = CachedEnum.rotationValues[rand.nextInt(CachedEnum.rotationValues.length)];
 
-        if (this.getCoordBaseMode().getAxis() == EnumFacing.Axis.Z)
-        {
-            this.boundingBox = new StructureBoundingBox(x, y, z, x + sizeX - 1, y + sizeY - 1, z + sizeZ - 1);
-        }
-        else
-        {
-            this.boundingBox = new StructureBoundingBox(x, y, z, x + sizeZ - 1, y + sizeY - 1, z + sizeX - 1);
-        }
+        TemplateManager manager = world.getSaveHandler().getStructureTemplateManager();
+        PlacementSettings settings = new PlacementSettings().setRotation(this.rotation);
+        BlockPos pos = new BlockPos(x, 64, z);
+        this.boundingBox = StructureBoundingBox.getNewBoundingBox();
+        this.addPartToBox(manager.getTemplate(world.getMinecraftServer(), ALIEN_SHIP_BRIGDE), pos, settings);
+        this.addPartToBox(manager.getTemplate(world.getMinecraftServer(), ALIEN_SHIP_STORAGE), pos.add(Template.transformedBlockPos(settings, STORAGE_OFFSET)), settings);
+        this.addPartToBox(manager.getTemplate(world.getMinecraftServer(), ALIEN_SHIP_BOOSTER), pos.add(Template.transformedBlockPos(settings, BOOSTER_OFFSET)), settings);
     }
 
     @Override
     protected void writeStructureToNBT(NBTTagCompound nbt)
     {
-        nbt.setInteger("Width", this.width);
-        nbt.setInteger("Height", this.height);
-        nbt.setInteger("Depth", this.depth);
         nbt.setInteger("HPos", this.horizontalPos);
+        nbt.setInteger("OriginX", this.originX);
+        nbt.setInteger("OriginZ", this.originZ);
+
+        if (this.rotation != null)
+        {
+            nbt.setString("Rotation", this.rotation.name());
+        }
     }
 
     @Override
     protected void readStructureFromNBT(NBTTagCompound nbt, TemplateManager manager)
     {
-        this.width = nbt.getInteger("Width");
-        this.height = nbt.getInteger("Height");
-        this.depth = nbt.getInteger("Depth");
         this.horizontalPos = nbt.getInteger("HPos");
+
+        if (nbt.hasKey("Rotation"))
+        {
+            this.originX = nbt.getInteger("OriginX");
+            this.originZ = nbt.getInteger("OriginZ");
+            this.rotation = Rotation.valueOf(nbt.getString("Rotation"));
+        }
+        else
+        {
+            this.originX = this.boundingBox.minX;
+            this.originZ = this.boundingBox.minZ;
+        }
     }
 
+    /**
+     * Called once for every chunk that the ship touches, only places the blocks inside the given box
+     */
     @Override
     public boolean addComponentParts(World world, Random rand, StructureBoundingBox structureBoundingBox)
     {
-        if (!this.offsetToAverageGroundLevel(world, structureBoundingBox, -1))
+        if (!this.offsetToAverageGroundLevel(world, structureBoundingBox, -4))
         {
             return false;
         }
         else
         {
-            StructureBoundingBox box = this.getBoundingBox();
-            BlockPos pos = new BlockPos(box.minX, box.minY - 3, box.minZ);
-            Rotation[] arotation = CachedEnum.rotationValues;
-            Rotation rotation = arotation[rand.nextInt(arotation.length)];
+            boolean wholeShip = this.rotation == null;
+            Rotation rotation = wholeShip ? CachedEnum.rotationValues[rand.nextInt(CachedEnum.rotationValues.length)] : this.rotation;
+            BlockPos pos = new BlockPos(this.originX, this.boundingBox.minY, this.originZ);
             MinecraftServer server = world.getMinecraftServer();
             TemplateManager manager = world.getSaveHandler().getStructureTemplateManager();
-            PlacementSettings settings = new PlacementSettings().setRotation(rotation).setReplacedBlock(Blocks.STRUCTURE_VOID).setBoundingBox(box);
+            PlacementSettings settings = new PlacementSettings().setRotation(rotation).setReplacedBlock(Blocks.STRUCTURE_VOID).setBoundingBox(wholeShip ? null : structureBoundingBox);
             settings.setIntegrity(0.8F);
             Template template = manager.getTemplate(server, ALIEN_SHIP_BRIGDE);
             Template template1 = manager.getTemplate(server, ALIEN_SHIP_STORAGE);
             Template template2 = manager.getTemplate(server, ALIEN_SHIP_BOOSTER);
-            this.addBlocksToWorldChunk(template, world, pos, settings);
+            BlockPos storagePos = pos.add(Template.transformedBlockPos(settings, STORAGE_OFFSET));
+            BlockPos boosterPos = pos.add(Template.transformedBlockPos(settings, BOOSTER_OFFSET));
 
-            BlockPos blockpos1 = template1.calculateConnectedPos(settings, new BlockPos(11, 0, 0), settings, new BlockPos(0, 0, 2));
-            this.addBlocksToWorldChunk(template1, world, pos.add(blockpos1), settings);
+            // A lamp and its wall can be placed with different chunks, a burned wall would drop the lamp as an item
+            Set<BlockPos> lampWalls = new HashSet<>();
+            this.addLampWalls(lampWalls, template1, storagePos, rotation);
+            this.addLampWalls(lampWalls, template2, boosterPos, rotation);
 
-            BlockPos blockpos2 = pos.add(template2.calculateConnectedPos(settings, new BlockPos(27, 0, 0), settings, new BlockPos(0, 0, 2)));
-            this.addBlocksToWorldChunk(template2, world, blockpos2, settings);
+            this.addBlocksToWorld(template, world, pos, settings, lampWalls);
+            this.addBlocksToWorld(template1, world, storagePos, settings, lampWalls);
+            this.addBlocksToWorld(template2, world, boosterPos, settings, lampWalls);
 
             ComponentCrashedAlienShipPieces.replaceDataBlocks1(world, rand, template, pos, settings);
-            ComponentCrashedAlienShipPieces.replaceDataBlocks2(world, rand, rotation, template1, pos.add(blockpos1), settings);
-            ComponentCrashedAlienShipPieces.replaceDataBlocks3(world, rand, rotation, template2, blockpos2, settings);
+            ComponentCrashedAlienShipPieces.replaceDataBlocks2(world, rand, rotation, template1, storagePos, settings);
+            ComponentCrashedAlienShipPieces.replaceDataBlocks3(world, rand, rotation, template2, boosterPos, settings);
             return true;
         }
     }
@@ -293,9 +313,29 @@ public class ComponentCrashedAlienShipPieces extends StructureComponent
         }
     }
 
-    private void addBlocksToWorldChunk(Template template, World world, BlockPos pos, PlacementSettings placement)
+    private void addPartToBox(Template template, BlockPos pos, PlacementSettings settings)
     {
-        placement.setBoundingBoxFromChunk();
-        template.addBlocksToWorld(world, pos, new ElectricFireBlockProcessor(pos, placement), placement, 2);
+        BlockPos end = pos.add(Template.transformedBlockPos(settings, template.getSize().add(-1, -1, -1)));
+        this.boundingBox.expandTo(new StructureBoundingBox(pos, end));
+    }
+
+    private void addLampWalls(Set<BlockPos> lampWalls, Template template, BlockPos pos, Rotation rotation)
+    {
+        for (Map.Entry<BlockPos, String> entry : template.getDataBlocks(pos, new PlacementSettings().setRotation(rotation)).entrySet())
+        {
+            if ("arclamp_west".equals(entry.getValue()))
+            {
+                lampWalls.add(entry.getKey().offset(rotation.rotate(EnumFacing.WEST)));
+            }
+            else if ("arclamp_east".equals(entry.getValue()))
+            {
+                lampWalls.add(entry.getKey().offset(rotation.rotate(EnumFacing.EAST)));
+            }
+        }
+    }
+
+    private void addBlocksToWorld(Template template, World world, BlockPos pos, PlacementSettings placement, Set<BlockPos> lampWalls)
+    {
+        template.addBlocksToWorld(world, pos, new ElectricFireBlockProcessor(pos, placement, lampWalls), placement, 2);
     }
 }
