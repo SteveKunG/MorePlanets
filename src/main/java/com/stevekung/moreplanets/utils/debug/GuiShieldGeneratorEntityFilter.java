@@ -133,7 +133,7 @@ public class GuiShieldGeneratorEntityFilter extends GuiContainerMP
     }
 
     @Override
-    protected void keyTyped(char typedChar, int keyCode) throws IOException
+    protected void keyTyped(char typedChar, int keyCode)
     {
         this.entityTextbox.textboxKeyTyped(typedChar, keyCode);
     }

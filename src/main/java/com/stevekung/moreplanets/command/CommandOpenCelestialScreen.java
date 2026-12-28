@@ -41,6 +41,7 @@ public class CommandOpenCelestialScreen extends CommandBase
     public void execute(MinecraftServer server, ICommandSender sender, String[] args)
     {
         // Only available in the world hosted by this client
+        //noinspection ConstantValue
         if (server == null || WorldTickEventHandler.survivalPlanetData == null)
         {
             return;

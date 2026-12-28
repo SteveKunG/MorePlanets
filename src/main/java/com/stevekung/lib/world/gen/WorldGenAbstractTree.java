@@ -10,8 +10,8 @@ import java.util.Random;
 
 public abstract class WorldGenAbstractTree extends net.minecraft.world.gen.feature.WorldGenAbstractTree
 {
-    protected IBlockState log;
-    protected IBlockState leaves;
+    protected final IBlockState log;
+    protected final IBlockState leaves;
     protected boolean genLeaves = true;
 
     public WorldGenAbstractTree(IBlockState log, IBlockState leaves)
