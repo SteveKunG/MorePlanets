@@ -141,8 +141,8 @@ public class ClientEventHandler
                         der.multiBlockClientLists.forEach((pos, state) -> MultiblockRendererUtils.renderBlock(renderPos.getX() - manager.renderPosX, renderPos.getY() - manager.renderPosY, renderPos.getZ() - manager.renderPosZ, pos, state));
                         der.multiTileClientLists.forEach((pos, tile2) -> MultiblockRendererUtils.renderTile(renderPos.getX() - manager.renderPosX, renderPos.getY() - manager.renderPosY, renderPos.getZ() - manager.renderPosZ, pos, tile2));
                     }
-                GlStateManager.popMatrix();
-            }
+                    GlStateManager.popMatrix();
+                }
             }
             if (!ClientEventHandler.WASTE_RENDER_POS.isEmpty())
             {
@@ -232,7 +232,8 @@ public class ClientEventHandler
     @SideOnly(Side.CLIENT)
     public void onPlayerTick(PlayerTickEvent event)
     {
-        if (this.mc.world != null)
+        // This event is also called for other players, on the server thread and twice per tick
+        if (event.side.isClient() && event.phase == Phase.END && event.player == this.mc.player)
         {
             this.runAlienBeamTick(event.player);
         }
@@ -545,6 +546,11 @@ public class ClientEventHandler
 
     private void runAlienBeamTick(EntityPlayer player)
     {
+        if (!(player.world.provider instanceof WorldProviderDiona) || player.world.getSunBrightness(1.0F) > 0.1F)
+        {
+            return;
+        }
+
         Iterator<Map.Entry<BlockPos, Integer>> iterator = this.ionBeamMap.entrySet().iterator();
 
         while (iterator.hasNext())
@@ -562,20 +568,17 @@ public class ClientEventHandler
             }
         }
 
-        if (player.getRNG().nextInt(512) == 0 && player.world.provider instanceof WorldProviderDiona)
+        if (player.getRNG().nextInt(256) == 0)
         {
-            if (player.world.getSunBrightness(1.0F) < 0.1F)
-            {
-                double freq = player.getRNG().nextDouble() * Math.PI * 2.0F;
-                double dist = 8d + player.getRNG().nextInt(64);
-                double dX = dist * Math.cos(freq);
-                double dZ = dist * Math.sin(freq);
-                double posX = player.posX + dX;
-                double posY = 48;
-                double posZ = player.posZ + dZ;
-                this.mc.world.playSound(player, posX, player.posY, posZ, MPSounds.ALIEN_BEAM, SoundCategory.WEATHER, 100.0F, 1.0F + player.getRNG().nextFloat() * 0.8F);
-                this.ionBeamMap.put(new BlockPos(posX, posY, posZ), 40 + player.getRNG().nextInt(20));
-            }
+            double freq = player.getRNG().nextDouble() * Math.PI * 2.0F;
+            double dist = 8d + player.getRNG().nextInt(64);
+            double dX = dist * Math.cos(freq);
+            double dZ = dist * Math.sin(freq);
+            double posX = player.posX + dX;
+            double posY = 48;
+            double posZ = player.posZ + dZ;
+            this.mc.world.playSound(player, posX, player.posY, posZ, MPSounds.ALIEN_BEAM, SoundCategory.WEATHER, 100.0F, 1.0F + player.getRNG().nextFloat() * 0.8F);
+            this.ionBeamMap.put(new BlockPos(posX, posY, posZ), 40 + player.getRNG().nextInt(20));
         }
     }
 }
