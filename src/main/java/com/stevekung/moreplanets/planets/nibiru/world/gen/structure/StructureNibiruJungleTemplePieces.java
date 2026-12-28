@@ -58,7 +58,7 @@ public abstract class StructureNibiruJungleTemplePieces extends StructureCompone
 
             if (tileentity instanceof TileEntityChestMP)
             {
-                ((TileEntityChestMP)tileentity).setLootTable(loot, rand.nextLong());
+                ((TileEntityChestMP) tileentity).setLootTable(loot, rand.nextLong());
             }
             return true;
         }

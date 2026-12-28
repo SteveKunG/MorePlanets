@@ -75,15 +75,15 @@ public class RoomSpawnerMP extends RoomEmptyMP
     {
         switch (rand.nextInt(4))
         {
-        case 0:
-            return EntityEvolvedSpider.class;
-        case 1:
-            return EntityEvolvedCreeper.class;
-        case 2:
-            return EntityEvolvedSkeleton.class;
-        case 3:
-        default:
-            return EntityEvolvedZombie.class;
+            case 0:
+                return EntityEvolvedSpider.class;
+            case 1:
+                return EntityEvolvedCreeper.class;
+            case 2:
+                return EntityEvolvedSkeleton.class;
+            case 3:
+            default:
+                return EntityEvolvedZombie.class;
         }
     }
 }

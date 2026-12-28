@@ -34,8 +34,8 @@ public class WorldGenNibiruFossils extends WorldGenerator
     private static final ResourceLocation STRUCTURE_SKULL_02_COAL = new ResourceLocation("moreplanets:nibiru_fossils/fossil_skull_02_coal");
     private static final ResourceLocation STRUCTURE_SKULL_03_COAL = new ResourceLocation("moreplanets:nibiru_fossils/fossil_skull_03_coal");
     private static final ResourceLocation STRUCTURE_SKULL_04_COAL = new ResourceLocation("moreplanets:nibiru_fossils/fossil_skull_04_coal");
-    private static final ResourceLocation[] FOSSILS = new ResourceLocation[] {STRUCTURE_SPINE_01, STRUCTURE_SPINE_02, STRUCTURE_SPINE_03, STRUCTURE_SPINE_04, STRUCTURE_SKULL_01, STRUCTURE_SKULL_02, STRUCTURE_SKULL_03, STRUCTURE_SKULL_04};
-    private static final ResourceLocation[] FOSSILS_COAL = new ResourceLocation[] {STRUCTURE_SPINE_01_COAL, STRUCTURE_SPINE_02_COAL, STRUCTURE_SPINE_03_COAL, STRUCTURE_SPINE_04_COAL, STRUCTURE_SKULL_01_COAL, STRUCTURE_SKULL_02_COAL, STRUCTURE_SKULL_03_COAL, STRUCTURE_SKULL_04_COAL};
+    private static final ResourceLocation[] FOSSILS = { STRUCTURE_SPINE_01, STRUCTURE_SPINE_02, STRUCTURE_SPINE_03, STRUCTURE_SPINE_04, STRUCTURE_SKULL_01, STRUCTURE_SKULL_02, STRUCTURE_SKULL_03, STRUCTURE_SKULL_04 };
+    private static final ResourceLocation[] FOSSILS_COAL = { STRUCTURE_SPINE_01_COAL, STRUCTURE_SPINE_02_COAL, STRUCTURE_SPINE_03_COAL, STRUCTURE_SPINE_04_COAL, STRUCTURE_SKULL_01_COAL, STRUCTURE_SKULL_02_COAL, STRUCTURE_SKULL_03_COAL, STRUCTURE_SKULL_04_COAL };
 
     @Override
     public boolean generate(World world, Random rand, BlockPos pos)

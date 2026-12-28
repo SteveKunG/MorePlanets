@@ -53,13 +53,13 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
     @NetworkedField(targetSide = Side.CLIENT)
     public FluidTankGC fluidTank = new FluidTankGC(MAX_XP * LIQUID_PER_XP, this);
     @NetworkedField(targetSide = Side.CLIENT)
-    public boolean disableBlackHole = false;
+    public boolean disableBlackHole;
     @NetworkedField(targetSide = Side.CLIENT)
-    public boolean useHopper = false;
+    public boolean useHopper;
     @NetworkedField(targetSide = Side.CLIENT)
     public String ownerUUID = "";
     @NetworkedField(targetSide = Side.CLIENT)
-    public int xpTemp = 0;
+    public int xpTemp;
     @NetworkedField(targetSide = Side.CLIENT)
     public String collectMode = "item";
     public int renderTicks;
@@ -68,7 +68,9 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
 
     static
     {
-        for (int i = 0; i < TileEntityBlackHoleStorage.SLOTS.length; TileEntityBlackHoleStorage.SLOTS[i] = i++) {}
+        for (int i = 0; i < TileEntityBlackHoleStorage.SLOTS.length; TileEntityBlackHoleStorage.SLOTS[i] = i++)
+        {
+        }
     }
 
     public TileEntityBlackHoleStorage()
@@ -413,7 +415,7 @@ public class TileEntityBlackHoleStorage extends TileEntityAdvancedMP implements 
         player.experienceTotal = experience;
         player.experienceLevel = this.getLevelForExperience(experience);
         int expForLevel = this.getExperienceForLevel(player.experienceLevel);
-        player.experience = (experience - expForLevel) / (float)player.xpBarCap();
+        player.experience = (experience - expForLevel) / (float) player.xpBarCap();
     }
 
     private int getPlayerXP(EntityPlayer player)

@@ -137,7 +137,7 @@ public class WorldProviderNibiru extends WorldProviderMP
     public float getStarBrightness(float partialTicks)
     {
         float angle = this.world.getCelestialAngle(partialTicks);
-        float value = 1.0F - (MathHelper.cos(angle * ((float)Math.PI * 2.0F)) * 2.0F + 0.25F);
+        float value = 1.0F - (MathHelper.cos(angle * ((float) Math.PI * 2.0F)) * 2.0F + 0.25F);
         value = MathHelper.clamp(value, 0.0F, 0.85F);
         return value * value * 0.35F;
     }
@@ -147,7 +147,7 @@ public class WorldProviderNibiru extends WorldProviderMP
     public float getSunBrightness(float partialTicks)
     {
         float angle = this.world.getCelestialAngle(partialTicks);
-        float value = 1.0F - (MathHelper.cos(angle * ((float)Math.PI * 2.0F)) * 2.0F + 0.2F);
+        float value = 1.0F - (MathHelper.cos(angle * ((float) Math.PI * 2.0F)) * 2.0F + 0.2F);
         value = MathHelper.clamp(value, 0.0F, 1.0F);
         value = 1.0F - value;
         value = value * (1.0F - this.world.getRainStrength(partialTicks) * 6.0F / 16.0F);

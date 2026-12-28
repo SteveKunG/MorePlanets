@@ -144,7 +144,7 @@ public class GuiCelestialSelection extends GuiScreen
 
                             if (provider instanceof WorldProviderSpace)
                             {
-                                WorldProviderSpace space = (WorldProviderSpace)provider;
+                                WorldProviderSpace space = (WorldProviderSpace) provider;
                                 String thermal;
 
                                 try
@@ -166,7 +166,7 @@ public class GuiCelestialSelection extends GuiScreen
 
                                     if (dayDouble % 1 == 0)
                                     {
-                                        int dayInt = (int)(space.getDayLength() / 24000);
+                                        int dayInt = (int) (space.getDayLength() / 24000);
                                         infoList.add(this.format(ColorUtils.stringToRGB("135, 242, 230").toColoredFont() + "Day-night Cycle:", dayInt + (dayInt == 1 ? " Day" : " Days") + " / " + dayInt * 24 + " hours"));
                                     }
                                     else
@@ -183,12 +183,12 @@ public class GuiCelestialSelection extends GuiScreen
                             }
                             if (provider instanceof ISolarLevel)
                             {
-                                ISolarLevel solar = (ISolarLevel)provider;
+                                ISolarLevel solar = (ISolarLevel) provider;
                                 infoList.add(this.format(ColorUtils.stringToRGB("135, 242, 230").toColoredFont() + "Solar Level:", String.format("%.1f", solar.getSolarEnergyMultiplier() * 100.0D) + "%"));
                             }
                             if (provider instanceof IDarkEnergyProvider)
                             {
-                                IDarkEnergyProvider space = (IDarkEnergyProvider)provider;
+                                IDarkEnergyProvider space = (IDarkEnergyProvider) provider;
                                 String darkEnergy;
 
                                 try
@@ -204,7 +204,7 @@ public class GuiCelestialSelection extends GuiScreen
 
                             if (celestial instanceof Planet)
                             {
-                                Planet planet = (Planet)celestial;
+                                Planet planet = (Planet) celestial;
 
                                 if (!planet.atmosphere.composition.isEmpty())
                                 {
@@ -220,7 +220,7 @@ public class GuiCelestialSelection extends GuiScreen
                             }
                             else if (celestial instanceof Moon)
                             {
-                                Moon moon = (Moon)celestial;
+                                Moon moon = (Moon) celestial;
 
                                 if (!moon.atmosphere.composition.isEmpty())
                                 {
@@ -236,7 +236,9 @@ public class GuiCelestialSelection extends GuiScreen
                             infoList.add(TextFormatting.RED + "No Basic Celestial Info");
                         }
                     }
-                    catch (Exception e) {}
+                    catch (Exception e)
+                    {
+                    }
 
                     for (int textSize = 0; textSize < infoList.size(); textSize++)
                     {
@@ -291,21 +293,21 @@ public class GuiCelestialSelection extends GuiScreen
     {
         A_TO_Z(10),
         Z_TO_A(11)
-        {
-            @Override
-            public int compare(CelestialBody celestial1, CelestialBody celestial2)
-            {
-                return celestial2.getName().compareTo(celestial1.getName());
-            }
-        },
+                {
+                    @Override
+                    public int compare(CelestialBody celestial1, CelestialBody celestial2)
+                    {
+                        return celestial2.getName().compareTo(celestial1.getName());
+                    }
+                },
         TIER(12)
-        {
-            @Override
-            public int compare(CelestialBody celestial1, CelestialBody celestial2)
-            {
-                return Integer.compare(celestial1.getTierRequirement(), celestial2.getTierRequirement());
-            }
-        };
+                {
+                    @Override
+                    public int compare(CelestialBody celestial1, CelestialBody celestial2)
+                    {
+                        return Integer.compare(celestial1.getTierRequirement(), celestial2.getTierRequirement());
+                    }
+                };
 
         protected static final SortType[] values = SortType.values();
         private final int id;

@@ -33,7 +33,7 @@ public class RenderVeinBall extends Render<EntityVeinBall>
     {
         GlStateManager.pushMatrix();
         this.bindEntityTexture(entity);
-        GlStateManager.translate((float)x, (float)y, (float)z);
+        GlStateManager.translate((float) x, (float) y, (float) z);
         GlStateManager.enableRescaleNormal();
         GlStateManager.scale(0.5F, 0.5F, 0.5F);
         Tessellator tessellator = Tessellator.getInstance();

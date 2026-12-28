@@ -104,7 +104,7 @@ public class BiomeInfectedBadlands extends BiomeNibiru
         int i2 = world.getSeaLevel();
         IBlockState iblockstate = Blocks.STAINED_HARDENED_CLAY.getDefaultState();
         IBlockState iblockstate3 = this.fillerBlock;
-        int k = (int)(noiseVal / 3.0D + 3.0D + rand.nextDouble() * 0.25D);
+        int k = (int) (noiseVal / 3.0D + 3.0D + rand.nextDouble() * 0.25D);
         boolean flag = Math.cos(noiseVal / 3.0D * Math.PI) > 0.0D;
         int l = -1;
         boolean flag1 = false;
@@ -112,7 +112,7 @@ public class BiomeInfectedBadlands extends BiomeNibiru
 
         for (int j1 = 255; j1 >= 0; --j1)
         {
-            if (primer.getBlockState(l1, j1, k1).getMaterial() == Material.AIR && j1 < (int)d4)
+            if (primer.getBlockState(l1, j1, k1).getMaterial() == Material.AIR && j1 < (int) d4)
             {
                 primer.setBlockState(l1, j1, k1, MPBlocks.NIBIRU_ROCK.getDefaultState());
             }
@@ -303,7 +303,7 @@ public class BiomeInfectedBadlands extends BiomeNibiru
 
     private IBlockState getBand(int x, int y, int z)
     {
-        int i = (int)Math.round(this.clayBandsOffsetNoise.getValue(x / 512.0D, z / 512.0D) * 2.0D);
+        int i = (int) Math.round(this.clayBandsOffsetNoise.getValue(x / 512.0D, z / 512.0D) * 2.0D);
         return this.clayBands[(y + i + 64) % 64];
     }
 }

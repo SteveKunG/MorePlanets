@@ -424,7 +424,7 @@ public abstract class ChunkGeneratorBaseMP implements IChunkGenerator
 
         for (int i = 0; i < abyte.length; ++i)
         {
-            abyte[i] = (byte)Biome.getIdForBiome(this.biomesForGeneration[i]);
+            abyte[i] = (byte) Biome.getIdForBiome(this.biomesForGeneration[i]);
         }
     }
 
@@ -719,9 +719,14 @@ public abstract class ChunkGeneratorBaseMP implements IChunkGenerator
     /** POCKET GEN **/
 
     protected abstract void preGenerateChunk(ChunkPrimer primer, int chunkX, int chunkZ);
+
     protected abstract void generateChunk(ChunkPrimer primer, int chunkX, int chunkZ);
+
     protected abstract void populate(BlockPos pos, ChunkPos chunkpos, Biome biome, int chunkX, int chunkZ, int x, int z);
+
     protected abstract IBlockState getTopBlock();
+
     protected abstract IBlockState getSubBlock();
+
     protected abstract IBlockState getStoneBlock();
 }

@@ -40,7 +40,7 @@ public class TileEntityDionaAncientChest extends TileEntityChestMP
 
             if (tileentity instanceof TileEntityDionaAncientChest)
             {
-                TileEntityDionaAncientChest tileentitychest = (TileEntityDionaAncientChest)tileentity;
+                TileEntityDionaAncientChest tileentitychest = (TileEntityDionaAncientChest) tileentity;
                 tileentitychest.setNeighbor(this, side.getOpposite());
                 return tileentitychest;
             }

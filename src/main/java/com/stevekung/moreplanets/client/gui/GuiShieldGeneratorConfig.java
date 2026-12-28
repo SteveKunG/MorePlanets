@@ -55,14 +55,14 @@ public class GuiShieldGeneratorConfig extends GuiContainerMP implements ICheckBo
     {
         switch (button.id)
         {
-        case 0:
-            GalacticraftCore.packetPipeline.sendToServer(new PacketSimpleMP(EnumSimplePacketMP.S_SWITCH_SHIELD_GENERATOR_GUI, GCCoreUtil.getDimensionID(this.tile.getWorld()), this.tile.getPos(), false));
-            break;
-        case 1:
-            GalacticraftCore.packetPipeline.sendToServer(new PacketSimpleMP(EnumSimplePacketMP.S_SHIELD_GENERATOR_OPTION, GCCoreUtil.getDimensionID(this.tile.getWorld()), this.tile.getPos(), this.tempDamage, "damage"));
-            GalacticraftCore.packetPipeline.sendToServer(new PacketSimpleMP(EnumSimplePacketMP.S_SHIELD_GENERATOR_OPTION, GCCoreUtil.getDimensionID(this.tile.getWorld()), this.tile.getPos(), this.tempSize, "size"));
-            this.messageTicks = 60;
-            break;
+            case 0:
+                GalacticraftCore.packetPipeline.sendToServer(new PacketSimpleMP(EnumSimplePacketMP.S_SWITCH_SHIELD_GENERATOR_GUI, GCCoreUtil.getDimensionID(this.tile.getWorld()), this.tile.getPos(), false));
+                break;
+            case 1:
+                GalacticraftCore.packetPipeline.sendToServer(new PacketSimpleMP(EnumSimplePacketMP.S_SHIELD_GENERATOR_OPTION, GCCoreUtil.getDimensionID(this.tile.getWorld()), this.tile.getPos(), this.tempDamage, "damage"));
+                GalacticraftCore.packetPipeline.sendToServer(new PacketSimpleMP(EnumSimplePacketMP.S_SHIELD_GENERATOR_OPTION, GCCoreUtil.getDimensionID(this.tile.getWorld()), this.tile.getPos(), this.tempSize, "size"));
+                this.messageTicks = 60;
+                break;
         }
     }
 
@@ -131,7 +131,9 @@ public class GuiShieldGeneratorConfig extends GuiContainerMP implements ICheckBo
         {
             owner = this.tile.getWorld().getPlayerEntityByUUID(UUID.fromString(this.tile.ownerUUID)).getName() + "'s ";
         }
-        catch (Exception e) {}
+        catch (Exception e)
+        {
+        }
 
         this.fontRenderer.drawString(owner + this.tile.getName(), 8, 10, 4210752);
         this.fontRenderer.drawString(LangUtils.translate("container.inventory"), 8, this.ySize - 90 + 2, 4210752);
@@ -142,7 +144,7 @@ public class GuiShieldGeneratorConfig extends GuiContainerMP implements ICheckBo
         if (this.messageTicks > 0)
         {
             float ticks = this.messageTicks - this.mc.getRenderPartialTicks();
-            int alpha = (int)(ticks * 255.0F / 60);
+            int alpha = (int) (ticks * 255.0F / 60);
 
             if (alpha > 255)
             {

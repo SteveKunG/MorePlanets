@@ -25,7 +25,7 @@ public class TileEntitySpaceWarpPadFullRenderer extends TileEntitySpecialRendere
         GlStateManager.pushMatrix();
         GlStateManager.enableRescaleNormal();
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-        GlStateManager.translate((float)x, (float)y, (float)z);
+        GlStateManager.translate((float) x, (float) y, (float) z);
         GlStateManager.translate(0.5F, 1.5F, 0.5F);
         GlStateManager.scale(-1.0F, -1.0F, 1.0F);
         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240.0F, 240.0F);

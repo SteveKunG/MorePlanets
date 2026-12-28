@@ -67,7 +67,7 @@ public class MapGenCavesBase extends MapGenBase
             }
             for (int l = 0; l < k; ++l)
             {
-                float f = this.rand.nextFloat() * ((float)Math.PI * 2F);
+                float f = this.rand.nextFloat() * ((float) Math.PI * 2F);
                 float f1 = (this.rand.nextFloat() - 0.5F) * 2.0F / 8.0F;
                 float f2 = this.rand.nextFloat() * 2.0F + this.rand.nextFloat();
 
@@ -111,7 +111,7 @@ public class MapGenCavesBase extends MapGenBase
 
         for (boolean flag = rand.nextInt(6) == 0; p_180702_15_ < p_180702_16_; ++p_180702_15_)
         {
-            double d2 = 1.5D + MathHelper.sin(p_180702_15_ * (float)Math.PI / p_180702_16_) * p_180702_12_;
+            double d2 = 1.5D + MathHelper.sin(p_180702_15_ * (float) Math.PI / p_180702_16_) * p_180702_12_;
             double d3 = d2 * p_180702_17_;
             float f2 = MathHelper.cos(p_180702_14_);
             float f3 = MathHelper.sin(p_180702_14_);
@@ -137,8 +137,8 @@ public class MapGenCavesBase extends MapGenBase
 
             if (!flag2 && p_180702_15_ == j && p_180702_12_ > 1.0F && p_180702_16_ > 0)
             {
-                this.addTunnel(rand.nextLong(), originalX, originalZ, primer, x, y, z, rand.nextFloat() * 0.5F + 0.5F, p_180702_13_ - (float)Math.PI / 2F, p_180702_14_ / 3.0F, p_180702_15_, p_180702_16_, 1.0D);
-                this.addTunnel(rand.nextLong(), originalX, originalZ, primer, x, y, z, rand.nextFloat() * 0.5F + 0.5F, p_180702_13_ + (float)Math.PI / 2F, p_180702_14_ / 3.0F, p_180702_15_, p_180702_16_, 1.0D);
+                this.addTunnel(rand.nextLong(), originalX, originalZ, primer, x, y, z, rand.nextFloat() * 0.5F + 0.5F, p_180702_13_ - (float) Math.PI / 2F, p_180702_14_ / 3.0F, p_180702_15_, p_180702_16_, 1.0D);
+                this.addTunnel(rand.nextLong(), originalX, originalZ, primer, x, y, z, rand.nextFloat() * 0.5F + 0.5F, p_180702_13_ + (float) Math.PI / 2F, p_180702_14_ / 3.0F, p_180702_15_, p_180702_16_, 1.0D);
                 return;
             }
 

@@ -146,7 +146,7 @@ public class EntityMarshmallow extends EntityFronosPet
         }
         else
         {
-            EntityMarshmallow pet = (EntityMarshmallow)otherAnimal;
+            EntityMarshmallow pet = (EntityMarshmallow) otherAnimal;
             return pet.isTamed() && !pet.isSitting() && this.isInLove() && pet.isInLove();
         }
     }

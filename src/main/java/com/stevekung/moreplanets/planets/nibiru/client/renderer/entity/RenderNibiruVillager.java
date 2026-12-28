@@ -29,7 +29,7 @@ public class RenderNibiruVillager extends RenderLiving<EntityNibiruVillager>
     @Override
     public ModelVillager getMainModel()
     {
-        return (ModelVillager)super.getMainModel();
+        return (ModelVillager) super.getMainModel();
     }
 
     @Override
@@ -37,18 +37,18 @@ public class RenderNibiruVillager extends RenderLiving<EntityNibiruVillager>
     {
         switch (entity.getProfession())
         {
-        case 0:
-            return RenderNibiruVillager.FARMER;
-        case 1:
-            return RenderNibiruVillager.LIBRARIAN;
-        case 2:
-            return RenderNibiruVillager.MEDIC;
-        case 3:
-            return RenderNibiruVillager.GREEN_VEIN_FARMER;
-        case 4:
-            return RenderNibiruVillager.GREEN_VEIN_LIBRARIAN;
-        default:
-            return RenderNibiruVillager.GREEN_VEIN_MEDIC;
+            case 0:
+                return RenderNibiruVillager.FARMER;
+            case 1:
+                return RenderNibiruVillager.LIBRARIAN;
+            case 2:
+                return RenderNibiruVillager.MEDIC;
+            case 3:
+                return RenderNibiruVillager.GREEN_VEIN_FARMER;
+            case 4:
+                return RenderNibiruVillager.GREEN_VEIN_LIBRARIAN;
+            default:
+                return RenderNibiruVillager.GREEN_VEIN_MEDIC;
         }
     }
 
@@ -59,7 +59,7 @@ public class RenderNibiruVillager extends RenderLiving<EntityNibiruVillager>
 
         if (entity.getGrowingAge() < 0)
         {
-            f = (float)(f * 0.5D);
+            f = (float) (f * 0.5D);
             this.shadowSize = 0.25F;
         }
         else

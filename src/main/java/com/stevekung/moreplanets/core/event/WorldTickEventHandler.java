@@ -26,7 +26,7 @@ import net.minecraftforge.fml.common.network.FMLNetworkEvent;
 
 public class WorldTickEventHandler
 {
-    public static WorldDataSurvivalPlanet survivalPlanetData = null;
+    public static WorldDataSurvivalPlanet survivalPlanetData;
 
     @SubscribeEvent
     public void onWorldLoad(WorldEvent.Load event)
@@ -147,7 +147,7 @@ public class WorldTickEventHandler
     private float getSunBrightness(World world)
     {
         float angle = world.getCelestialAngle(1.0F);
-        float value = 1.0F - (MathHelper.cos(angle * ((float)Math.PI * 2.0F)) * 2.0F + 0.1F);
+        float value = 1.0F - (MathHelper.cos(angle * ((float) Math.PI * 2.0F)) * 2.0F + 0.1F);
         value = MathHelper.clamp(value, 0.55F, 1.0F);
         value = 1.0F - value;
         return value * 0.9F;
@@ -162,7 +162,7 @@ public class WorldTickEventHandler
             return;
         }
 
-        WorldTickEventHandler.survivalPlanetData = (WorldDataSurvivalPlanet)world.loadData(WorldDataSurvivalPlanet.class, WorldDataSurvivalPlanet.SAVE_DATA_ID);
+        WorldTickEventHandler.survivalPlanetData = (WorldDataSurvivalPlanet) world.loadData(WorldDataSurvivalPlanet.class, WorldDataSurvivalPlanet.SAVE_DATA_ID);
 
         if (WorldTickEventHandler.survivalPlanetData == null)
         {

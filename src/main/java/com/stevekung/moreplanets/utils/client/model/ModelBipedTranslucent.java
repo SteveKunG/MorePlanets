@@ -45,7 +45,7 @@ public class ModelBipedTranslucent extends ModelBiped
 
         if (entity instanceof EntityArmorStand)
         {
-            EntityArmorStand armorStand = (EntityArmorStand)entity;
+            EntityArmorStand armorStand = (EntityArmorStand) entity;
             this.bipedHead.rotateAngleX = 0.017453292F * armorStand.getHeadRotation().getX();
             this.bipedHead.rotateAngleY = 0.017453292F * armorStand.getHeadRotation().getY();
             this.bipedHead.rotateAngleZ = 0.017453292F * armorStand.getHeadRotation().getZ();
@@ -122,12 +122,12 @@ public class ModelBipedTranslucent extends ModelBiped
 
     private void doVanillaDefaultRender(Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
     {
-        boolean flag = entity instanceof EntityLivingBase && ((EntityLivingBase)entity).getTicksElytraFlying() > 4;
+        boolean flag = entity instanceof EntityLivingBase && ((EntityLivingBase) entity).getTicksElytraFlying() > 4;
         this.bipedHead.rotateAngleY = netHeadYaw * 0.017453292F;
 
         if (flag)
         {
-            this.bipedHead.rotateAngleX = -((float)Math.PI / 4F);
+            this.bipedHead.rotateAngleX = -((float) Math.PI / 4F);
         }
         else
         {
@@ -143,7 +143,7 @@ public class ModelBipedTranslucent extends ModelBiped
 
         if (flag)
         {
-            f = (float)(entity.motionX * entity.motionX + entity.motionY * entity.motionY + entity.motionZ * entity.motionZ);
+            f = (float) (entity.motionX * entity.motionX + entity.motionY * entity.motionY + entity.motionZ * entity.motionZ);
             f = f / 0.2F;
             f = f * f * f;
         }
@@ -152,12 +152,12 @@ public class ModelBipedTranslucent extends ModelBiped
             f = 1.0F;
         }
 
-        this.bipedRightArm.rotateAngleX = MathHelper.cos(limbSwing * 0.6662F + (float)Math.PI) * 2.0F * limbSwingAmount * 0.5F / f;
+        this.bipedRightArm.rotateAngleX = MathHelper.cos(limbSwing * 0.6662F + (float) Math.PI) * 2.0F * limbSwingAmount * 0.5F / f;
         this.bipedLeftArm.rotateAngleX = MathHelper.cos(limbSwing * 0.6662F) * 2.0F * limbSwingAmount * 0.5F / f;
         this.bipedRightArm.rotateAngleZ = 0.0F;
         this.bipedLeftArm.rotateAngleZ = 0.0F;
         this.bipedRightLeg.rotateAngleX = MathHelper.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount / f;
-        this.bipedLeftLeg.rotateAngleX = MathHelper.cos(limbSwing * 0.6662F + (float)Math.PI) * 1.4F * limbSwingAmount / f;
+        this.bipedLeftLeg.rotateAngleX = MathHelper.cos(limbSwing * 0.6662F + (float) Math.PI) * 1.4F * limbSwingAmount / f;
         this.bipedRightLeg.rotateAngleY = 0.0F;
         this.bipedLeftLeg.rotateAngleY = 0.0F;
         this.bipedRightLeg.rotateAngleZ = 0.0F;
@@ -168,10 +168,10 @@ public class ModelBipedTranslucent extends ModelBiped
             this.bipedRightArm.rotateAngleX -= (float) Math.PI / 5F;
             this.bipedLeftArm.rotateAngleX -= (float) Math.PI / 5F;
             this.bipedRightLeg.rotateAngleX = -1.4137167F;
-            this.bipedRightLeg.rotateAngleY = (float)Math.PI / 10F;
+            this.bipedRightLeg.rotateAngleY = (float) Math.PI / 10F;
             this.bipedRightLeg.rotateAngleZ = 0.07853982F;
             this.bipedLeftLeg.rotateAngleX = -1.4137167F;
-            this.bipedLeftLeg.rotateAngleY = -((float)Math.PI / 10F);
+            this.bipedLeftLeg.rotateAngleY = -((float) Math.PI / 10F);
             this.bipedLeftLeg.rotateAngleZ = -0.07853982F;
         }
 
@@ -180,28 +180,28 @@ public class ModelBipedTranslucent extends ModelBiped
 
         switch (this.leftArmPose)
         {
-        case BLOCK:
-            this.bipedLeftArm.rotateAngleX = this.bipedLeftArm.rotateAngleX * 0.5F - 0.9424779F;
-            this.bipedLeftArm.rotateAngleY = 0.5235988F;
-            break;
-        case ITEM:
-            this.bipedLeftArm.rotateAngleX = this.bipedLeftArm.rotateAngleX * 0.5F - (float)Math.PI / 10F;
-            this.bipedLeftArm.rotateAngleY = 0.0F;
-            break;
+            case BLOCK:
+                this.bipedLeftArm.rotateAngleX = this.bipedLeftArm.rotateAngleX * 0.5F - 0.9424779F;
+                this.bipedLeftArm.rotateAngleY = 0.5235988F;
+                break;
+            case ITEM:
+                this.bipedLeftArm.rotateAngleX = this.bipedLeftArm.rotateAngleX * 0.5F - (float) Math.PI / 10F;
+                this.bipedLeftArm.rotateAngleY = 0.0F;
+                break;
             default:
                 this.bipedLeftArm.rotateAngleY = 0.0F;
                 break;
         }
         switch (this.rightArmPose)
         {
-        case BLOCK:
-            this.bipedRightArm.rotateAngleX = this.bipedRightArm.rotateAngleX * 0.5F - 0.9424779F;
-            this.bipedRightArm.rotateAngleY = -0.5235988F;
-            break;
-        case ITEM:
-            this.bipedRightArm.rotateAngleX = this.bipedRightArm.rotateAngleX * 0.5F - (float)Math.PI / 10F;
-            this.bipedRightArm.rotateAngleY = 0.0F;
-            break;
+            case BLOCK:
+                this.bipedRightArm.rotateAngleX = this.bipedRightArm.rotateAngleX * 0.5F - 0.9424779F;
+                this.bipedRightArm.rotateAngleY = -0.5235988F;
+                break;
+            case ITEM:
+                this.bipedRightArm.rotateAngleX = this.bipedRightArm.rotateAngleX * 0.5F - (float) Math.PI / 10F;
+                this.bipedRightArm.rotateAngleY = 0.0F;
+                break;
             default:
                 this.bipedRightArm.rotateAngleY = 0.0F;
                 break;
@@ -212,7 +212,7 @@ public class ModelBipedTranslucent extends ModelBiped
             EnumHandSide enumhandside = this.getMainHand(entity);
             ModelRenderer modelrenderer = this.getArmForSide(enumhandside);
             float f1 = this.swingProgress;
-            this.bipedBody.rotateAngleY = MathHelper.sin(MathHelper.sqrt(f1) * ((float)Math.PI * 2F)) * 0.2F;
+            this.bipedBody.rotateAngleY = MathHelper.sin(MathHelper.sqrt(f1) * ((float) Math.PI * 2F)) * 0.2F;
 
             if (enumhandside == EnumHandSide.LEFT)
             {
@@ -229,11 +229,11 @@ public class ModelBipedTranslucent extends ModelBiped
             f1 = f1 * f1;
             f1 = f1 * f1;
             f1 = 1.0F - f1;
-            float f2 = MathHelper.sin(f1 * (float)Math.PI);
-            float f3 = MathHelper.sin(this.swingProgress * (float)Math.PI) * -(this.bipedHead.rotateAngleX - 0.7F) * 0.75F;
-            modelrenderer.rotateAngleX = (float)(modelrenderer.rotateAngleX - (f2 * 1.2D + f3));
+            float f2 = MathHelper.sin(f1 * (float) Math.PI);
+            float f3 = MathHelper.sin(this.swingProgress * (float) Math.PI) * -(this.bipedHead.rotateAngleX - 0.7F) * 0.75F;
+            modelrenderer.rotateAngleX = (float) (modelrenderer.rotateAngleX - (f2 * 1.2D + f3));
             modelrenderer.rotateAngleY += this.bipedBody.rotateAngleY * 2.0F;
-            modelrenderer.rotateAngleZ += MathHelper.sin(this.swingProgress * (float)Math.PI) * -0.4F;
+            modelrenderer.rotateAngleZ += MathHelper.sin(this.swingProgress * (float) Math.PI) * -0.4F;
         }
         if (this.isSneak)
         {
@@ -265,15 +265,15 @@ public class ModelBipedTranslucent extends ModelBiped
         {
             this.bipedRightArm.rotateAngleY = -0.1F + this.bipedHead.rotateAngleY;
             this.bipedLeftArm.rotateAngleY = 0.1F + this.bipedHead.rotateAngleY + 0.4F;
-            this.bipedRightArm.rotateAngleX = -((float)Math.PI / 2F) + this.bipedHead.rotateAngleX;
-            this.bipedLeftArm.rotateAngleX = -((float)Math.PI / 2F) + this.bipedHead.rotateAngleX;
+            this.bipedRightArm.rotateAngleX = -((float) Math.PI / 2F) + this.bipedHead.rotateAngleX;
+            this.bipedLeftArm.rotateAngleX = -((float) Math.PI / 2F) + this.bipedHead.rotateAngleX;
         }
         else if (this.leftArmPose == ModelBiped.ArmPose.BOW_AND_ARROW)
         {
             this.bipedRightArm.rotateAngleY = -0.1F + this.bipedHead.rotateAngleY - 0.4F;
             this.bipedLeftArm.rotateAngleY = 0.1F + this.bipedHead.rotateAngleY;
-            this.bipedRightArm.rotateAngleX = -((float)Math.PI / 2F) + this.bipedHead.rotateAngleX;
-            this.bipedLeftArm.rotateAngleX = -((float)Math.PI / 2F) + this.bipedHead.rotateAngleX;
+            this.bipedRightArm.rotateAngleX = -((float) Math.PI / 2F) + this.bipedHead.rotateAngleX;
+            this.bipedLeftArm.rotateAngleX = -((float) Math.PI / 2F) + this.bipedHead.rotateAngleX;
         }
         ModelBase.copyModelAngles(this.bipedHead, this.bipedHeadwear);
     }

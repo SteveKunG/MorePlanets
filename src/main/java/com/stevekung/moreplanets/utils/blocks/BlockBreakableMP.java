@@ -45,5 +45,6 @@ public abstract class BlockBreakableMP extends BlockBaseMP
     }
 
     protected abstract boolean isTranslucent();
+
     protected abstract boolean renderSideWithState();
 }

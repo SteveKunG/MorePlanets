@@ -37,7 +37,7 @@ public class PathNavigateGroundMP extends PathNavigateGround
     {
         if (this.entity.isInWater() && this.getCanSwim())
         {
-            int i = (int)this.entity.getEntityBoundingBox().minY;
+            int i = (int) this.entity.getEntityBoundingBox().minY;
             Block block = this.world.getBlockState(new BlockPos(MathHelper.floor(this.entity.posX), i, MathHelper.floor(this.entity.posZ))).getBlock();
             int j = 0;
 
@@ -49,14 +49,14 @@ public class PathNavigateGroundMP extends PathNavigateGround
 
                 if (j > 16)
                 {
-                    return (int)this.entity.getEntityBoundingBox().minY;
+                    return (int) this.entity.getEntityBoundingBox().minY;
                 }
             }
             return i;
         }
         else
         {
-            return (int)(this.entity.getEntityBoundingBox().minY + 0.5D);
+            return (int) (this.entity.getEntityBoundingBox().minY + 0.5D);
         }
     }
 }

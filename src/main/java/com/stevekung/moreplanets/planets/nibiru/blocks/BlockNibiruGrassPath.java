@@ -37,17 +37,17 @@ public class BlockNibiruGrassPath extends BlockBaseMP
     {
         switch (side)
         {
-        case UP:
-            return true;
-        case NORTH:
-        case SOUTH:
-        case WEST:
-        case EAST:
-            IBlockState iblockstate = world.getBlockState(pos.offset(side));
-            Block block = iblockstate.getBlock();
-            return !iblockstate.isOpaqueCube() && !(block instanceof BlockFarmlandMP) && block != this;
-        default:
-            return super.shouldSideBeRendered(state, world, pos, side);
+            case UP:
+                return true;
+            case NORTH:
+            case SOUTH:
+            case WEST:
+            case EAST:
+                IBlockState iblockstate = world.getBlockState(pos.offset(side));
+                Block block = iblockstate.getBlock();
+                return !iblockstate.isOpaqueCube() && !(block instanceof BlockFarmlandMP) && block != this;
+            default:
+                return super.shouldSideBeRendered(state, world, pos, side);
         }
     }
 

@@ -127,7 +127,7 @@ public class StructureAbandonedSatellitePieces extends StructureComponent
 
                     if (tile instanceof TileEntityLaserTurret)
                     {
-                        TileEntityLaserTurret turret = (TileEntityLaserTurret)tile;
+                        TileEntityLaserTurret turret = (TileEntityLaserTurret) tile;
                         turret.setOwnerUUID(UUID.randomUUID());
                         turret.addPlayer("");
                         turret.targetMeteors = false;
@@ -143,7 +143,7 @@ public class StructureAbandonedSatellitePieces extends StructureComponent
 
                     if (tile instanceof TileEntityChestMP)
                     {
-                        ((TileEntityChestMP)tile).setLootTable(MPLootTables.CRASHED_ALIEN_PROBE, rand.nextLong());
+                        ((TileEntityChestMP) tile).setLootTable(MPLootTables.CRASHED_ALIEN_PROBE, rand.nextLong());
                     }
                 }
                 else if ("energy_storage".equals(entry.getValue()))
@@ -154,7 +154,7 @@ public class StructureAbandonedSatellitePieces extends StructureComponent
 
                     if (tile instanceof TileEntityEnergyStorageModule)
                     {
-                        TileEntityEnergyStorageModule module = (TileEntityEnergyStorageModule)tile;
+                        TileEntityEnergyStorageModule module = (TileEntityEnergyStorageModule) tile;
                         module.storage.setEnergyStored(500000.0F);
                         module.setInventorySlotContents(1, new ItemStack(VenusItems.atomicBattery));
                     }

@@ -63,7 +63,7 @@ public class ParticleInfectedGuardianAppearance extends Particle
             float f2 = 240.0F;
             OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, f2, f2);
             GlStateManager.pushMatrix();
-            float f3 = 0.05F + 0.5F * MathHelper.sin(f1 * (float)Math.PI);
+            float f3 = 0.05F + 0.5F * MathHelper.sin(f1 * (float) Math.PI);
             GlStateManager.color(1.0F, 1.0F, 1.0F, f3);
             GlStateManager.translate(0.0F, 1.8F, 0.0F);
             GlStateManager.rotate(180.0F - entity.rotationYaw, 0.0F, 1.0F, 0.0F);

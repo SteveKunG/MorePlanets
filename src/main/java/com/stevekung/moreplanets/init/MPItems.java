@@ -59,7 +59,8 @@ public class MPItems
     public static Item LASER_GUN;
     public static Item ALIEN_DEFENDER_REINFORCEMENT;
     public static Item CREATIVE_SPACE_KIT;
-    @Deprecated public static Item VEIN_FLOATER_DISC;
+    @Deprecated
+    public static Item VEIN_FLOATER_DISC;
     public static Item UPGRADE_TEMPLATE;
     public static Item SHIELD_DAMAGE_UPGRADE;
     public static Item SHIELD_SIZE_UPGRADE;

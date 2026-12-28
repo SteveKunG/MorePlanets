@@ -75,7 +75,7 @@ public class BlockCheeseSporeBerry extends BlockCropsMP
     public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune)
     {
         int age = state.getValue(BlockStateProperty.AGE_7);
-        Random rand = world instanceof World ? ((World)world).rand : RANDOM;
+        Random rand = world instanceof World ? ((World) world).rand : RANDOM;
 
         if (age >= 7)
         {

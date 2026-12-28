@@ -44,12 +44,12 @@ public class GuiShieldGenerator extends GuiContainerMP
     {
         switch (button.id)
         {
-        case 0:
-            GalacticraftCore.packetPipeline.sendToServer(new PacketSimple(EnumSimplePacket.S_UPDATE_DISABLEABLE_BUTTON, GCCoreUtil.getDimensionID(this.tile.getWorld()), new Object[] { this.tile.getPos(), 0 }));
-            break;
-        case 1:
-            GalacticraftCore.packetPipeline.sendToServer(new PacketSimpleMP(EnumSimplePacketMP.S_SWITCH_SHIELD_GENERATOR_GUI, GCCoreUtil.getDimensionID(this.tile.getWorld()), this.tile.getPos(), true));
-            break;
+            case 0:
+                GalacticraftCore.packetPipeline.sendToServer(new PacketSimple(EnumSimplePacket.S_UPDATE_DISABLEABLE_BUTTON, GCCoreUtil.getDimensionID(this.tile.getWorld()), new Object[] { this.tile.getPos(), 0 }));
+                break;
+            case 1:
+                GalacticraftCore.packetPipeline.sendToServer(new PacketSimpleMP(EnumSimplePacketMP.S_SWITCH_SHIELD_GENERATOR_GUI, GCCoreUtil.getDimensionID(this.tile.getWorld()), this.tile.getPos(), true));
+                break;
         }
     }
 
@@ -85,7 +85,9 @@ public class GuiShieldGenerator extends GuiContainerMP
         {
             owner = this.tile.getWorld().getPlayerEntityByUUID(UUID.fromString(this.tile.ownerUUID)).getName() + "'s ";
         }
-        catch (Exception e) {}
+        catch (Exception e)
+        {
+        }
 
         boolean half = this.tile.shieldCapacity < this.tile.maxShieldCapacity / 1.25F;
         boolean half1 = this.tile.shieldCapacity < this.tile.maxShieldCapacity / 4F;

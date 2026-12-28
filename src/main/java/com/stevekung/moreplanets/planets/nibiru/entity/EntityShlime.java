@@ -119,7 +119,7 @@ public class EntityShlime extends EntityAnimal implements IShearable, ISpaceMob,
         }
         else if (y < 0.0D)
         {
-            this.fallDistance = (float)(this.fallDistance - y);
+            this.fallDistance = (float) (this.fallDistance - y);
         }
     }
 
@@ -158,7 +158,7 @@ public class EntityShlime extends EntityAnimal implements IShearable, ISpaceMob,
     protected void entityInit()
     {
         super.entityInit();
-        this.dataManager.register(DYE_COLOR, (byte)0);
+        this.dataManager.register(DYE_COLOR, (byte) 0);
     }
 
     @Override
@@ -242,7 +242,7 @@ public class EntityShlime extends EntityAnimal implements IShearable, ISpaceMob,
         }
         if (!this.world.isRemote)
         {
-            this.world.setEntityState(this, (byte)1);
+            this.world.setEntityState(this, (byte) 1);
         }
     }
 
@@ -272,7 +272,7 @@ public class EntityShlime extends EntityAnimal implements IShearable, ISpaceMob,
                 this.checkLandingDelay();
             }
 
-            ShlimeJumpHelper helper = (ShlimeJumpHelper)this.jumpHelper;
+            ShlimeJumpHelper helper = (ShlimeJumpHelper) this.jumpHelper;
 
             if (!helper.getIsJumping())
             {
@@ -358,36 +358,36 @@ public class EntityShlime extends EntityAnimal implements IShearable, ISpaceMob,
         {
             switch (this.getFleeceColor())
             {
-            case ORANGE:
-                return MPLootTables.SHLIME_WOOL_ORANGE;
-            case MAGENTA:
-                return MPLootTables.SHLIME_WOOL_MAGENTA;
-            case LIGHT_BLUE:
-                return MPLootTables.SHLIME_WOOL_LIGHT_BLUE;
-            case YELLOW:
-                return MPLootTables.SHLIME_WOOL_YELLOW;
-            case LIME:
-                return MPLootTables.SHLIME_WOOL_LIME;
-            case PINK:
-                return MPLootTables.SHLIME_WOOL_PINK;
-            case GRAY:
-                return MPLootTables.SHLIME_WOOL_GRAY;
-            case SILVER:
-                return MPLootTables.SHLIME_WOOL_SILVER;
-            case CYAN:
-                return MPLootTables.SHLIME_WOOL_CYAN;
-            case PURPLE:
-                return MPLootTables.SHLIME_WOOL_PURPLE;
-            case BLUE:
-                return MPLootTables.SHLIME_WOOL_BLUE;
-            case BROWN:
-                return MPLootTables.SHLIME_WOOL_BROWN;
-            case GREEN:
-                return MPLootTables.SHLIME_WOOL_GREEN;
-            case RED:
-                return MPLootTables.SHLIME_WOOL_RED;
-            case BLACK:
-                return MPLootTables.SHLIME_WOOL_BLACK;
+                case ORANGE:
+                    return MPLootTables.SHLIME_WOOL_ORANGE;
+                case MAGENTA:
+                    return MPLootTables.SHLIME_WOOL_MAGENTA;
+                case LIGHT_BLUE:
+                    return MPLootTables.SHLIME_WOOL_LIGHT_BLUE;
+                case YELLOW:
+                    return MPLootTables.SHLIME_WOOL_YELLOW;
+                case LIME:
+                    return MPLootTables.SHLIME_WOOL_LIME;
+                case PINK:
+                    return MPLootTables.SHLIME_WOOL_PINK;
+                case GRAY:
+                    return MPLootTables.SHLIME_WOOL_GRAY;
+                case SILVER:
+                    return MPLootTables.SHLIME_WOOL_SILVER;
+                case CYAN:
+                    return MPLootTables.SHLIME_WOOL_CYAN;
+                case PURPLE:
+                    return MPLootTables.SHLIME_WOOL_PURPLE;
+                case BLUE:
+                    return MPLootTables.SHLIME_WOOL_BLUE;
+                case BROWN:
+                    return MPLootTables.SHLIME_WOOL_BROWN;
+                case GREEN:
+                    return MPLootTables.SHLIME_WOOL_GREEN;
+                case RED:
+                    return MPLootTables.SHLIME_WOOL_RED;
+                case BLACK:
+                    return MPLootTables.SHLIME_WOOL_BLACK;
                 default:
                     return MPLootTables.SHLIME_WOOL_WHITE;
             }
@@ -397,7 +397,7 @@ public class EntityShlime extends EntityAnimal implements IShearable, ISpaceMob,
     @Override
     public EntityShlime createChild(EntityAgeable ageable)
     {
-        EntityShlime parent = (EntityShlime)ageable;
+        EntityShlime parent = (EntityShlime) ageable;
         EntityShlime child = new EntityShlime(this.world);
         child.setFleeceColor(this.getDyeColorMixFromParents(this, parent));
         return child;
@@ -453,7 +453,7 @@ public class EntityShlime extends EntityAnimal implements IShearable, ISpaceMob,
     {
         super.writeEntityToNBT(tagCompound);
         tagCompound.setBoolean("Sheared", this.getSheared());
-        tagCompound.setByte("Color", (byte)this.getFleeceColor().getMetadata());
+        tagCompound.setByte("Color", (byte) this.getFleeceColor().getMetadata());
     }
 
     @Override
@@ -490,11 +490,11 @@ public class EntityShlime extends EntityAnimal implements IShearable, ISpaceMob,
         if (this.sheepTimer > 4 && this.sheepTimer <= 36)
         {
             float f = (this.sheepTimer - 4 - partialTicks) / 16.0F;
-            return -(float)Math.PI / 5F + (float)Math.PI * 7F / 50F * MathHelper.sin(f * 28.7F);
+            return -(float) Math.PI / 5F + (float) Math.PI * 7F / 50F * MathHelper.sin(f * 28.7F);
         }
         else
         {
-            return this.sheepTimer > 0 ? (float)Math.PI / 5F : -(240F / (float)Math.PI);
+            return this.sheepTimer > 0 ? (float) Math.PI / 5F : -(240F / (float) Math.PI);
         }
     }
 
@@ -506,7 +506,7 @@ public class EntityShlime extends EntityAnimal implements IShearable, ISpaceMob,
     public void setFleeceColor(EnumDyeColor color)
     {
         byte b0 = this.dataManager.get(DYE_COLOR);
-        this.dataManager.set(DYE_COLOR, (byte)(b0 & 240 | color.getMetadata() & 15));
+        this.dataManager.set(DYE_COLOR, (byte) (b0 & 240 | color.getMetadata() & 15));
     }
 
     public boolean getSheared()
@@ -533,11 +533,11 @@ public class EntityShlime extends EntityAnimal implements IShearable, ISpaceMob,
 
         if (sheared)
         {
-            this.dataManager.set(DYE_COLOR, (byte)(b0 | 16));
+            this.dataManager.set(DYE_COLOR, (byte) (b0 | 16));
         }
         else
         {
-            this.dataManager.set(DYE_COLOR, (byte)(b0 & -17));
+            this.dataManager.set(DYE_COLOR, (byte) (b0 & -17));
         }
     }
 
@@ -549,8 +549,8 @@ public class EntityShlime extends EntityAnimal implements IShearable, ISpaceMob,
 
     private EnumDyeColor getDyeColorMixFromParents(EntityAnimal father, EntityAnimal mother)
     {
-        int i = ((EntityShlime)father).getFleeceColor().getDyeDamage();
-        int j = ((EntityShlime)mother).getFleeceColor().getDyeDamage();
+        int i = ((EntityShlime) father).getFleeceColor().getDyeDamage();
+        int j = ((EntityShlime) mother).getFleeceColor().getDyeDamage();
         this.inventoryCrafting.getStackInSlot(0).setItemDamage(i);
         this.inventoryCrafting.getStackInSlot(1).setItemDamage(j);
         ItemStack itemStack = CraftingManager.findMatchingResult(this.inventoryCrafting, father.world);
@@ -574,17 +574,17 @@ public class EntityShlime extends EntityAnimal implements IShearable, ISpaceMob,
 
     private void calculateRotationYaw(double x, double z)
     {
-        this.rotationYaw = (float)(MathHelper.atan2(z - this.posZ, x - this.posX) * (180D / Math.PI)) - 90.0F;
+        this.rotationYaw = (float) (MathHelper.atan2(z - this.posZ, x - this.posX) * (180D / Math.PI)) - 90.0F;
     }
 
     private void enableJumpControl()
     {
-        ((ShlimeJumpHelper)this.jumpHelper).setCanJump(true);
+        ((ShlimeJumpHelper) this.jumpHelper).setCanJump(true);
     }
 
     private void disableJumpControl()
     {
-        ((ShlimeJumpHelper)this.jumpHelper).setCanJump(false);
+        ((ShlimeJumpHelper) this.jumpHelper).setCanJump(false);
     }
 
     private void updateMoveTypeDuration()
@@ -656,7 +656,7 @@ public class EntityShlime extends EntityAnimal implements IShearable, ISpaceMob,
         @Override
         public void onUpdateMoveHelper()
         {
-            if (this.entity.onGround && !this.entity.isJumping && !((ShlimeJumpHelper)this.entity.jumpHelper).getIsJumping())
+            if (this.entity.onGround && !this.entity.isJumping && !((ShlimeJumpHelper) this.entity.jumpHelper).getIsJumping())
             {
                 this.entity.setMovementSpeed(0.0D);
             }

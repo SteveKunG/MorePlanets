@@ -24,7 +24,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 public class EntityAntiGravFallingBlock extends Entity
 {
-    private boolean hasActivated = false;
+    private boolean hasActivated;
     private static final DataParameter<BlockPos> ORIGIN = EntityDataManager.createKey(EntityAntiGravFallingBlock.class, DataSerializers.BLOCK_POS);
     private static final DataParameter<String> BLOCK_NAME = new DataParameter<>(20, DataSerializers.STRING);
 
@@ -126,9 +126,9 @@ public class EntityAntiGravFallingBlock extends Entity
             {
                 if (BlockFalling.canFallThrough(this.world.getBlockState(pos.up())))
                 {
-                    double x = (float)this.posX - 0.5D + this.rand.nextFloat();
+                    double x = (float) this.posX - 0.5D + this.rand.nextFloat();
                     double y = this.posY - 0.05D;
-                    double z = (float)this.posZ - 0.5D + this.rand.nextFloat();
+                    double z = (float) this.posZ - 0.5D + this.rand.nextFloat();
                     int color = this.rand.nextInt(4) == 0 ? ColorUtils.rgbToDecimal(47, 66, 87) : this.rand.nextInt(2) == 0 ? ColorUtils.rgbToDecimal(38, 53, 70) : ColorUtils.rgbToDecimal(47, 62, 79);
 
                     if (state.getBlock() == MPBlocks.ANTI_GRAVITY_FRAGMENTS_BLOCK || state.getBlock() == MPBlocks.GRAVITY_CREEP_BLOCK)

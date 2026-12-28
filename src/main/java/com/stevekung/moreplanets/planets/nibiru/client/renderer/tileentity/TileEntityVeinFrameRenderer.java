@@ -33,27 +33,27 @@ public class TileEntityVeinFrameRenderer extends TileEntitySpecialRenderer<TileE
         float lightMapSaveX = OpenGlHelper.lastBrightnessX;
         float lightMapSaveY = OpenGlHelper.lastBrightnessY;
         GlStateManager.pushMatrix();
-        GlStateManager.translate((float)x + 0.5F, (float)y + 1.5F, (float)z + 0.5F);
+        GlStateManager.translate((float) x + 0.5F, (float) y + 1.5F, (float) z + 0.5F);
         GlStateManager.scale(-1.0F, -1.0F, 1.0F);
 
         switch (meta)
         {
-        case 0:
-        case 4:
-            GlStateManager.rotate(180.0F, 0.0F, 1.0F, 0.0F);
-            break;
-        case 1:
-        case 5:
-            GlStateManager.rotate(-90.0F, 0.0F, 1.0F, 0.0F);
-            break;
-        case 2:
-        case 6:
-            GlStateManager.rotate(-360.0F, 0.0F, 1.0F, 0.0F);
-            break;
-        case 3:
-        case 7:
-            GlStateManager.rotate(90.0F, 0.0F, 1.0F, 0.0F);
-            break;
+            case 0:
+            case 4:
+                GlStateManager.rotate(180.0F, 0.0F, 1.0F, 0.0F);
+                break;
+            case 1:
+            case 5:
+                GlStateManager.rotate(-90.0F, 0.0F, 1.0F, 0.0F);
+                break;
+            case 2:
+            case 6:
+                GlStateManager.rotate(-360.0F, 0.0F, 1.0F, 0.0F);
+                break;
+            case 3:
+            case 7:
+                GlStateManager.rotate(90.0F, 0.0F, 1.0F, 0.0F);
+                break;
         }
         if ((meta & 4) != 0)
         {

@@ -46,7 +46,7 @@ public class BiomeDecoratorFronos extends BiomeDecoratorMP
             {
                 int randY = rand.nextInt(y);
                 BlockPos blockpos1 = this.chunkPos.add(x, randY, z);
-                IBlockState state = ((BiomeMP)biome).pickRandomModdedFlower(rand, blockpos1);
+                IBlockState state = ((BiomeMP) biome).pickRandomModdedFlower(rand, blockpos1);
 
                 if (state.getMaterial() != Material.AIR)
                 {

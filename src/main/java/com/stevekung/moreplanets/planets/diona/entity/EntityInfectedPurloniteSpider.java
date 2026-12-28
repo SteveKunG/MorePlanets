@@ -51,7 +51,7 @@ public class EntityInfectedPurloniteSpider extends EntitySpider implements IEnti
 
                 if (chance > 0)
                 {
-                    ((EntityLivingBase)entity).addPotionEffect(new PotionEffect(MPPotions.INFECTED_PURLONITE, chance * 20, 0));
+                    ((EntityLivingBase) entity).addPotionEffect(new PotionEffect(MPPotions.INFECTED_PURLONITE, chance * 20, 0));
                 }
             }
             return true;

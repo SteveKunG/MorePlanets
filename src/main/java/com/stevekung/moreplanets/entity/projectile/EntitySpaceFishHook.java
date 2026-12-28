@@ -44,7 +44,7 @@ public class EntitySpaceFishHook extends EntityFishHook implements IEntityAdditi
 {
     private static final DataParameter<Integer> DATA_HOOKED_ENTITY = EntityDataManager.createKey(EntitySpaceFishHook.class, DataSerializers.VARINT);
     private boolean inGround;
-    private int ticksInGround = 0;
+    private int ticksInGround;
     @Nullable
     private EntityPlayer angler;
     private int ticksInAir;
@@ -103,8 +103,8 @@ public class EntitySpaceFishHook extends EntityFishHook implements IEntityAdditi
     {
         float f = this.angler.prevRotationPitch + (this.angler.rotationPitch - this.angler.prevRotationPitch);
         float f1 = this.angler.prevRotationYaw + (this.angler.rotationYaw - this.angler.prevRotationYaw);
-        float f2 = MathHelper.cos(-f1 * 0.017453292F - (float)Math.PI);
-        float f3 = MathHelper.sin(-f1 * 0.017453292F - (float)Math.PI);
+        float f2 = MathHelper.cos(-f1 * 0.017453292F - (float) Math.PI);
+        float f3 = MathHelper.sin(-f1 * 0.017453292F - (float) Math.PI);
         float f4 = -MathHelper.cos(-f * 0.017453292F);
         float f5 = MathHelper.sin(-f * 0.017453292F);
         double d0 = this.angler.prevPosX + (this.angler.posX - this.angler.prevPosX) - f3 * 0.3D;
@@ -119,8 +119,8 @@ public class EntitySpaceFishHook extends EntityFishHook implements IEntityAdditi
         this.motionY *= 0.6D / f6 + 0.5D + this.rand.nextGaussian() * 0.0045D;
         this.motionZ *= 0.6D / f6 + 0.5D + this.rand.nextGaussian() * 0.0045D;
         float f7 = MathHelper.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
-        this.rotationYaw = (float)(MathHelper.atan2(this.motionX, this.motionZ) * (180D / Math.PI));
-        this.rotationPitch = (float)(MathHelper.atan2(this.motionY, f7) * (180D / Math.PI));
+        this.rotationYaw = (float) (MathHelper.atan2(this.motionX, this.motionZ) * (180D / Math.PI));
+        this.rotationPitch = (float) (MathHelper.atan2(this.motionY, f7) * (180D / Math.PI));
         this.prevRotationYaw = this.rotationYaw;
         this.prevRotationPitch = this.rotationPitch;
     }
@@ -292,8 +292,10 @@ public class EntitySpaceFishHook extends EntityFishHook implements IEntityAdditi
     private void updateRotation()
     {
         float f = MathHelper.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
-        this.rotationYaw = (float)(MathHelper.atan2(this.motionX, this.motionZ) * (180D / Math.PI));
-        for (this.rotationPitch = (float)(MathHelper.atan2(this.motionY, f) * (180D / Math.PI)); this.rotationPitch - this.prevRotationPitch < -180.0F; this.prevRotationPitch -= 360.0F) {}
+        this.rotationYaw = (float) (MathHelper.atan2(this.motionX, this.motionZ) * (180D / Math.PI));
+        for (this.rotationPitch = (float) (MathHelper.atan2(this.motionY, f) * (180D / Math.PI)); this.rotationPitch - this.prevRotationPitch < -180.0F; this.prevRotationPitch -= 360.0F)
+        {
+        }
 
         while (this.rotationPitch - this.prevRotationPitch >= 180.0F)
         {
@@ -373,7 +375,7 @@ public class EntitySpaceFishHook extends EntityFishHook implements IEntityAdditi
 
     private void catchingFish(BlockPos pos)
     {
-        WorldServer worldserver = (WorldServer)this.world;
+        WorldServer worldserver = (WorldServer) this.world;
         int i = 1;
         BlockPos blockpos = pos.up();
 
@@ -406,7 +408,7 @@ public class EntitySpaceFishHook extends EntityFishHook implements IEntityAdditi
 
             if (this.ticksCatchableDelay > 0)
             {
-                this.fishApproachAngle = (float)(this.fishApproachAngle + this.rand.nextGaussian() * 4.0D);
+                this.fishApproachAngle = (float) (this.fishApproachAngle + this.rand.nextGaussian() * 4.0D);
                 float f = this.fishApproachAngle * 0.017453292F;
                 float f1 = MathHelper.sin(f);
                 float f2 = MathHelper.cos(f);
@@ -432,8 +434,8 @@ public class EntitySpaceFishHook extends EntityFishHook implements IEntityAdditi
                 this.motionY = -0.4F * MathHelper.nextFloat(this.rand, 0.6F, 1.0F);
                 this.playSound(SoundEvents.ENTITY_BOBBER_SPLASH, 0.25F, 1.0F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.4F);
                 double d3 = this.getEntityBoundingBox().minY + 0.5D;
-                worldserver.spawnParticle(EnumParticleTypes.WATER_BUBBLE, this.posX, d3, this.posZ, (int)(1.0F + this.width * 20.0F), this.width, 0.0D, this.width, 0.20000000298023224D);
-                worldserver.spawnParticle(EnumParticleTypes.WATER_WAKE, this.posX, d3, this.posZ, (int)(1.0F + this.width * 20.0F), this.width, 0.0D, this.width, 0.20000000298023224D);
+                worldserver.spawnParticle(EnumParticleTypes.WATER_BUBBLE, this.posX, d3, this.posZ, (int) (1.0F + this.width * 20.0F), this.width, 0.0D, this.width, 0.20000000298023224D);
+                worldserver.spawnParticle(EnumParticleTypes.WATER_WAKE, this.posX, d3, this.posZ, (int) (1.0F + this.width * 20.0F), this.width, 0.0D, this.width, 0.20000000298023224D);
                 this.ticksCatchable = MathHelper.getInt(this.rand, 20, 40);
             }
         }
@@ -444,15 +446,15 @@ public class EntitySpaceFishHook extends EntityFishHook implements IEntityAdditi
 
             if (this.ticksCaughtDelay < 20)
             {
-                f5 = (float)(f5 + (20 - this.ticksCaughtDelay) * 0.05D);
+                f5 = (float) (f5 + (20 - this.ticksCaughtDelay) * 0.05D);
             }
             else if (this.ticksCaughtDelay < 40)
             {
-                f5 = (float)(f5 + (40 - this.ticksCaughtDelay) * 0.02D);
+                f5 = (float) (f5 + (40 - this.ticksCaughtDelay) * 0.02D);
             }
             else if (this.ticksCaughtDelay < 60)
             {
-                f5 = (float)(f5 + (60 - this.ticksCaughtDelay) * 0.01D);
+                f5 = (float) (f5 + (60 - this.ticksCaughtDelay) * 0.01D);
             }
 
             if (this.rand.nextFloat() < f5)
@@ -462,7 +464,7 @@ public class EntitySpaceFishHook extends EntityFishHook implements IEntityAdditi
                 double d4 = this.posX + MathHelper.sin(f6) * f7 * 0.1F;
                 double d5 = MathHelper.floor(this.getEntityBoundingBox().minY) + 1.0F;
                 double d6 = this.posZ + MathHelper.cos(f6) * f7 * 0.1F;
-                Block block1 = worldserver.getBlockState(new BlockPos((int)d4, (int)d5 - 1, (int)d6)).getBlock();
+                Block block1 = worldserver.getBlockState(new BlockPos((int) d4, (int) d5 - 1, (int) d6)).getBlock();
 
                 if (block1 == Blocks.WATER || block1 == Blocks.FLOWING_WATER || block1 instanceof IFishableLiquidBlock)
                 {
@@ -492,18 +494,18 @@ public class EntitySpaceFishHook extends EntityFishHook implements IEntityAdditi
             if (this.caughtEntity != null)
             {
                 this.bringInHookedEntity();
-                this.world.setEntityState(this, (byte)31);
+                this.world.setEntityState(this, (byte) 31);
                 i = this.caughtEntity instanceof EntityItem ? 3 : 5;
             }
             else if (this.ticksCatchable > 0)
             {
-                LootContext.Builder lootBuilder = new LootContext.Builder((WorldServer)this.world);
+                LootContext.Builder lootBuilder = new LootContext.Builder((WorldServer) this.world);
                 lootBuilder.withLuck(this.luck + this.angler.getLuck());
                 double x = MathHelper.floor(this.posX);
                 double y = MathHelper.floor(this.getEntityBoundingBox().minY) + 1.0F;
                 double z = MathHelper.floor(this.posZ);
                 Block block = this.world.getBlockState(new BlockPos(x, y - 1, z)).getBlock();
-                ResourceLocation resource = block instanceof IFishableLiquidBlock ? ((IFishableLiquidBlock)block).getLootTable() : this.world.provider instanceof IGalacticraftWorldProvider ? MPLootTables.SPACE_FISHING : LootTableList.GAMEPLAY_FISHING;
+                ResourceLocation resource = block instanceof IFishableLiquidBlock ? ((IFishableLiquidBlock) block).getLootTable() : this.world.provider instanceof IGalacticraftWorldProvider ? MPLootTables.SPACE_FISHING : LootTableList.GAMEPLAY_FISHING;
 
                 for (ItemStack itemStack : this.world.getLootTableManager().getLootTableFromLocation(resource).generateLootForPools(this.rand, lootBuilder.build()))
                 {

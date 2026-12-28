@@ -36,7 +36,7 @@ public class ItemCapsule extends ItemFoodMP
     {
         if (living instanceof EntityPlayer)
         {
-            EntityPlayer player = (EntityPlayer)living;
+            EntityPlayer player = (EntityPlayer) living;
             player.getFoodStats().addStats(this, itemStack);
             world.playSound(null, player.posX, player.posY, player.posZ, SoundEvents.ENTITY_PLAYER_BURP, SoundCategory.PLAYERS, 0.5F, world.rand.nextFloat() * 0.1F + 0.9F);
             this.onFoodEaten(itemStack, world, player);
@@ -55,7 +55,7 @@ public class ItemCapsule extends ItemFoodMP
 
             if (player instanceof EntityPlayerMP)
             {
-                CriteriaTriggers.CONSUME_ITEM.trigger((EntityPlayerMP)player, itemStack);
+                CriteriaTriggers.CONSUME_ITEM.trigger((EntityPlayerMP) player, itemStack);
             }
             if (!player.capabilities.isCreativeMode)
             {

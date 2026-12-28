@@ -85,7 +85,7 @@ public class ItemBlockBlackHoleStorage extends ItemBlockDescriptionTESR
 
                 if (ClientUtils.isShiftKeyDown())
                 {
-                    ((IDescription)this.block).getDescription().addDescription(itemStack, list);
+                    ((IDescription) this.block).getDescription().addDescription(itemStack, list);
                 }
                 else if (ClientUtils.isControlKeyDown() && this.hasItemsKey(itemStack))
                 {

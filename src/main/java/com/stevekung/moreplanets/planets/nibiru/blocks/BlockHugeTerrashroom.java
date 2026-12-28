@@ -126,74 +126,74 @@ public class BlockHugeTerrashroom extends BlockBreakableMP
     {
         switch (rotation)
         {
-        case CLOCKWISE_180:
-            switch (state.getValue(VARIANT))
-            {
-            case NORTH_WEST:
-                return state.withProperty(VARIANT, BlockType.SOUTH_EAST);
-            case NORTH:
-                return state.withProperty(VARIANT, BlockType.SOUTH);
-            case NORTH_EAST:
-                return state.withProperty(VARIANT, BlockType.SOUTH_WEST);
-            case WEST:
-                return state.withProperty(VARIANT, BlockType.EAST);
-            case EAST:
-                return state.withProperty(VARIANT, BlockType.WEST);
-            case SOUTH_WEST:
-                return state.withProperty(VARIANT, BlockType.NORTH_EAST);
-            case SOUTH:
-                return state.withProperty(VARIANT, BlockType.NORTH);
-            case SOUTH_EAST:
-                return state.withProperty(VARIANT, BlockType.NORTH_WEST);
+            case CLOCKWISE_180:
+                switch (state.getValue(VARIANT))
+                {
+                    case NORTH_WEST:
+                        return state.withProperty(VARIANT, BlockType.SOUTH_EAST);
+                    case NORTH:
+                        return state.withProperty(VARIANT, BlockType.SOUTH);
+                    case NORTH_EAST:
+                        return state.withProperty(VARIANT, BlockType.SOUTH_WEST);
+                    case WEST:
+                        return state.withProperty(VARIANT, BlockType.EAST);
+                    case EAST:
+                        return state.withProperty(VARIANT, BlockType.WEST);
+                    case SOUTH_WEST:
+                        return state.withProperty(VARIANT, BlockType.NORTH_EAST);
+                    case SOUTH:
+                        return state.withProperty(VARIANT, BlockType.NORTH);
+                    case SOUTH_EAST:
+                        return state.withProperty(VARIANT, BlockType.NORTH_WEST);
+                    default:
+                        return state;
+                }
+            case COUNTERCLOCKWISE_90:
+                switch (state.getValue(VARIANT))
+                {
+                    case NORTH_WEST:
+                        return state.withProperty(VARIANT, BlockType.SOUTH_WEST);
+                    case NORTH:
+                        return state.withProperty(VARIANT, BlockType.WEST);
+                    case NORTH_EAST:
+                        return state.withProperty(VARIANT, BlockType.NORTH_WEST);
+                    case WEST:
+                        return state.withProperty(VARIANT, BlockType.SOUTH);
+                    case EAST:
+                        return state.withProperty(VARIANT, BlockType.NORTH);
+                    case SOUTH_WEST:
+                        return state.withProperty(VARIANT, BlockType.SOUTH_EAST);
+                    case SOUTH:
+                        return state.withProperty(VARIANT, BlockType.EAST);
+                    case SOUTH_EAST:
+                        return state.withProperty(VARIANT, BlockType.NORTH_EAST);
+                    default:
+                        return state;
+                }
+            case CLOCKWISE_90:
+                switch (state.getValue(VARIANT))
+                {
+                    case NORTH_WEST:
+                        return state.withProperty(VARIANT, BlockType.NORTH_EAST);
+                    case NORTH:
+                        return state.withProperty(VARIANT, BlockType.EAST);
+                    case NORTH_EAST:
+                        return state.withProperty(VARIANT, BlockType.SOUTH_EAST);
+                    case WEST:
+                        return state.withProperty(VARIANT, BlockType.NORTH);
+                    case EAST:
+                        return state.withProperty(VARIANT, BlockType.SOUTH);
+                    case SOUTH_WEST:
+                        return state.withProperty(VARIANT, BlockType.NORTH_WEST);
+                    case SOUTH:
+                        return state.withProperty(VARIANT, BlockType.WEST);
+                    case SOUTH_EAST:
+                        return state.withProperty(VARIANT, BlockType.SOUTH_WEST);
+                    default:
+                        return state;
+                }
             default:
                 return state;
-            }
-        case COUNTERCLOCKWISE_90:
-            switch (state.getValue(VARIANT))
-            {
-            case NORTH_WEST:
-                return state.withProperty(VARIANT, BlockType.SOUTH_WEST);
-            case NORTH:
-                return state.withProperty(VARIANT, BlockType.WEST);
-            case NORTH_EAST:
-                return state.withProperty(VARIANT, BlockType.NORTH_WEST);
-            case WEST:
-                return state.withProperty(VARIANT, BlockType.SOUTH);
-            case EAST:
-                return state.withProperty(VARIANT, BlockType.NORTH);
-            case SOUTH_WEST:
-                return state.withProperty(VARIANT, BlockType.SOUTH_EAST);
-            case SOUTH:
-                return state.withProperty(VARIANT, BlockType.EAST);
-            case SOUTH_EAST:
-                return state.withProperty(VARIANT, BlockType.NORTH_EAST);
-            default:
-                return state;
-            }
-        case CLOCKWISE_90:
-            switch (state.getValue(VARIANT))
-            {
-            case NORTH_WEST:
-                return state.withProperty(VARIANT, BlockType.NORTH_EAST);
-            case NORTH:
-                return state.withProperty(VARIANT, BlockType.EAST);
-            case NORTH_EAST:
-                return state.withProperty(VARIANT, BlockType.SOUTH_EAST);
-            case WEST:
-                return state.withProperty(VARIANT, BlockType.NORTH);
-            case EAST:
-                return state.withProperty(VARIANT, BlockType.SOUTH);
-            case SOUTH_WEST:
-                return state.withProperty(VARIANT, BlockType.NORTH_WEST);
-            case SOUTH:
-                return state.withProperty(VARIANT, BlockType.WEST);
-            case SOUTH_EAST:
-                return state.withProperty(VARIANT, BlockType.SOUTH_WEST);
-            default:
-                return state;
-            }
-        default:
-            return state;
         }
     }
 
@@ -204,44 +204,44 @@ public class BlockHugeTerrashroom extends BlockBreakableMP
 
         switch (mirror)
         {
-        case LEFT_RIGHT:
-            switch (type)
-            {
-            case NORTH_WEST:
-                return state.withProperty(VARIANT, BlockType.SOUTH_WEST);
-            case NORTH:
-                return state.withProperty(VARIANT, BlockType.SOUTH);
-            case NORTH_EAST:
-                return state.withProperty(VARIANT, BlockType.SOUTH_EAST);
-            case SOUTH_WEST:
-                return state.withProperty(VARIANT, BlockType.NORTH_WEST);
-            case SOUTH:
-                return state.withProperty(VARIANT, BlockType.NORTH);
-            case SOUTH_EAST:
-                return state.withProperty(VARIANT, BlockType.NORTH_EAST);
-                default:
-                    return state;
-            }
-        case FRONT_BACK:
-            switch (type)
-            {
-            case NORTH_WEST:
-                return state.withProperty(VARIANT, BlockType.NORTH_EAST);
-            case NORTH_EAST:
-                return state.withProperty(VARIANT, BlockType.NORTH_WEST);
-            case WEST:
-                return state.withProperty(VARIANT, BlockType.EAST);
-            case EAST:
-                return state.withProperty(VARIANT, BlockType.WEST);
-            case SOUTH_WEST:
-                return state.withProperty(VARIANT, BlockType.SOUTH_EAST);
-            case SOUTH_EAST:
-                return state.withProperty(VARIANT, BlockType.SOUTH_WEST);
-                default:
-                    return state;
-            }
-        default:
-            return state;
+            case LEFT_RIGHT:
+                switch (type)
+                {
+                    case NORTH_WEST:
+                        return state.withProperty(VARIANT, BlockType.SOUTH_WEST);
+                    case NORTH:
+                        return state.withProperty(VARIANT, BlockType.SOUTH);
+                    case NORTH_EAST:
+                        return state.withProperty(VARIANT, BlockType.SOUTH_EAST);
+                    case SOUTH_WEST:
+                        return state.withProperty(VARIANT, BlockType.NORTH_WEST);
+                    case SOUTH:
+                        return state.withProperty(VARIANT, BlockType.NORTH);
+                    case SOUTH_EAST:
+                        return state.withProperty(VARIANT, BlockType.NORTH_EAST);
+                    default:
+                        return state;
+                }
+            case FRONT_BACK:
+                switch (type)
+                {
+                    case NORTH_WEST:
+                        return state.withProperty(VARIANT, BlockType.NORTH_EAST);
+                    case NORTH_EAST:
+                        return state.withProperty(VARIANT, BlockType.NORTH_WEST);
+                    case WEST:
+                        return state.withProperty(VARIANT, BlockType.EAST);
+                    case EAST:
+                        return state.withProperty(VARIANT, BlockType.WEST);
+                    case SOUTH_WEST:
+                        return state.withProperty(VARIANT, BlockType.SOUTH_EAST);
+                    case SOUTH_EAST:
+                        return state.withProperty(VARIANT, BlockType.SOUTH_WEST);
+                    default:
+                        return state;
+                }
+            default:
+                return state;
         }
     }
 

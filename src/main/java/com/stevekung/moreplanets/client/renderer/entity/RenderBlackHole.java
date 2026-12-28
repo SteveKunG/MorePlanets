@@ -34,7 +34,7 @@ public class RenderBlackHole extends Render<EntityBlackHole>
     {
         GlStateManager.pushMatrix();
         this.bindEntityTexture(entity);
-        GlStateManager.translate((float)x, (float)y - 0.75F, (float)z);
+        GlStateManager.translate((float) x, (float) y - 0.75F, (float) z);
         GlStateManager.scale(5.0F, 5.0F, 5.0F);
         GlStateManager.enableBlend();
         GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);

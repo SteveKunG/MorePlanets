@@ -55,7 +55,7 @@ public class WorldGenOscaleaTrees extends WorldGenAbstractTree
                     {
                         if (j >= 0 && j < world.getHeight())
                         {
-                            if (!this.isReplaceable(world,blockpos$mutableblockpos.setPos(l, j, i1)))
+                            if (!this.isReplaceable(world, blockpos$mutableblockpos.setPos(l, j, i1)))
                             {
                                 flag = false;
                             }

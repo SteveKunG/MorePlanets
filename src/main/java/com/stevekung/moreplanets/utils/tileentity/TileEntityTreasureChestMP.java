@@ -432,7 +432,7 @@ public abstract class TileEntityTreasureChestMP extends TileEntityAdvanced imple
                 rand = new Random(this.lootTableSeed);
             }
 
-            LootContext.Builder builder = new LootContext.Builder((WorldServer)this.world);
+            LootContext.Builder builder = new LootContext.Builder((WorldServer) this.world);
 
             if (player != null)
             {

@@ -140,11 +140,11 @@ public class ComponentCrashedAlienShipPieces extends StructureComponent
 
                 if (tile instanceof TileEntityAlienDefenderBeacon)
                 {
-                    ((TileEntityAlienDefenderBeacon)tile).creativeSpawn = true;
+                    ((TileEntityAlienDefenderBeacon) tile).creativeSpawn = true;
                 }
                 if (tileDown instanceof TileEntityCrashedAlienProbe)
                 {
-                    ((TileEntityCrashedAlienProbe)tileDown).setLootTable(MPLootTables.CRASHED_ALIEN_PROBE, rand.nextLong());
+                    ((TileEntityCrashedAlienProbe) tileDown).setLootTable(MPLootTables.CRASHED_ALIEN_PROBE, rand.nextLong());
                 }
             }
             else if ("alien_chest".equals(dataName))
@@ -154,7 +154,7 @@ public class ComponentCrashedAlienShipPieces extends StructureComponent
 
                 if (tileDown instanceof TileEntityAlienChest)
                 {
-                    ((TileEntityAlienChest)tileDown).setLootTable(MPLootTables.CRASHED_ALIEN_SHIP, rand.nextLong());
+                    ((TileEntityAlienChest) tileDown).setLootTable(MPLootTables.CRASHED_ALIEN_SHIP, rand.nextLong());
                 }
             }
         }
@@ -177,7 +177,7 @@ public class ComponentCrashedAlienShipPieces extends StructureComponent
 
                 if (tile instanceof TileEntityAirLockController)
                 {
-                    ((TileEntityAirLockController)tile).playerDistanceSelection = 1;
+                    ((TileEntityAirLockController) tile).playerDistanceSelection = 1;
                 }
             }
             else if ("chest_or_crystals".equals(dataName))
@@ -189,7 +189,7 @@ public class ComponentCrashedAlienShipPieces extends StructureComponent
 
                     if (tile instanceof TileEntityChestMP)
                     {
-                        ((TileEntityChestMP)tile).setLootTable(MPLootTables.CRASHED_ALIEN_SHIP, rand.nextLong());
+                        ((TileEntityChestMP) tile).setLootTable(MPLootTables.CRASHED_ALIEN_SHIP, rand.nextLong());
                     }
                 }
                 else if (rand.nextFloat() > 0.75F)
@@ -199,7 +199,7 @@ public class ComponentCrashedAlienShipPieces extends StructureComponent
 
                     if (tile instanceof TileEntityFallenMeteor)
                     {
-                        ((TileEntityFallenMeteor)tile).heatLevel = 0;
+                        ((TileEntityFallenMeteor) tile).heatLevel = 0;
                     }
                 }
                 else
@@ -244,7 +244,7 @@ public class ComponentCrashedAlienShipPieces extends StructureComponent
 
                 if (tile instanceof TileEntityEnergyStorageModule)
                 {
-                    ((TileEntityEnergyStorageModule)tile).storage.setEnergyStored(100000f + rand.nextInt(500000));
+                    ((TileEntityEnergyStorageModule) tile).storage.setEnergyStored(100000f + rand.nextInt(500000));
                 }
             }
             else if ("arclamp_west".equals(dataName))

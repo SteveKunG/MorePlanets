@@ -28,7 +28,7 @@ public class ServerProxyMP
     {
         if (player instanceof EntityPlayerMP)
         {
-            ((EntityPlayerMP)player).connection.floatingTickCount = 0;
+            ((EntityPlayerMP) player).connection.floatingTickCount = 0;
         }
     }
 

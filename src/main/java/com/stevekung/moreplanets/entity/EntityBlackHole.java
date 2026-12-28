@@ -76,7 +76,7 @@ public class EntityBlackHole extends Entity
         {
             for (Entity nearest : this.world.getEntitiesWithinAABB(Entity.class, new AxisAlignedBB(this.posX - nearestRange, this.posY - nearestRange, this.posZ - nearestRange, this.posX + nearestRange, this.posY + nearestRange, this.posZ + nearestRange)))
             {
-                if (nearest instanceof EntityPlayer && ((EntityPlayer)nearest).capabilities.isCreativeMode || nearest instanceof IImmuneBlackHole && ((IImmuneBlackHole)nearest).isImmune())
+                if (nearest instanceof EntityPlayer && ((EntityPlayer) nearest).capabilities.isCreativeMode || nearest instanceof IImmuneBlackHole && ((IImmuneBlackHole) nearest).isImmune())
                 {
                     continue;
                 }

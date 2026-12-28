@@ -47,7 +47,7 @@ public class BlockInfectedVines extends BlockVinesMP
                     }
                 }
             }
-            if (!(living instanceof EntityPlayer) && !(entity instanceof ISpaceMob && ((ISpaceMob)entity).getMobType() == EnumMobType.NIBIRU))
+            if (!(living instanceof EntityPlayer) && !(entity instanceof ISpaceMob && ((ISpaceMob) entity).getMobType() == EnumMobType.NIBIRU))
             {
                 living.attackEntityFrom(DamageSourceMP.INFECTED_GAS, (int) (4.0D * 0.1D + 1.0D));
                 living.addPotionEffect(new PotionEffect(MobEffects.POISON, 50, 1));

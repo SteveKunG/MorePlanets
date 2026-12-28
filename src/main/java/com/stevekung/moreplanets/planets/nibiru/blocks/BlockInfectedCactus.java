@@ -51,7 +51,9 @@ public class BlockInfectedCactus extends BlockBushMP
         {
             int i;
 
-            for (i = 1; world.getBlockState(pos.down(i)).getBlock() == this; ++i) {}
+            for (i = 1; world.getBlockState(pos.down(i)).getBlock() == this; ++i)
+            {
+            }
 
             if (i < 3)
             {

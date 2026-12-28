@@ -60,7 +60,7 @@ public abstract class BlockTreasureChestMP extends BlockContainerMP
 
         if (tileentity instanceof IInventory)
         {
-            InventoryHelper.dropInventoryItems(world, pos, (IInventory)tileentity);
+            InventoryHelper.dropInventoryItems(world, pos, (IInventory) tileentity);
             world.updateComparatorOutputLevel(pos, this);
         }
         super.breakBlock(world, pos, state);

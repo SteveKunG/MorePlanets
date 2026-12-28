@@ -23,7 +23,7 @@ public class FronosCloudRenderer extends IRenderHandler
     {
         int cloudTickCounter = ClientEventHandler.ticksPaused;
         GlStateManager.disableCull();
-        float f1 = (float)(mc.getRenderViewEntity().lastTickPosY + (mc.getRenderViewEntity().posY - mc.getRenderViewEntity().lastTickPosY) * partialTicks);
+        float f1 = (float) (mc.getRenderViewEntity().lastTickPosY + (mc.getRenderViewEntity().posY - mc.getRenderViewEntity().lastTickPosY) * partialTicks);
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder worldrenderer = tessellator.getBuffer();
         float f2 = 12.0F;
@@ -71,9 +71,9 @@ public class FronosCloudRenderer extends IRenderHandler
                 d1 -= i * 2048;
                 d2 -= j * 2048;
                 Vec3d vec3d = mc.world.getCloudColour(partialTicks);
-                float f5 = (float)vec3d.x;
-                float f6 = (float)vec3d.y;
-                float f7 = (float)vec3d.z;
+                float f5 = (float) vec3d.x;
+                float f6 = (float) vec3d.y;
+                float f7 = (float) vec3d.z;
                 float f8;
                 float f9;
                 float f10;
@@ -91,8 +91,8 @@ public class FronosCloudRenderer extends IRenderHandler
                 f10 = 0.00390625F;
                 f8 = MathHelper.floor(d1) * f10;
                 f9 = MathHelper.floor(d2) * f10;
-                float f11 = (float)(d1 - MathHelper.floor(d1));
-                float f12 = (float)(d2 - MathHelper.floor(d2));
+                float f11 = (float) (d1 - MathHelper.floor(d1));
+                float f12 = (float) (d2 - MathHelper.floor(d2));
 
                 for (int l = -b1 + 1; l <= b1; ++l)
                 {

@@ -69,7 +69,9 @@ public class MapGenNibiruStronghold extends MapGenStructure
     protected StructureStart getStructureStart(int chunkX, int chunkZ)
     {
         MapGenNibiruStronghold.Start start;
-        for (start = new MapGenNibiruStronghold.Start(this.world, this.rand, chunkX, chunkZ); start.getComponents().isEmpty() || ((StructureNibiruStrongholdPieces.Stairs2)start.getComponents().get(0)).strongholdPortalRoom == null; start = new MapGenNibiruStronghold.Start(this.world, this.rand, chunkX, chunkZ)) {}
+        for (start = new MapGenNibiruStronghold.Start(this.world, this.rand, chunkX, chunkZ); start.getComponents().isEmpty() || ((StructureNibiruStrongholdPieces.Stairs2) start.getComponents().get(0)).strongholdPortalRoom == null; start = new MapGenNibiruStronghold.Start(this.world, this.rand, chunkX, chunkZ))
+        {
+        }
         return start;
     }
 
@@ -131,14 +133,14 @@ public class MapGenNibiruStronghold extends MapGenStructure
             {
                 double distance = 32.0D;
                 double d0 = 4.0D * distance + distance * j * 6.0D + (rand.nextDouble() - 0.5D) * distance * 2.5D;
-                int j1 = (int)Math.round(Math.cos(d1) * d0);
-                int k1 = (int)Math.round(Math.sin(d1) * d0);
+                int j1 = (int) Math.round(Math.cos(d1) * d0);
+                int k1 = (int) Math.round(Math.sin(d1) * d0);
                 BlockPos blockpos = this.world.getBiomeProvider().findBiomePosition((j1 << 4) + 8, (k1 << 4) + 8, 112, this.allowedBiomes, rand);
 
                 if (blockpos != null)
                 {
                     j1 = blockpos.getX() >> 4;
-                k1 = blockpos.getZ() >> 4;
+                    k1 = blockpos.getZ() >> 4;
                 }
                 if (i1 >= l)
                 {

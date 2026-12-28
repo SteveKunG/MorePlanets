@@ -20,7 +20,7 @@ public class ParticleInfectedSpore extends Particle
         this.motionX = motionX * 0.0D;
         this.motionY = motionY * 0.0D;
         this.motionZ = motionZ * 0.0D;
-        this.particleMaxAge = (int)(16.0D / (Math.random() * 0.8D + 0.2D));
+        this.particleMaxAge = (int) (16.0D / (Math.random() * 0.8D + 0.2D));
     }
 
     @Override

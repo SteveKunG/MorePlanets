@@ -168,7 +168,7 @@ public class BlockTieredEnergyStorageCluster extends BlockTileMP implements IDes
 
         if (tile instanceof IMachineSides)
         {
-            ((IMachineSides)tile).nextSideConfiguration(tile);
+            ((IMachineSides) tile).nextSideConfiguration(tile);
             return true;
         }
         return false;

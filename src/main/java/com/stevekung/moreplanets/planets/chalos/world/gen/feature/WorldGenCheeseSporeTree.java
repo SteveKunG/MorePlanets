@@ -54,7 +54,7 @@ public class WorldGenCheeseSporeTree extends WorldGenAbstractTree
                     {
                         if (j >= 0 && j < 256)
                         {
-                            if (!this.isReplaceable(world,blockpos$mutableblockpos.setPos(l, j, i1)))
+                            if (!this.isReplaceable(world, blockpos$mutableblockpos.setPos(l, j, i1)))
                             {
                                 flag = false;
                             }

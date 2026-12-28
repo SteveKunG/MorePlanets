@@ -27,7 +27,7 @@ public class TileEntityJuicerEggRenderer extends TileEntitySpecialRenderer<TileE
     {
         Random rand = new Random(tile.getPos().getX() + (long) tile.getPos().getY() * tile.getPos().getZ());
         GlStateManager.pushMatrix();
-        GlStateManager.translate((float)x + 0.5F, (float)y + 1.475F, (float)z + 0.5F);
+        GlStateManager.translate((float) x + 0.5F, (float) y + 1.475F, (float) z + 0.5F);
         GlStateManager.scale(-1.0F, -1.0F, 1.0F);
 
         if (tile.renderTicks > 0)

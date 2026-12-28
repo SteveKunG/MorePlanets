@@ -84,18 +84,18 @@ public class RoomSpawnerNibiru extends RoomEmptyNibiru
     {
         switch (rand.nextInt(6))
         {
-        case 1:
-            return EntityInfectedCreeper.class;
-        case 2:
-            return EntityInfectedSkeleton.class;
-        case 3:
-            return EntityEvolvedSpider.class;
-        case 4:
-            return EntityEvolvedCreeper.class;
-        case 5:
-            return EntityEvolvedSkeleton.class;
-        case 6:
-            return EntityEvolvedZombie.class;
+            case 1:
+                return EntityInfectedCreeper.class;
+            case 2:
+                return EntityInfectedSkeleton.class;
+            case 3:
+                return EntityEvolvedSpider.class;
+            case 4:
+                return EntityEvolvedCreeper.class;
+            case 5:
+                return EntityEvolvedSkeleton.class;
+            case 6:
+                return EntityEvolvedZombie.class;
             default:
                 return EntityInfectedZombie.class;
         }

@@ -78,16 +78,16 @@ public class RenderInfectedGuardian extends RenderLiving<EntityInfectedGuardian>
             float f3 = f2 * 0.5F % 1.0F;
             float f4 = entity.getEyeHeight();
             GlStateManager.pushMatrix();
-            GlStateManager.translate((float)x, (float)y + f4, (float)z);
+            GlStateManager.translate((float) x, (float) y + f4, (float) z);
             Vec3d vec3 = this.getPosition(entitylivingbase, entitylivingbase.height * 0.5D, partialTicks);
             Vec3d vec31 = this.getPosition(entity, f4, partialTicks);
             Vec3d vec32 = vec3.subtract(vec31);
             double d0 = vec32.length() + 1.0D;
             vec32 = vec32.normalize();
-            float f5 = (float)Math.acos(vec32.y);
-            float f6 = (float)Math.atan2(vec32.z, vec32.x);
-            GlStateManager.rotate(((float) Math.PI / 2F - f6) * (180F / (float)Math.PI), 0.0F, 1.0F, 0.0F);
-            GlStateManager.rotate(f5 * (180F / (float)Math.PI), 1.0F, 0.0F, 0.0F);
+            float f5 = (float) Math.acos(vec32.y);
+            float f6 = (float) Math.atan2(vec32.z, vec32.x);
+            GlStateManager.rotate(((float) Math.PI / 2F - f6) * (180F / (float) Math.PI), 0.0F, 1.0F, 0.0F);
+            GlStateManager.rotate(f5 * (180F / (float) Math.PI), 1.0F, 0.0F, 0.0F);
             int i = 1;
             double d1 = f2 * 0.05D * (1.0D - (i & 1) * 2.5D);
             worldrenderer.begin(GLConstants.QUADS, DefaultVertexFormats.POSITION_TEX_COLOR);
@@ -122,9 +122,9 @@ public class RenderInfectedGuardian extends RenderLiving<EntityInfectedGuardian>
             {
                 f7 = 0.9F;
             }
-            int red = 144 + (int)(f7 * 60.0F);
-            int green = 56 + (int)(f7 * 50.0F);
-            int blue = 34 + (int)(f7 * 50.0F);
+            int red = 144 + (int) (f7 * 60.0F);
+            int green = 56 + (int) (f7 * 50.0F);
+            int blue = 34 + (int) (f7 * 50.0F);
             worldrenderer.pos(d12, d0, d13).tex(0.4999D, d23).color(red, green, blue, 255).endVertex();
             worldrenderer.pos(d12, 0.0D, d13).tex(0.4999D, d22).color(red, green, blue, 255).endVertex();
             worldrenderer.pos(d14, 0.0D, d15).tex(0.0D, d22).color(red, green, blue, 255).endVertex();

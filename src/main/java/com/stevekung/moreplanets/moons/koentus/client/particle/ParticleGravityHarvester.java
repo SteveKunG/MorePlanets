@@ -47,9 +47,9 @@ public class ParticleGravityHarvester extends Particle
             this.particleGreen = 136 / 255.0F * f;
             this.particleBlue = 207 / 255.0F * f;
         }
-        this.particleMaxAge = (int)(Math.random() * 10.0D) + 120;
+        this.particleMaxAge = (int) (Math.random() * 10.0D) + 120;
         this.upward = upward;
-        this.setParticleTextureIndex((int)(Math.random() * 8.0D));
+        this.setParticleTextureIndex((int) (Math.random() * 8.0D));
     }
 
     @Override
@@ -76,7 +76,7 @@ public class ParticleGravityHarvester extends Particle
         this.prevPosX = this.posX;
         this.prevPosY = this.posY;
         this.prevPosZ = this.posZ;
-        float f = (float)this.particleAge / (float)this.particleMaxAge;
+        float f = (float) this.particleAge / (float) this.particleMaxAge;
         float f1 = -f + f * f * 2.0F;
         float f2 = 1.0F - f1;
         this.posX = this.portalPosX + this.motionX * f2;

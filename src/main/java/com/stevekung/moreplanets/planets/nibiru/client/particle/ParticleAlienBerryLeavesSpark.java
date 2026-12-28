@@ -23,7 +23,7 @@ public class ParticleAlienBerryLeavesSpark extends Particle
         this.motionX *= 0.01999999955296516D;
         this.motionY *= 0.01999999955296516D;
         this.motionZ *= 0.01999999955296516D;
-        this.particleMaxAge = (int)(100.0D / (Math.random() * 0.8D + 0.2D));
+        this.particleMaxAge = (int) (100.0D / (Math.random() * 0.8D + 0.2D));
         this.particleAlpha = this.particleMaxAge / 255.0F;
         this.setSize(0.02F, 0.02F);
     }

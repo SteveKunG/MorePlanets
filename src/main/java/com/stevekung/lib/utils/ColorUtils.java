@@ -24,7 +24,7 @@ public class ColorUtils
             ColorUtils.unicodeFontRenderer.setUnicodeFlag(true);
             ColorUtils.unicodeFontRenderer.setBidiFlag(mc.getLanguageManager().isCurrentLanguageBidirectional());
         }
-        ((IReloadableResourceManager)mc.getResourceManager()).registerReloadListener(ColorUtils.unicodeFontRenderer);
+        ((IReloadableResourceManager) mc.getResourceManager()).registerReloadListener(ColorUtils.unicodeFontRenderer);
     }
 
     public static int rgbToDecimal(int r, int g, int b)

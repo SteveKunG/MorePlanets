@@ -27,7 +27,7 @@ public class EntityAIFaceTexture extends EntityAIBase
     public void startExecuting()
     {
         this.timer = 20;
-        this.world.setEntityState(this.entity, (byte)10);
+        this.world.setEntityState(this.entity, (byte) 10);
         this.entity.getNavigator().clearPath();
     }
 

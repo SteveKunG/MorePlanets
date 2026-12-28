@@ -113,15 +113,15 @@ public class BlockVinesMP extends BlockBaseMP implements IShearable
     {
         switch (side)
         {
-        case UP:
-            return this.canAttachVineOn(world.getBlockState(pos.up()));
-        case NORTH:
-        case SOUTH:
-        case EAST:
-        case WEST:
-            return this.canAttachVineOn(world.getBlockState(pos.offset(side.getOpposite())));
-        default:
-            return false;
+            case UP:
+                return this.canAttachVineOn(world.getBlockState(pos.up()));
+            case NORTH:
+            case SOUTH:
+            case EAST:
+            case WEST:
+                return this.canAttachVineOn(world.getBlockState(pos.offset(side.getOpposite())));
+            default:
+                return false;
         }
     }
 
@@ -185,25 +185,25 @@ public class BlockVinesMP extends BlockBaseMP implements IShearable
                 boolean flag = false;
                 label62:
 
-                    for (int k = -i; k <= i; ++k)
+                for (int k = -i; k <= i; ++k)
+                {
+                    for (int l = -i; l <= i; ++l)
                     {
-                        for (int l = -i; l <= i; ++l)
+                        for (int i1 = -1; i1 <= 1; ++i1)
                         {
-                            for (int i1 = -1; i1 <= 1; ++i1)
+                            if (world.getBlockState(pos.add(k, i1, l)).getBlock() == this)
                             {
-                                if (world.getBlockState(pos.add(k, i1, l)).getBlock() == this)
-                                {
-                                    --j;
+                                --j;
 
-                                    if (j <= 0)
-                                    {
-                                        flag = true;
-                                        break label62;
-                                    }
+                                if (j <= 0)
+                                {
+                                    flag = true;
+                                    break label62;
                                 }
                             }
                         }
                     }
+                }
 
                 EnumFacing enumfacing1 = EnumFacing.random(rand);
                 BlockPos blockpos1 = pos.up();
@@ -386,18 +386,18 @@ public class BlockVinesMP extends BlockBaseMP implements IShearable
     {
         switch (side)
         {
-        case UP:
-            return BlockVine.UP;
-        case NORTH:
-            return BlockVine.NORTH;
-        case SOUTH:
-            return BlockVine.SOUTH;
-        case EAST:
-            return BlockVine.EAST;
-        case WEST:
-            return BlockVine.WEST;
-        default:
-            throw new IllegalArgumentException(side + " is an invalid choice");
+            case UP:
+                return BlockVine.UP;
+            case NORTH:
+                return BlockVine.NORTH;
+            case SOUTH:
+                return BlockVine.SOUTH;
+            case EAST:
+                return BlockVine.EAST;
+            case WEST:
+                return BlockVine.WEST;
+            default:
+                throw new IllegalArgumentException(side + " is an invalid choice");
         }
     }
 

@@ -86,14 +86,14 @@ public class BlockSpaceDungeonSpawner extends BlockBaseMP implements ITileEntity
     {
         switch (this.type)
         {
-        case DIONA:
-            return new TileEntityDionaDungeonSpawner();
-        case CHALOS:
-            return new TileEntityChalosDungeonSpawner();
-        case NIBIRU:
-            return new TileEntityNibiruDungeonSpawner();
-        default:
-            return null;
+            case DIONA:
+                return new TileEntityDionaDungeonSpawner();
+            case CHALOS:
+                return new TileEntityChalosDungeonSpawner();
+            case NIBIRU:
+                return new TileEntityNibiruDungeonSpawner();
+            default:
+                return null;
         }
     }
 

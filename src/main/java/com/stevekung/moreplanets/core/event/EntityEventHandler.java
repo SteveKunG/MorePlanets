@@ -71,7 +71,7 @@ public class EntityEventHandler
 
             int dimensionId = provider.getDimension();
             player.setSpawnDimension(dimensionId);
-            TeleportUtils.teleportPlayerToPlanet((EntityPlayerMP)player, player.getServer(), player.dimension, dimensionId);
+            TeleportUtils.teleportPlayerToPlanet((EntityPlayerMP) player, player.getServer(), player.dimension, dimensionId);
         }
     }
 
@@ -113,7 +113,7 @@ public class EntityEventHandler
 
             if (living instanceof EntityPlayerMP)
             {
-                EntityPlayerMP player = (EntityPlayerMP)living;
+                EntityPlayerMP player = (EntityPlayerMP) living;
 
                 if (player.inventory.hasItemStack(new ItemStack(MPItems.GRAVITY_AMULET)))
                 {
@@ -131,7 +131,7 @@ public class EntityEventHandler
 
         if (living instanceof EntityPlayerMP)
         {
-            EntityPlayerMP player = (EntityPlayerMP)living;
+            EntityPlayerMP player = (EntityPlayerMP) living;
 
             if (player.isPotionActive(MPPotions.INFECTED_SPORE_PROTECTION) || this.isInOxygen(world, player))
             {
@@ -157,7 +157,7 @@ public class EntityEventHandler
             }
             if (!world.isRemote && world.provider instanceof IMeteorType)
             {
-                this.spawnMeteors(world, player, (IMeteorType)world.provider);
+                this.spawnMeteors(world, player, (IMeteorType) world.provider);
             }
         }
         else if (living instanceof IMob)
@@ -206,7 +206,7 @@ public class EntityEventHandler
 
             if (entity instanceof EntityShlime)
             {
-                EntityShlime shlime = (EntityShlime)entity;
+                EntityShlime shlime = (EntityShlime) entity;
 
                 if (!shlime.getSheared() && shlime.getFleeceColor() != color)
                 {
@@ -265,7 +265,7 @@ public class EntityEventHandler
         if (meteor.getMeteorSpawnFrequency() > 0.0D && ConfigManagerCore.meteorSpawnMod > 0.0D && meteor.getMeteorType() != null)
         {
             Entity meteorEntity = null;
-            int frequency = Math.max((int)(meteor.getMeteorSpawnFrequency() * 750.0D * (1.0D / ConfigManagerCore.meteorSpawnMod)), 1);
+            int frequency = Math.max((int) (meteor.getMeteorSpawnFrequency() * 750.0D * (1.0D / ConfigManagerCore.meteorSpawnMod)), 1);
             int serverDistance = world.getMinecraftServer().getPlayerList().getViewDistance();
             int x = world.rand.nextInt(20) + 160;
             int z = world.rand.nextInt(20) - 10;
@@ -292,7 +292,7 @@ public class EntityEventHandler
                             break;
                     }
                     world.spawnEntity(meteorEntity);
-                    LoggerMP.debug("Spawn meteor {} at {} {} {}", EntityList.getKey(meteorEntity), (int)meteorEntity.posX, (int)meteorEntity.posY, (int)meteorEntity.posZ);
+                    LoggerMP.debug("Spawn meteor {} at {} {} {}", EntityList.getKey(meteorEntity), (int) meteorEntity.posX, (int) meteorEntity.posY, (int) meteorEntity.posZ);
                 }
                 if (world.rand.nextInt(frequency * 3) == 0)
                 {
@@ -305,7 +305,7 @@ public class EntityEventHandler
                             break;
                     }
                     world.spawnEntity(meteorEntity);
-                    LoggerMP.debug("Spawn meteor {} at {} {} {}", EntityList.getKey(meteorEntity), (int)meteorEntity.posX, (int)meteorEntity.posY, (int)meteorEntity.posZ);
+                    LoggerMP.debug("Spawn meteor {} at {} {} {}", EntityList.getKey(meteorEntity), (int) meteorEntity.posX, (int) meteorEntity.posY, (int) meteorEntity.posZ);
                 }
             }
         }
@@ -338,7 +338,7 @@ public class EntityEventHandler
 
             if (living.ticksExisted % 8 == 0)
             {
-                ((WorldServer)living.world).spawnParticle(EnumParticleTypes.CRIT_MAGIC, living.posX, living.posY, living.posZ, 20, 0.0D, 0.5D, 0.0D, 1.0D);
+                ((WorldServer) living.world).spawnParticle(EnumParticleTypes.CRIT_MAGIC, living.posX, living.posY, living.posZ, 20, 0.0D, 0.5D, 0.0D, 1.0D);
             }
 
             if (shield.enableDamage)

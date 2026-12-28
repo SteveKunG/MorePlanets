@@ -55,7 +55,7 @@ public class MapGenRavineBase extends MapGenBase
 
             for (int j = 0; j < 1; ++j)
             {
-                float f = this.rand.nextFloat() * ((float)Math.PI * 2F);
+                float f = this.rand.nextFloat() * ((float) Math.PI * 2F);
                 float f1 = (this.rand.nextFloat() - 0.5F) * 2.0F / 8.0F;
                 float f2 = (this.rand.nextFloat() * 2.0F + this.rand.nextFloat()) * 2.0F;
                 this.addTunnel(this.rand.nextLong(), originalX, originalZ, primer, d0, d1, d2, f2, f, f1, 0, 0, 3.0D);
@@ -98,7 +98,7 @@ public class MapGenRavineBase extends MapGenBase
 
         for (; p_180707_15_ < p_180707_16_; ++p_180707_15_)
         {
-            double d9 = 1.5D + MathHelper.sin(p_180707_15_ * (float)Math.PI / p_180707_16_) * p_180707_12_;
+            double d9 = 1.5D + MathHelper.sin(p_180707_15_ * (float) Math.PI / p_180707_16_) * p_180707_12_;
             double d2 = d9 * p_180707_17_;
             d9 = d9 * (random.nextFloat() * 0.25D + 0.75D);
             d2 = d2 * (random.nextFloat() * 0.25D + 0.75D);

@@ -57,64 +57,64 @@ public class GenLayerNibiruBiome extends GenLayer
                 this.initChunkSeed(j + areaX, i + areaY);
                 int k = aint[j + i * areaWidth];
                 int l = (k & 3840) >> 8;
-            k = k & -3841;
+                k = k & -3841;
 
-            if (this.isOcean(k))
-            {
-                aint1[j + i * areaWidth] = k;
-            }
-            else if (k == Biome.getIdForBiome(MPBiomes.GREEN_VEIN_FIELDS))
-            {
-                aint1[j + i * areaWidth] = k;
-            }
-            else if (k == 1)
-            {
-                if (l > 0)
+                if (this.isOcean(k))
                 {
-                    if (this.nextInt(3) == 0)
+                    aint1[j + i * areaWidth] = k;
+                }
+                else if (k == Biome.getIdForBiome(MPBiomes.GREEN_VEIN_FIELDS))
+                {
+                    aint1[j + i * areaWidth] = k;
+                }
+                else if (k == 1)
+                {
+                    if (l > 0)
                     {
-                        aint1[j + i * areaWidth] = Biome.getIdForBiome(MPBiomes.INFECTED_BADLANDS_PLATEAU);
+                        if (this.nextInt(3) == 0)
+                        {
+                            aint1[j + i * areaWidth] = Biome.getIdForBiome(MPBiomes.INFECTED_BADLANDS_PLATEAU);
+                        }
+                        else
+                        {
+                            aint1[j + i * areaWidth] = Biome.getIdForBiome(MPBiomes.INFECTED_WOODED_BADLANDS_PLATEAU);
+                        }
                     }
                     else
                     {
-                        aint1[j + i * areaWidth] = Biome.getIdForBiome(MPBiomes.INFECTED_WOODED_BADLANDS_PLATEAU);
+                        aint1[j + i * areaWidth] = Biome.getIdForBiome(this.getWeightedBiomeEntry(BiomeManager.BiomeType.DESERT).biome);
                     }
                 }
+                else if (k == 2)
+                {
+                    if (l > 0)
+                    {
+                        aint1[j + i * areaWidth] = Biome.getIdForBiome(MPBiomes.INFECTED_JUNGLE);
+                    }
+                    else
+                    {
+                        aint1[j + i * areaWidth] = Biome.getIdForBiome(this.getWeightedBiomeEntry(BiomeManager.BiomeType.WARM).biome);
+                    }
+                }
+                else if (k == 3)
+                {
+                    if (l > 0)
+                    {
+                        aint1[j + i * areaWidth] = Biome.getIdForBiome(MPBiomes.INFECTED_GIANT_TREE_TAIGA);
+                    }
+                    else
+                    {
+                        aint1[j + i * areaWidth] = Biome.getIdForBiome(this.getWeightedBiomeEntry(BiomeManager.BiomeType.COOL).biome);
+                    }
+                }
+                else if (k == 4)
+                {
+                    aint1[j + i * areaWidth] = Biome.getIdForBiome(this.getWeightedBiomeEntry(BiomeManager.BiomeType.ICY).biome);
+                }
                 else
                 {
-                    aint1[j + i * areaWidth] = Biome.getIdForBiome(this.getWeightedBiomeEntry(BiomeManager.BiomeType.DESERT).biome);
+                    aint1[j + i * areaWidth] = Biome.getIdForBiome(MPBiomes.GREEN_VEIN_FIELDS);
                 }
-            }
-            else if (k == 2)
-            {
-                if (l > 0)
-                {
-                    aint1[j + i * areaWidth] = Biome.getIdForBiome(MPBiomes.INFECTED_JUNGLE);
-                }
-                else
-                {
-                    aint1[j + i * areaWidth] = Biome.getIdForBiome(this.getWeightedBiomeEntry(BiomeManager.BiomeType.WARM).biome);
-                }
-            }
-            else if (k == 3)
-            {
-                if (l > 0)
-                {
-                    aint1[j + i * areaWidth] = Biome.getIdForBiome(MPBiomes.INFECTED_GIANT_TREE_TAIGA);
-                }
-                else
-                {
-                    aint1[j + i * areaWidth] = Biome.getIdForBiome(this.getWeightedBiomeEntry(BiomeManager.BiomeType.COOL).biome);
-                }
-            }
-            else if (k == 4)
-            {
-                aint1[j + i * areaWidth] = Biome.getIdForBiome(this.getWeightedBiomeEntry(BiomeManager.BiomeType.ICY).biome);
-            }
-            else
-            {
-                aint1[j + i * areaWidth] = Biome.getIdForBiome(MPBiomes.GREEN_VEIN_FIELDS);
-            }
             }
         }
         return aint1;

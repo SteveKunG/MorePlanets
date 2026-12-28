@@ -25,7 +25,9 @@ public class WorldGenInfectedSwampTree extends WorldGenAbstractTree
     public boolean generate(World world, Random rand, BlockPos pos)
     {
         int i;
-        for (i = rand.nextInt(4) + 5; world.getBlockState(pos.down()).getBlock() == MPBlocks.INFECTED_WATER_FLUID_BLOCK; pos = pos.down()) {}
+        for (i = rand.nextInt(4) + 5; world.getBlockState(pos.down()).getBlock() == MPBlocks.INFECTED_WATER_FLUID_BLOCK; pos = pos.down())
+        {
+        }
         boolean flag = true;
 
         if (pos.getY() >= 1 && pos.getY() + i + 1 <= 256)
@@ -80,7 +82,7 @@ public class WorldGenInfectedSwampTree extends WorldGenAbstractTree
 
                 if (block1 == MPBlocks.INFECTED_GRASS_BLOCK || block1 == MPBlocks.INFECTED_DIRT || block1 == MPBlocks.INFECTED_FARMLAND && pos.getY() < 256 - i - 1)
                 {
-                    block1.onPlantGrow(world.getBlockState(down), world, pos.down(),pos);
+                    block1.onPlantGrow(world.getBlockState(down), world, pos.down(), pos);
 
                     for (int l1 = pos.getY() - 3 + i; l1 <= pos.getY() + i; ++l1)
                     {
@@ -141,19 +143,19 @@ public class WorldGenInfectedSwampTree extends WorldGenAbstractTree
                                     BlockPos blockpos1 = blockpos$mutableblockpos1.north();
                                     BlockPos blockpos2 = blockpos$mutableblockpos1.south();
 
-                                    if (rand.nextInt(4) == 0 && world.getBlockState(blockpos3).getBlock().isAir(world.getBlockState(blockpos3), world,blockpos3))
+                                    if (rand.nextInt(4) == 0 && world.getBlockState(blockpos3).getBlock().isAir(world.getBlockState(blockpos3), world, blockpos3))
                                     {
                                         this.addVine(world, blockpos3, BlockVine.EAST);
                                     }
-                                    if (rand.nextInt(4) == 0 && world.getBlockState(blockpos4).getBlock().isAir(world.getBlockState(blockpos4), world,blockpos4))
+                                    if (rand.nextInt(4) == 0 && world.getBlockState(blockpos4).getBlock().isAir(world.getBlockState(blockpos4), world, blockpos4))
                                     {
                                         this.addVine(world, blockpos4, BlockVine.WEST);
                                     }
-                                    if (rand.nextInt(4) == 0 && world.getBlockState(blockpos1).getBlock().isAir(world.getBlockState(blockpos1), world,blockpos1))
+                                    if (rand.nextInt(4) == 0 && world.getBlockState(blockpos1).getBlock().isAir(world.getBlockState(blockpos1), world, blockpos1))
                                     {
                                         this.addVine(world, blockpos1, BlockVine.SOUTH);
                                     }
-                                    if (rand.nextInt(4) == 0 && world.getBlockState(blockpos2).getBlock().isAir(world.getBlockState(blockpos2), world,blockpos2))
+                                    if (rand.nextInt(4) == 0 && world.getBlockState(blockpos2).getBlock().isAir(world.getBlockState(blockpos2), world, blockpos2))
                                     {
                                         this.addVine(world, blockpos2, BlockVine.NORTH);
                                     }

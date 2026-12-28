@@ -236,8 +236,12 @@ public abstract class BlockFluidLavaBaseMP extends BlockFluidBaseMP
     }
 
     protected abstract IBlockState getBlockFromWaterTo();
+
     protected abstract IBlockState getObsidianBlock();
+
     protected abstract IBlockState getCobblestoneBlock();
+
     protected abstract IBlockState getFireBlock();
+
     protected abstract boolean enableFire();
 }

@@ -53,7 +53,7 @@ public class EntityAntiGravityArrow extends EntityArrowMP
     @Override
     protected DamageSource[] getDamageSource()
     {
-        return new DamageSource[] {DamageSource.causeArrowDamage(this, this), DamageSource.causeArrowDamage(this, this.shootingEntity)};
+        return new DamageSource[] { DamageSource.causeArrowDamage(this, this), DamageSource.causeArrowDamage(this, this.shootingEntity) };
     }
 
     @Override

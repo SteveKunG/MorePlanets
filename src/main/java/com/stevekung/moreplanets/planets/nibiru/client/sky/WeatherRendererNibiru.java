@@ -140,7 +140,7 @@ public class WeatherRendererNibiru extends IRenderHandler
                                 mc.getTextureManager().bindTexture(WeatherRendererNibiru.RAIN);
                                 buffer.begin(GLConstants.QUADS, DefaultVertexFormats.PARTICLE_POSITION_TEX_COLOR_LMAP);
                             }
-                            double d5 = ((double)(rendererUpdateCount + l1 * l1 * 3121 + l1 * 45238971 + k1 * k1 * 418711 + k1 * 13761 & 31) + (double)partialTicks) / 32.0D * (3.0D + this.rand.nextDouble());
+                            double d5 = ((double) (rendererUpdateCount + l1 * l1 * 3121 + l1 * 45238971 + k1 * k1 * 418711 + k1 * 13761 & 31) + (double) partialTicks) / 32.0D * (3.0D + this.rand.nextDouble());
                             double d6 = l1 + 0.5F - entity.posX;
                             double d7 = k1 + 0.5F - entity.posZ;
                             float f3 = MathHelper.sqrt(d6 * d6 + d7 * d7) / i1;
@@ -167,8 +167,8 @@ public class WeatherRendererNibiru extends IRenderHandler
                                 buffer.begin(GLConstants.QUADS, DefaultVertexFormats.PARTICLE_POSITION_TEX_COLOR_LMAP);
                             }
                             double d8 = ((rendererUpdateCount & 511) + partialTicks) / 512.0F;
-                            double d9 = this.rand.nextDouble() + f1 * 0.01D * (float)this.rand.nextGaussian();
-                            double d10 = this.rand.nextDouble() + f1 * (float)this.rand.nextGaussian() * 0.001D;
+                            double d9 = this.rand.nextDouble() + f1 * 0.01D * (float) this.rand.nextGaussian();
+                            double d10 = this.rand.nextDouble() + f1 * (float) this.rand.nextGaussian() * 0.001D;
                             double d11 = l1 + 0.5F - entity.posX;
                             double d12 = k1 + 0.5F - entity.posZ;
                             float f6 = MathHelper.sqrt(d11 * d11 + d12 * d12) / i1;
@@ -176,11 +176,11 @@ public class WeatherRendererNibiru extends IRenderHandler
                             mutablePos.setPos(l1, i3, k1);
                             int i4 = (world.getCombinedLight(mutablePos, 0) * 3 + 15728880) / 4;
                             int j4 = i4 >> 16 & 65535;
-                int k4 = i4 & 65535;
-                buffer.pos(l1 - d3 + 0.5D, k2, k1 - d4 + 0.5D).tex(0.0D + d9, k2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
-                buffer.pos(l1 + d3 + 0.5D, k2, k1 + d4 + 0.5D).tex(1.0D + d9, k2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
-                buffer.pos(l1 + d3 + 0.5D, l2, k1 + d4 + 0.5D).tex(1.0D + d9, l2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
-                buffer.pos(l1 - d3 + 0.5D, l2, k1 - d4 + 0.5D).tex(0.0D + d9, l2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
+                            int k4 = i4 & 65535;
+                            buffer.pos(l1 - d3 + 0.5D, k2, k1 - d4 + 0.5D).tex(0.0D + d9, k2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
+                            buffer.pos(l1 + d3 + 0.5D, k2, k1 + d4 + 0.5D).tex(1.0D + d9, k2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
+                            buffer.pos(l1 + d3 + 0.5D, l2, k1 + d4 + 0.5D).tex(1.0D + d9, l2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
+                            buffer.pos(l1 - d3 + 0.5D, l2, k1 - d4 + 0.5D).tex(0.0D + d9, l2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
                         }
                     }
                 }
@@ -274,7 +274,7 @@ public class WeatherRendererNibiru extends IRenderHandler
                                 mc.getTextureManager().bindTexture(WeatherRendererNibiru.PURIFIED_RAIN);
                                 buffer.begin(GLConstants.QUADS, DefaultVertexFormats.PARTICLE_POSITION_TEX_COLOR_LMAP);
                             }
-                            double d5 = ((double)(rendererUpdateCount + l1 * l1 * 3121 + l1 * 45238971 + k1 * k1 * 418711 + k1 * 13761 & 31) + (double)partialTicks) / 32.0D * (3.0D + this.rand.nextDouble());
+                            double d5 = ((double) (rendererUpdateCount + l1 * l1 * 3121 + l1 * 45238971 + k1 * k1 * 418711 + k1 * 13761 & 31) + (double) partialTicks) / 32.0D * (3.0D + this.rand.nextDouble());
                             double d6 = l1 + 0.5F - entity.posX;
                             double d7 = k1 + 0.5F - entity.posZ;
                             float f3 = MathHelper.sqrt(d6 * d6 + d7 * d7) / i1;
@@ -282,11 +282,11 @@ public class WeatherRendererNibiru extends IRenderHandler
                             mutablePos.setPos(l1, i3, k1);
                             int j3 = world.getCombinedLight(mutablePos, 0);
                             int k3 = j3 >> 16 & 65535;
-                    int l3 = j3 & 65535;
-                    buffer.pos(l1 - d3 + 0.5D, k2, k1 - d4 + 0.5D).tex(0.0D, k2 * 0.25D + d5).color(1.0F, 1.0F, 1.0F, f4).lightmap(k3, l3).endVertex();
-                    buffer.pos(l1 + d3 + 0.5D, k2, k1 + d4 + 0.5D).tex(1.0D, k2 * 0.25D + d5).color(1.0F, 1.0F, 1.0F, f4).lightmap(k3, l3).endVertex();
-                    buffer.pos(l1 + d3 + 0.5D, l2, k1 + d4 + 0.5D).tex(1.0D, l2 * 0.25D + d5).color(1.0F, 1.0F, 1.0F, f4).lightmap(k3, l3).endVertex();
-                    buffer.pos(l1 - d3 + 0.5D, l2, k1 - d4 + 0.5D).tex(0.0D, l2 * 0.25D + d5).color(1.0F, 1.0F, 1.0F, f4).lightmap(k3, l3).endVertex();
+                            int l3 = j3 & 65535;
+                            buffer.pos(l1 - d3 + 0.5D, k2, k1 - d4 + 0.5D).tex(0.0D, k2 * 0.25D + d5).color(1.0F, 1.0F, 1.0F, f4).lightmap(k3, l3).endVertex();
+                            buffer.pos(l1 + d3 + 0.5D, k2, k1 + d4 + 0.5D).tex(1.0D, k2 * 0.25D + d5).color(1.0F, 1.0F, 1.0F, f4).lightmap(k3, l3).endVertex();
+                            buffer.pos(l1 + d3 + 0.5D, l2, k1 + d4 + 0.5D).tex(1.0D, l2 * 0.25D + d5).color(1.0F, 1.0F, 1.0F, f4).lightmap(k3, l3).endVertex();
+                            buffer.pos(l1 - d3 + 0.5D, l2, k1 - d4 + 0.5D).tex(0.0D, l2 * 0.25D + d5).color(1.0F, 1.0F, 1.0F, f4).lightmap(k3, l3).endVertex();
                         }
                         else if (biome == MPBiomes.COLD_GREEN_VEIN_MOUNTAINS)
                         {
@@ -301,8 +301,8 @@ public class WeatherRendererNibiru extends IRenderHandler
                                 buffer.begin(GLConstants.QUADS, DefaultVertexFormats.PARTICLE_POSITION_TEX_COLOR_LMAP);
                             }
                             double d8 = ((rendererUpdateCount & 511) + partialTicks) / 512.0F;
-                            double d9 = this.rand.nextDouble() + f1 * 0.01D * (float)this.rand.nextGaussian();
-                            double d10 = this.rand.nextDouble() + f1 * (float)this.rand.nextGaussian() * 0.001D;
+                            double d9 = this.rand.nextDouble() + f1 * 0.01D * (float) this.rand.nextGaussian();
+                            double d10 = this.rand.nextDouble() + f1 * (float) this.rand.nextGaussian() * 0.001D;
                             double d11 = l1 + 0.5F - entity.posX;
                             double d12 = k1 + 0.5F - entity.posZ;
                             float f6 = MathHelper.sqrt(d11 * d11 + d12 * d12) / i1;
@@ -310,11 +310,11 @@ public class WeatherRendererNibiru extends IRenderHandler
                             mutablePos.setPos(l1, i3, k1);
                             int i4 = (world.getCombinedLight(mutablePos, 0) * 3 + 15728880) / 4;
                             int j4 = i4 >> 16 & 65535;
-        int k4 = i4 & 65535;
-        buffer.pos(l1 - d3 + 0.5D, k2, k1 - d4 + 0.5D).tex(0.0D + d9, k2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
-        buffer.pos(l1 + d3 + 0.5D, k2, k1 + d4 + 0.5D).tex(1.0D + d9, k2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
-        buffer.pos(l1 + d3 + 0.5D, l2, k1 + d4 + 0.5D).tex(1.0D + d9, l2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
-        buffer.pos(l1 - d3 + 0.5D, l2, k1 - d4 + 0.5D).tex(0.0D + d9, l2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
+                            int k4 = i4 & 65535;
+                            buffer.pos(l1 - d3 + 0.5D, k2, k1 - d4 + 0.5D).tex(0.0D + d9, k2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
+                            buffer.pos(l1 + d3 + 0.5D, k2, k1 + d4 + 0.5D).tex(1.0D + d9, k2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
+                            buffer.pos(l1 + d3 + 0.5D, l2, k1 + d4 + 0.5D).tex(1.0D + d9, l2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
+                            buffer.pos(l1 - d3 + 0.5D, l2, k1 - d4 + 0.5D).tex(0.0D + d9, l2 * 0.25D + d8 + d10).color(1.0F, 1.0F, 1.0F, f5).lightmap(j4, k4).endVertex();
                         }
                     }
                 }

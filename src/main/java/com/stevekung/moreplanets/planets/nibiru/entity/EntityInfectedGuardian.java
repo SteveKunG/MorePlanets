@@ -111,7 +111,7 @@ public class EntityInfectedGuardian extends EntityGuardian implements ISpaceMob,
 
                 if (entity instanceof EntityLivingBase)
                 {
-                    this.targetedEntity = (EntityLivingBase)entity;
+                    this.targetedEntity = (EntityLivingBase) entity;
                     return this.targetedEntity;
                 }
                 else
@@ -208,7 +208,7 @@ public class EntityInfectedGuardian extends EntityGuardian implements ISpaceMob,
     {
         if (!this.isMoving() && !source.isMagicDamage() && source.getImmediateSource() instanceof EntityLivingBase)
         {
-            EntityLivingBase entitylivingbase = (EntityLivingBase)source.getImmediateSource();
+            EntityLivingBase entitylivingbase = (EntityLivingBase) source.getImmediateSource();
 
             if (!source.isExplosion())
             {
@@ -304,7 +304,7 @@ public class EntityInfectedGuardian extends EntityGuardian implements ISpaceMob,
                 if (this.tickCounter == 0)
                 {
                     this.entity.setTargetedEntity(this.entity.getAttackTarget().getEntityId());
-                    this.entity.world.setEntityState(this.entity, (byte)21);
+                    this.entity.world.setEntityState(this.entity, (byte) 21);
                 }
                 else if (this.tickCounter >= this.entity.getAttackDuration())
                 {
@@ -315,7 +315,7 @@ public class EntityInfectedGuardian extends EntityGuardian implements ISpaceMob,
                         f += 2.0F;
                     }
                     entity.attackEntityFrom(DamageSource.causeIndirectMagicDamage(this.entity, this.entity), f);
-                    entity.attackEntityFrom(DamageSource.causeMobDamage(this.entity), (float)this.entity.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue());
+                    entity.attackEntityFrom(DamageSource.causeMobDamage(this.entity), (float) this.entity.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue());
                     entity.addPotionEffect(new PotionEffect(MPPotions.INFECTED_SPORE, 80, 0));
                     this.entity.setAttackTarget(null);
                 }
@@ -345,14 +345,14 @@ public class EntityInfectedGuardian extends EntityGuardian implements ISpaceMob,
                 double d3 = d0 * d0 + d1 * d1 + d2 * d2;
                 d3 = MathHelper.sqrt(d3);
                 d1 = d1 / d3;
-                float f = (float)(MathHelper.atan2(d2, d0) * 180.0D / Math.PI) - 90.0F;
+                float f = (float) (MathHelper.atan2(d2, d0) * 180.0D / Math.PI) - 90.0F;
                 this.entity.rotationYaw = this.limitAngle(this.entity.rotationYaw, f, 30.0F);
                 this.entity.renderYawOffset = this.entity.rotationYaw;
-                float f1 = (float)(this.speed * this.entity.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).getAttributeValue());
+                float f1 = (float) (this.speed * this.entity.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).getAttributeValue());
                 this.entity.setAIMoveSpeed(this.entity.getAIMoveSpeed() + (f1 - this.entity.getAIMoveSpeed()) * 0.125F);
                 double d4 = Math.sin((this.entity.ticksExisted + this.entity.getEntityId()) * 0.5D) * 0.05D;
-                double d5 = Math.cos(this.entity.rotationYaw * (float)Math.PI / 180.0F);
-                double d6 = Math.sin(this.entity.rotationYaw * (float)Math.PI / 180.0F);
+                double d5 = Math.cos(this.entity.rotationYaw * (float) Math.PI / 180.0F);
+                double d6 = Math.sin(this.entity.rotationYaw * (float) Math.PI / 180.0F);
                 this.entity.motionX += d4 * d5;
                 this.entity.motionZ += d4 * d6;
                 d4 = Math.sin((this.entity.ticksExisted + this.entity.getEntityId()) * 0.75D) * 0.05D;

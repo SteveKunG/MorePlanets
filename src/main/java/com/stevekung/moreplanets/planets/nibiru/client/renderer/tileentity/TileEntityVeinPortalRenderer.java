@@ -47,7 +47,7 @@ public class TileEntityVeinPortalRenderer extends TileEntitySpecialRenderer<Tile
             GlStateManager.disableBlend();
             GlStateManager.depthMask(true);
             GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
-            double d0 = tile.getWorld().getTotalWorldTime() + (double)partialTicks;
+            double d0 = tile.getWorld().getTotalWorldTime() + (double) partialTicks;
             double d1 = MathHelper.frac(-d0 * 0.2D - MathHelper.floor(-d0 * 0.1D));
             float f1 = 0.85F;
             float f2 = 0.35F;

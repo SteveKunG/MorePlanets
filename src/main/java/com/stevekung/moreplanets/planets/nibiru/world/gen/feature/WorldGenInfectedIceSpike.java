@@ -37,7 +37,7 @@ public class WorldGenInfectedIceSpike extends WorldGenerator
 
             for (int k = 0; k < i; ++k)
             {
-                float f = (1.0F - (float)k / (float)i) * j;
+                float f = (1.0F - (float) k / (float) i) * j;
                 int l = MathHelper.ceil(f);
 
                 for (int i1 = -l; i1 <= l; ++i1)

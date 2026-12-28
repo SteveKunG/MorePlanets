@@ -43,12 +43,12 @@ public abstract class ItemArmorMP extends ItemArmor implements MorePlanetsItem
     {
         switch (this.armorType)
         {
-        case CHEST:
-            return MPItemCategory.CHESTPLATE;
-        case LEGS:
-            return MPItemCategory.LEGGINGS;
-        case FEET:
-            return MPItemCategory.BOOTS;
+            case CHEST:
+                return MPItemCategory.CHESTPLATE;
+            case LEGS:
+                return MPItemCategory.LEGGINGS;
+            case FEET:
+                return MPItemCategory.BOOTS;
             default:
                 return MPItemCategory.HELMET;
         }

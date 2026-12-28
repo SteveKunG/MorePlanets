@@ -26,15 +26,15 @@ import java.util.EnumSet;
 public class TileEntityDarkEnergyGenerator extends TileBaseUniversalElectricalSource implements IDisableableMachine, IConnector
 {
     @NetworkedField(targetSide = Side.CLIENT)
-    public boolean disabled = false;
+    public boolean disabled;
     @NetworkedField(targetSide = Side.CLIENT)
-    public int disableCooldown = 0;
+    public int disableCooldown;
     @NetworkedField(targetSide = Side.CLIENT)
-    public int generateWatts = 0;
+    public int generateWatts;
     @NetworkedField(targetSide = Side.CLIENT)
-    public int darkEnergyFuel = 0;
+    public int darkEnergyFuel;
     @NetworkedField(targetSide = Side.CLIENT)
-    public int prevDarkEnergyFuel = 0;
+    public int prevDarkEnergyFuel;
     public int renderTicks;
     private boolean initialize = true;
 
@@ -82,7 +82,7 @@ public class TileEntityDarkEnergyGenerator extends TileBaseUniversalElectricalSo
                 {
                     if (darkEnergy.getItem() instanceof IDarkEnergyFuel)
                     {
-                        this.darkEnergyFuel = ((IDarkEnergyFuel)darkEnergy.getItem()).getDarkEnergyFuel();
+                        this.darkEnergyFuel = ((IDarkEnergyFuel) darkEnergy.getItem()).getDarkEnergyFuel();
                         this.prevDarkEnergyFuel = this.darkEnergyFuel;
                         darkEnergy.shrink(1);
                     }

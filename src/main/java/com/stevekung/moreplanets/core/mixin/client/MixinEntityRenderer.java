@@ -19,18 +19,18 @@ public class MixinEntityRenderer
     @ModifyVariable(method = "updateLightmap", at = @At(value = "CONSTANT", args = "intValue=255"), name = "f8")
     private float moreplanets$addWorldRed(float f8)
     {
-        return f8 * (float)WorldColorUtils.getWorldColor(this.mc.world).x;
+        return f8 * (float) WorldColorUtils.getWorldColor(this.mc.world).x;
     }
 
     @ModifyVariable(method = "updateLightmap", at = @At(value = "CONSTANT", args = "intValue=255"), name = "f9")
     private float moreplanets$addWorldGreen(float f9)
     {
-        return f9 * (float)WorldColorUtils.getWorldColor(this.mc.world).y;
+        return f9 * (float) WorldColorUtils.getWorldColor(this.mc.world).y;
     }
 
     @ModifyVariable(method = "updateLightmap", at = @At(value = "CONSTANT", args = "intValue=255"), name = "f10")
     private float moreplanets$addWorldBlue(float f10)
     {
-        return f10 * (float)WorldColorUtils.getWorldColor(this.mc.world).z;
+        return f10 * (float) WorldColorUtils.getWorldColor(this.mc.world).z;
     }
 }

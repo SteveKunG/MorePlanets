@@ -72,14 +72,14 @@ public abstract class WorldGenAbstractBigTree extends WorldGenAbstractTree
 
     void generateLeafNodeList()
     {
-        this.height = (int)(this.heightLimit * this.heightAttenuation);
+        this.height = (int) (this.heightLimit * this.heightAttenuation);
 
         if (this.height >= this.heightLimit)
         {
             this.height = this.heightLimit - 1;
         }
 
-        int i = (int)(1.382D + Math.pow(this.leafDensity * this.heightLimit / 13.0D, 2.0D));
+        int i = (int) (1.382D + Math.pow(this.leafDensity * this.heightLimit / 13.0D, 2.0D));
 
         if (i < 1)
         {
@@ -111,7 +111,7 @@ public abstract class WorldGenAbstractBigTree extends WorldGenAbstractTree
                         int i1 = this.pos.getX() - blockpos.getX();
                         int j1 = this.pos.getZ() - blockpos.getZ();
                         double d4 = blockpos.getY() - Math.sqrt(i1 * i1 + j1 * j1) * this.branchSlope;
-                        int k1 = d4 > j ? j : (int)d4;
+                        int k1 = d4 > j ? j : (int) d4;
                         BlockPos blockpos2 = new BlockPos(this.pos.getX(), k1, this.pos.getZ());
 
                         if (this.checkBlockLine(blockpos2, blockpos) == -1)
@@ -126,7 +126,7 @@ public abstract class WorldGenAbstractBigTree extends WorldGenAbstractTree
 
     void crosSection(BlockPos pos, float leafSize, IBlockState placeState)
     {
-        int i = (int)(leafSize + 0.618D);
+        int i = (int) (leafSize + 0.618D);
 
         for (int j = -i; j <= i; ++j)
         {
@@ -194,9 +194,9 @@ public abstract class WorldGenAbstractBigTree extends WorldGenAbstractTree
     {
         BlockPos blockpos = pos2.add(-pos1.getX(), -pos1.getY(), -pos1.getZ());
         int i = this.getGreatestDistance(blockpos);
-        float f = (float)blockpos.getX() / (float)i;
-        float f1 = (float)blockpos.getY() / (float)i;
-        float f2 = (float)blockpos.getZ() / (float)i;
+        float f = (float) blockpos.getX() / (float) i;
+        float f1 = (float) blockpos.getY() / (float) i;
+        float f2 = (float) blockpos.getZ() / (float) i;
 
         for (int j = 0; j <= i; ++j)
         {
@@ -288,9 +288,9 @@ public abstract class WorldGenAbstractBigTree extends WorldGenAbstractTree
     {
         BlockPos blockpos = posTwo.add(-posOne.getX(), -posOne.getY(), -posOne.getZ());
         int i = this.getGreatestDistance(blockpos);
-        float f = (float)blockpos.getX() / (float)i;
-        float f1 = (float)blockpos.getY() / (float)i;
-        float f2 = (float)blockpos.getZ() / (float)i;
+        float f = (float) blockpos.getX() / (float) i;
+        float f1 = (float) blockpos.getY() / (float) i;
+        float f2 = (float) blockpos.getZ() / (float) i;
 
         if (i != 0)
         {

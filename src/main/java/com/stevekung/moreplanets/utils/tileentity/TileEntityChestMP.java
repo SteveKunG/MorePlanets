@@ -158,9 +158,9 @@ public abstract class TileEntityChestMP extends TileEntityLockableLoot implement
             {
                 if (player.openContainer instanceof ContainerChest)
                 {
-                    IInventory iinventory = ((ContainerChest)player.openContainer).getLowerChestInventory();
+                    IInventory iinventory = ((ContainerChest) player.openContainer).getLowerChestInventory();
 
-                    if (iinventory == this || iinventory instanceof InventoryLargeChest && ((InventoryLargeChest)iinventory).isPartOfLargeChest(this))
+                    if (iinventory == this || iinventory instanceof InventoryLargeChest && ((InventoryLargeChest) iinventory).isPartOfLargeChest(this))
                     {
                         ++this.numPlayersUsing;
                     }
@@ -355,30 +355,30 @@ public abstract class TileEntityChestMP extends TileEntityLockableLoot implement
         {
             switch (side)
             {
-            case NORTH:
-                if (this.adjacentChestZNeg != tile)
-                {
-                    this.adjacentChestChecked = false;
-                }
-                break;
-            case SOUTH:
-                if (this.adjacentChestZPos != tile)
-                {
-                    this.adjacentChestChecked = false;
-                }
-                break;
-            case EAST:
-                if (this.adjacentChestXPos != tile)
-                {
-                    this.adjacentChestChecked = false;
-                }
-                break;
-            case WEST:
-                if (this.adjacentChestXNeg != tile)
-                {
-                    this.adjacentChestChecked = false;
-                }
-                break;
+                case NORTH:
+                    if (this.adjacentChestZNeg != tile)
+                    {
+                        this.adjacentChestChecked = false;
+                    }
+                    break;
+                case SOUTH:
+                    if (this.adjacentChestZPos != tile)
+                    {
+                        this.adjacentChestChecked = false;
+                    }
+                    break;
+                case EAST:
+                    if (this.adjacentChestXPos != tile)
+                    {
+                        this.adjacentChestChecked = false;
+                    }
+                    break;
+                case WEST:
+                    if (this.adjacentChestXNeg != tile)
+                    {
+                        this.adjacentChestChecked = false;
+                    }
+                    break;
             }
         }
     }

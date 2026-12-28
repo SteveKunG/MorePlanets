@@ -35,13 +35,13 @@ public class ItemBlockDarkEnergyGenerator extends ItemBlockTESRMP
         {
             if (ClientUtils.isShiftKeyDown())
             {
-                ((IDescription)this.block).getDescription().addDescription(itemStack, list);
+                ((IDescription) this.block).getDescription().addDescription(itemStack, list);
             }
             else
             {
                 if (this.getBlock() instanceof BlockTileMP)
                 {
-                    TileEntity tile = ((BlockTileMP)this.getBlock()).createNewTileEntity(null, 0);
+                    TileEntity tile = ((BlockTileMP) this.getBlock()).createNewTileEntity(null, 0);
 
                     if (tile instanceof TileBaseUniversalElectrical)
                     {

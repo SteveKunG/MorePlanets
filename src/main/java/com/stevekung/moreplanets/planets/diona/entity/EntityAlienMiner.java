@@ -245,7 +245,7 @@ public class EntityAlienMiner extends EntityMob implements IEntityBreathable, IS
 
                 if (entity instanceof EntityLivingBase)
                 {
-                    this.targetedEntity = (EntityLivingBase)entity;
+                    this.targetedEntity = (EntityLivingBase) entity;
                     return this.targetedEntity;
                 }
                 else
@@ -351,7 +351,7 @@ public class EntityAlienMiner extends EntityMob implements IEntityBreathable, IS
                         f += 2.0F;
                     }
                     entity.attackEntityFrom(DamageSource.causeIndirectMagicDamage(this.entity, this.entity), f);
-                    entity.attackEntityFrom(DamageSource.causeMobDamage(this.entity), (float)this.entity.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue());
+                    entity.attackEntityFrom(DamageSource.causeMobDamage(this.entity), (float) this.entity.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue());
                     this.entity.playSound(MPSounds.ALIEN_MINER_ATTACK, 1.0F + this.entity.getChargedTime(0.0F), 0.8F);
                     entity.playSound(MPSounds.ALIEN_MINER_SHOCK, 1.0F + this.entity.getChargedTime(0.0F), 1.0F);
                     this.entity.setAttackTarget(null);

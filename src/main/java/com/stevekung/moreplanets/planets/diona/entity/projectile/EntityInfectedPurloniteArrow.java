@@ -62,6 +62,6 @@ public class EntityInfectedPurloniteArrow extends EntityArrowMP
     @Override
     protected DamageSource[] getDamageSource()
     {
-        return new DamageSource[] {DamageSourceMP.causeInfectedPurloniteArrowDamage(this, this), DamageSourceMP.causeInfectedPurloniteArrowDamage(this, this.shootingEntity)};
+        return new DamageSource[] { DamageSourceMP.causeInfectedPurloniteArrowDamage(this, this), DamageSourceMP.causeInfectedPurloniteArrowDamage(this, this.shootingEntity) };
     }
 }

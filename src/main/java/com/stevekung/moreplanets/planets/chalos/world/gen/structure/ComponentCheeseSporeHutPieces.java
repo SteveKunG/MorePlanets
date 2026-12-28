@@ -156,11 +156,11 @@ public abstract class ComponentCheeseSporeHutPieces extends StructureComponent
 
                         if (tileDown instanceof TileEntityChestMP)
                         {
-                            ((TileEntityChestMP)tileDown).setLootTable(MPLootTables.COMMON_SPACE_DUNGEON, rand.nextLong());
+                            ((TileEntityChestMP) tileDown).setLootTable(MPLootTables.COMMON_SPACE_DUNGEON, rand.nextLong());
                         }
                         if (tileDown instanceof TileEntityShulkerBox)
                         {
-                            ((TileEntityShulkerBox)tileDown).setLootTable(MPLootTables.COMMON_SPACE_DUNGEON, rand.nextLong());
+                            ((TileEntityShulkerBox) tileDown).setLootTable(MPLootTables.COMMON_SPACE_DUNGEON, rand.nextLong());
                         }
                     }
                     if ("hut_brewing".equals(entry.getValue()))
@@ -171,7 +171,7 @@ public abstract class ComponentCheeseSporeHutPieces extends StructureComponent
 
                         if (tileDown instanceof TileEntityBrewingStand)
                         {
-                            ((TileEntityBrewingStand)tileDown).setField(1, rand.nextInt(20));
+                            ((TileEntityBrewingStand) tileDown).setField(1, rand.nextInt(20));
                         }
                     }
                     if ("cheese_cake".equals(entry.getValue()))

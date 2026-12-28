@@ -84,13 +84,13 @@ public class EntityDarkLightningBolt extends Entity
 
                 for (Entity entity : list)
                 {
-                    if (entity instanceof EntityPlayer && ((EntityPlayer)entity).capabilities.isCreativeMode)
+                    if (entity instanceof EntityPlayer && ((EntityPlayer) entity).capabilities.isCreativeMode)
                     {
                         return;
                     }
                     if (entity instanceof EntityLivingBase)
                     {
-                        ((EntityLivingBase)entity).addPotionEffect(new PotionEffect(MobEffects.BLINDNESS, 60, 0, false, false));
+                        ((EntityLivingBase) entity).addPotionEffect(new PotionEffect(MobEffects.BLINDNESS, 60, 0, false, false));
                     }
                     entity.attackEntityFrom(DamageSource.LIGHTNING_BOLT, 10.0F);
                 }

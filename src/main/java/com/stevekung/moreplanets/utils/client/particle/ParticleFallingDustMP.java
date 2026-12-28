@@ -29,10 +29,10 @@ public class ParticleFallingDustMP extends Particle
         this.particleScale *= 0.75F;
         this.particleScale *= 0.9F;
         this.oSize = this.particleScale;
-        this.particleMaxAge = (int)(32.0D / (Math.random() * 0.8D + 0.2D));
-        this.particleMaxAge = (int)(this.particleMaxAge * 0.9F);
-        this.rotSpeed = ((float)Math.random() - 0.5F) * 0.1F;
-        this.particleAngle = (float)Math.random() * ((float)Math.PI * 2F);
+        this.particleMaxAge = (int) (32.0D / (Math.random() * 0.8D + 0.2D));
+        this.particleMaxAge = (int) (this.particleMaxAge * 0.9F);
+        this.rotSpeed = ((float) Math.random() - 0.5F) * 0.1F;
+        this.particleAngle = (float) Math.random() * ((float) Math.PI * 2F);
     }
 
     @Override
@@ -57,7 +57,7 @@ public class ParticleFallingDustMP extends Particle
         }
 
         this.prevParticleAngle = this.particleAngle;
-        this.particleAngle += (float)Math.PI * this.rotSpeed * 2.0F;
+        this.particleAngle += (float) Math.PI * this.rotSpeed * 2.0F;
 
         if (this.canCollide)
         {

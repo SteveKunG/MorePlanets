@@ -120,7 +120,7 @@ public class EntityCheeseFloater extends EntityMob implements IEntityBreathable
         if (this.heightOffsetUpdateTime <= 0)
         {
             this.heightOffsetUpdateTime = 75;
-            this.heightOffset = 0.5F + (float)this.rand.nextGaussian() * 2.5F;
+            this.heightOffset = 0.5F + (float) this.rand.nextGaussian() * 2.5F;
         }
 
         EntityLivingBase entity = this.getAttackTarget();
@@ -152,7 +152,7 @@ public class EntityCheeseFloater extends EntityMob implements IEntityBreathable
             {
                 for (int i = 0; i < 8; i++)
                 {
-                    ((WorldServer)this.world).spawnParticle(EnumParticleTypes.BLOCK_DUST, this.posX, this.posY + 1.5D, this.posZ, 10, this.width / 4.0F, 0.0D, this.width / 4.0F, 0.05D, Block.getStateId(MPBlocks.CHEESE_SLIME_BLOCK.getDefaultState()));
+                    ((WorldServer) this.world).spawnParticle(EnumParticleTypes.BLOCK_DUST, this.posX, this.posY + 1.5D, this.posZ, 10, this.width / 4.0F, 0.0D, this.width / 4.0F, 0.05D, Block.getStateId(MPBlocks.CHEESE_SLIME_BLOCK.getDefaultState()));
                 }
             }
 
@@ -166,7 +166,7 @@ public class EntityCheeseFloater extends EntityMob implements IEntityBreathable
 
                 if (this.getPassengers().contains(entity) && this.getRidingEntity() != entity && entity != this)
                 {
-                    this.setRevengeTarget((EntityLivingBase)entity);
+                    this.setRevengeTarget((EntityLivingBase) entity);
                 }
 
                 return true;

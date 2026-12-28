@@ -78,7 +78,7 @@ public class EntityTerrastoneGolem extends EntityGolem
     {
         if (entity instanceof IMob && this.getRNG().nextInt(5) == 0)
         {
-            this.setAttackTarget((EntityLivingBase)entity);
+            this.setAttackTarget((EntityLivingBase) entity);
         }
         super.collideWithEntity(entity);
     }
@@ -111,7 +111,7 @@ public class EntityTerrastoneGolem extends EntityGolem
     public boolean attackEntityAsMob(Entity entity)
     {
         this.attackTimer = 10;
-        this.world.setEntityState(this, (byte)4);
+        this.world.setEntityState(this, (byte) 4);
         boolean flag = entity.attackEntityFrom(DamageSource.causeMobDamage(this), 12 + this.rand.nextInt(12));
 
         if (flag)
@@ -134,7 +134,7 @@ public class EntityTerrastoneGolem extends EntityGolem
                 {
                     if (this.getHealth() > 0.0F && this.hurtTime == 0)
                     {
-                        ((WorldServer)this.world).spawnParticle(EnumParticleTypes.BLOCK_DUST, this.posX, this.posY + 1.5D, this.posZ, 10, this.width / 6.0F, 0.0D, this.width / 6.0F, 0.05D, Block.getStateId(MPBlocks.TERRASTONE.getDefaultState()));
+                        ((WorldServer) this.world).spawnParticle(EnumParticleTypes.BLOCK_DUST, this.posX, this.posY + 1.5D, this.posZ, 10, this.width / 6.0F, 0.0D, this.width / 6.0F, 0.05D, Block.getStateId(MPBlocks.TERRASTONE.getDefaultState()));
                     }
                 }
             }

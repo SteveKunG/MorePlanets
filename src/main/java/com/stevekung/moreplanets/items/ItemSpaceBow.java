@@ -54,7 +54,7 @@ public class ItemSpaceBow extends ItemBow implements MorePlanetsItem
     {
         if (living instanceof EntityPlayer)
         {
-            EntityPlayer player = (EntityPlayer)living;
+            EntityPlayer player = (EntityPlayer) living;
             int useDuration = this.getMaxItemUseDuration(itemStack) - timeLeft;
             int power = EnchantmentHelper.getEnchantmentLevel(Enchantments.POWER, itemStack);
             int punch = EnchantmentHelper.getEnchantmentLevel(Enchantments.PUNCH, itemStack);

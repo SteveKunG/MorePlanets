@@ -170,7 +170,7 @@ public abstract class EntitySlimeBaseMP extends EntityLiving implements IMob, IE
 
         if (entity instanceof EntityIronGolem && this.canDamagePlayer())
         {
-            this.dealDamage((EntityLivingBase)entity);
+            this.dealDamage((EntityLivingBase) entity);
         }
     }
 
@@ -317,9 +317,13 @@ public abstract class EntitySlimeBaseMP extends EntityLiving implements IMob, IE
     }
 
     protected abstract double getDetectRange();
+
     protected abstract int getJumpDelay();
+
     protected abstract EntitySlimeBaseMP createInstance();
+
     protected abstract void createParticles();
+
     protected abstract void overrideHealth();
 
     static class AISlimeAttack extends EntityAIBase
@@ -358,7 +362,7 @@ public abstract class EntitySlimeBaseMP extends EntityLiving implements IMob, IE
         public void updateTask()
         {
             this.slime.faceEntity(this.slime.getAttackTarget(), 10.0F, 10.0F);
-            ((EntitySlimeBaseMP.SlimeMoveHelper)this.slime.getMoveHelper()).setDirection(this.slime.rotationYaw, this.slime.canDamagePlayer());
+            ((EntitySlimeBaseMP.SlimeMoveHelper) this.slime.getMoveHelper()).setDirection(this.slime.rotationYaw, this.slime.canDamagePlayer());
         }
     }
 
@@ -388,7 +392,7 @@ public abstract class EntitySlimeBaseMP extends EntityLiving implements IMob, IE
                 this.nextRandomizeTime = 40 + this.slime.getRNG().nextInt(60);
                 this.chosenDegrees = this.slime.getRNG().nextInt(360);
             }
-            ((SlimeMoveHelper)this.slime.getMoveHelper()).setDirection(this.chosenDegrees, false);
+            ((SlimeMoveHelper) this.slime.getMoveHelper()).setDirection(this.chosenDegrees, false);
         }
     }
 
@@ -400,7 +404,7 @@ public abstract class EntitySlimeBaseMP extends EntityLiving implements IMob, IE
         {
             this.slime = slime;
             this.setMutexBits(5);
-            ((PathNavigateGroundMP)slime.getNavigator()).setCanSwim(true);
+            ((PathNavigateGroundMP) slime.getNavigator()).setCanSwim(true);
         }
 
         @Override
@@ -416,7 +420,7 @@ public abstract class EntitySlimeBaseMP extends EntityLiving implements IMob, IE
             {
                 this.slime.getJumpHelper().setJumping();
             }
-            ((SlimeMoveHelper)this.slime.getMoveHelper()).setSpeed(this.slime.isAIDisabled() ? 0.0D : 1.2D);
+            ((SlimeMoveHelper) this.slime.getMoveHelper()).setSpeed(this.slime.isAIDisabled() ? 0.0D : 1.2D);
         }
     }
 
@@ -439,7 +443,7 @@ public abstract class EntitySlimeBaseMP extends EntityLiving implements IMob, IE
         @Override
         public void updateTask()
         {
-            ((SlimeMoveHelper)this.slime.getMoveHelper()).setSpeed(this.slime.isAIDisabled() ? 0.0D : 1.0D);
+            ((SlimeMoveHelper) this.slime.getMoveHelper()).setSpeed(this.slime.isAIDisabled() ? 0.0D : 1.0D);
         }
     }
 
@@ -454,7 +458,7 @@ public abstract class EntitySlimeBaseMP extends EntityLiving implements IMob, IE
         {
             super(slime);
             this.slime = slime;
-            this.yRot = 180.0F * slime.rotationYaw / (float)Math.PI;
+            this.yRot = 180.0F * slime.rotationYaw / (float) Math.PI;
         }
 
         public void setDirection(float yRot, boolean isAggressive)
@@ -486,7 +490,7 @@ public abstract class EntitySlimeBaseMP extends EntityLiving implements IMob, IE
 
                 if (this.entity.onGround)
                 {
-                    this.entity.setAIMoveSpeed(this.entity.isAIDisabled() ? 0.0F : (float)(this.speed * this.entity.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).getAttributeValue()));
+                    this.entity.setAIMoveSpeed(this.entity.isAIDisabled() ? 0.0F : (float) (this.speed * this.entity.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).getAttributeValue()));
 
                     if (this.jumpDelay-- <= 0)
                     {
@@ -511,7 +515,7 @@ public abstract class EntitySlimeBaseMP extends EntityLiving implements IMob, IE
                 }
                 else
                 {
-                    this.entity.setAIMoveSpeed(this.entity.isAIDisabled() ? 0.0F : (float)(this.speed * this.entity.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).getAttributeValue()));
+                    this.entity.setAIMoveSpeed(this.entity.isAIDisabled() ? 0.0F : (float) (this.speed * this.entity.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).getAttributeValue()));
                 }
             }
         }

@@ -47,7 +47,7 @@ public class TileEntityInfectedPurloniteCrystalRenderer extends TileEntitySpecia
             {
                 float angle1 = rand.nextInt(32) + 72f * spike;
                 float angle2 = 16f + rand.nextInt(16);
-                this.drawCrystal(tile, (float)x, (float)y, (float)z, angle1, angle2, rand, COLOR_LIST[i], 1.15F, meta);
+                this.drawCrystal(tile, (float) x, (float) y, (float) z, angle1, angle2, rand, COLOR_LIST[i], 1.15F, meta);
             }
         }
     }
@@ -59,7 +59,7 @@ public class TileEntityInfectedPurloniteCrystalRenderer extends TileEntitySpecia
         float r = c.getRed() / 220.0F;
         float g = c.getGreen() / 200.0F;
         float b = c.getBlue() / 200.0F;
-        int shadeLight = (int)(243.0F * shade);
+        int shadeLight = (int) (243.0F * shade);
         int lightX = shadeLight % 65536;
         int lightZ = shadeLight / 65536;
         float lightMapSaveX = OpenGlHelper.lastBrightnessX;
@@ -97,30 +97,30 @@ public class TileEntityInfectedPurloniteCrystalRenderer extends TileEntitySpecia
     {
         switch (EnumFacing.byIndex(facing))
         {
-        case WEST:
-            GlStateManager.translate(0.0F, 0.5F, 0.7F);
-            GlStateManager.rotate(-90.0F, 1.0F, 0.0F, 0.0F);
-            break;
-        case SOUTH:
-            GlStateManager.translate(0.0F, 0.5F, -0.7F);
-            GlStateManager.rotate(90.0F, 1.0F, 0.0F, 0.0F);
-            break;
-        case UP:
-            GlStateManager.translate(-0.7F, 0.575F, 0.0F);
-            GlStateManager.rotate(-90.0F, 0.0F, 0.0F, 1.0F);
-            break;
-        case NORTH:
-            GlStateManager.translate(0.7F, 0.5F, 0.0F);
-            GlStateManager.rotate(90.0F, 0.0F, 0.0F, 1.0F);
-            break;
-        case EAST:
-            GlStateManager.translate(0.0F, -0.3F, 0.0F);
-            break;
-        case DOWN:
-        default:
-            GlStateManager.translate(0.0F, 1.3F, 0.0F);
-            GlStateManager.rotate(180.0F, 1.0F, 0.0F, 0.0F);
-            break;
+            case WEST:
+                GlStateManager.translate(0.0F, 0.5F, 0.7F);
+                GlStateManager.rotate(-90.0F, 1.0F, 0.0F, 0.0F);
+                break;
+            case SOUTH:
+                GlStateManager.translate(0.0F, 0.5F, -0.7F);
+                GlStateManager.rotate(90.0F, 1.0F, 0.0F, 0.0F);
+                break;
+            case UP:
+                GlStateManager.translate(-0.7F, 0.575F, 0.0F);
+                GlStateManager.rotate(-90.0F, 0.0F, 0.0F, 1.0F);
+                break;
+            case NORTH:
+                GlStateManager.translate(0.7F, 0.5F, 0.0F);
+                GlStateManager.rotate(90.0F, 0.0F, 0.0F, 1.0F);
+                break;
+            case EAST:
+                GlStateManager.translate(0.0F, -0.3F, 0.0F);
+                break;
+            case DOWN:
+            default:
+                GlStateManager.translate(0.0F, 1.3F, 0.0F);
+                GlStateManager.rotate(180.0F, 1.0F, 0.0F, 0.0F);
+                break;
         }
     }
 
@@ -140,7 +140,7 @@ public class TileEntityInfectedPurloniteCrystalRenderer extends TileEntitySpecia
                 float r = c.getRed() / 220.0F;
                 float g = c.getGreen() / 200.0F;
                 float b = c.getBlue() / 200.0F;
-                int shadeLight = (int)(243.0F * shade);
+                int shadeLight = (int) (243.0F * shade);
                 int lightX = shadeLight % 65536;
                 int lightZ = shadeLight / 65536;
                 float lightMapSaveX = OpenGlHelper.lastBrightnessX;

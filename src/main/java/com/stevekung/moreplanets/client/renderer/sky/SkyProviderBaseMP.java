@@ -24,12 +24,12 @@ import java.util.Random;
 public abstract class SkyProviderBaseMP extends IRenderHandler
 {
     private static final int[] STAR_COLORS = {
-        0x9BB2FF, 0x9EB5FF, 0xA3B9FF, 0xAABFFF, 0xB2C5FF, 0xBBCCFF, 0xC4D2FF, 0xCCD8FF,
-        0xD3DDFF, 0xDAE2FF, 0xDFE5FF, 0xE4E9FF, 0xE9ECFF, 0xEEEFFF, 0xF3F2FF, 0xF8F6FF,
-        0xFEF9FF, 0xFFF9FB, 0xFFF7F5, 0xFFF5EF, 0xFFF3EA, 0xFFF1E5, 0xFFEFE0, 0xFFEDDB,
-        0xFFEBD6, 0xFFE9D2, 0xFFE8CE, 0xFFE6CA, 0xFFE5C6, 0xFFE3C3, 0xFFE2BF, 0xFFE0BB,
-        0xFFDFB8, 0xFFDDB4, 0xFFDBB0, 0xFFDAAD, 0xFFD8A9, 0xFFD6A5, 0xFFD5A1, 0xFFD29C,
-        0xFFD096, 0xFFCC8F, 0xFFC885, 0xFFC178, 0xFFB765, 0xFFA94B, 0xFF9523
+            0x9BB2FF, 0x9EB5FF, 0xA3B9FF, 0xAABFFF, 0xB2C5FF, 0xBBCCFF, 0xC4D2FF, 0xCCD8FF,
+            0xD3DDFF, 0xDAE2FF, 0xDFE5FF, 0xE4E9FF, 0xE9ECFF, 0xEEEFFF, 0xF3F2FF, 0xF8F6FF,
+            0xFEF9FF, 0xFFF9FB, 0xFFF7F5, 0xFFF5EF, 0xFFF3EA, 0xFFF1E5, 0xFFEFE0, 0xFFEDDB,
+            0xFFEBD6, 0xFFE9D2, 0xFFE8CE, 0xFFE6CA, 0xFFE5C6, 0xFFE3C3, 0xFFE2BF, 0xFFE0BB,
+            0xFFDFB8, 0xFFDDB4, 0xFFDBB0, 0xFFDAAD, 0xFFD8A9, 0xFFD6A5, 0xFFD5A1, 0xFFD29C,
+            0xFFD096, 0xFFCC8F, 0xFFC885, 0xFFC178, 0xFFB765, 0xFFA94B, 0xFF9523
     };
     /**
      * The world provider is created again every time a player enters a dimension, so the display lists are shared instead of
@@ -134,9 +134,9 @@ public abstract class SkyProviderBaseMP extends IRenderHandler
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder buffer = tessellator.getBuffer();
         Vec3d vec3 = world.getSkyColor(mc.getRenderViewEntity(), partialTicks);
-        float red = (float)vec3.x;
-        float green = (float)vec3.y;
-        float blue = (float)vec3.z;
+        float red = (float) vec3.x;
+        float green = (float) vec3.y;
+        float blue = (float) vec3.z;
 
         GlStateManager.disableTexture2D();
         GlStateManager.disableRescaleNormal();
@@ -172,7 +172,7 @@ public abstract class SkyProviderBaseMP extends IRenderHandler
 
             for (int j2 = 0; j2 <= 16; ++j2)
             {
-                float f21 = j2 * ((float)Math.PI * 2F) / 16.0F;
+                float f21 = j2 * ((float) Math.PI * 2F) / 16.0F;
                 float f12 = MathHelper.sin(f21);
                 float f13 = MathHelper.cos(f21);
                 buffer.pos(f12 * 120.0F, f13 * 120.0F, -f13 * 40.0F * sunAlpha).color(sunRed, sunGreen, sunBlue, 0.0F).endVertex();
@@ -232,7 +232,7 @@ public abstract class SkyProviderBaseMP extends IRenderHandler
             GlStateManager.translate(0.0F, 12.0F, 0.0F);
             GlStateManager.callList(glSkyList2);
             GlStateManager.popMatrix();
-            float f19 = -((float)(playerHorizon + 65.0D));
+            float f19 = -((float) (playerHorizon + 65.0D));
             buffer.begin(GLConstants.QUADS, DefaultVertexFormats.POSITION_COLOR);
             buffer.pos(-1.0D, f19, 1.0D).color(0, 0, 0, 255).endVertex();
             buffer.pos(1.0D, f19, 1.0D).color(0, 0, 0, 255).endVertex();
@@ -259,7 +259,7 @@ public abstract class SkyProviderBaseMP extends IRenderHandler
 
         GlStateManager.color(red, green, blue);//sky color
         GlStateManager.pushMatrix();
-        GlStateManager.translate(0.0F, -((float)(playerHorizon - 16.0D)), 0.0F);
+        GlStateManager.translate(0.0F, -((float) (playerHorizon - 16.0D)), 0.0F);
         GlStateManager.callList(glSkyList2);
         GlStateManager.popMatrix();
         GlStateManager.enableTexture2D();
@@ -536,9 +536,13 @@ public abstract class SkyProviderBaseMP extends IRenderHandler
     }
 
     protected abstract void renderObjects(float partialTicks, WorldClient world, Minecraft mc);
+
     protected abstract void renderStars(float starBrightness);
+
     protected abstract int getStarCount();
+
     protected abstract double getStarSpreadMultiplier();
+
     protected abstract float getStarBrightness();
 
     /**

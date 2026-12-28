@@ -31,7 +31,7 @@ public class WorldGenMinableBase extends WorldGenerator
     @Override
     public boolean generate(World world, Random rand, BlockPos pos)
     {
-        float f = rand.nextFloat() * (float)Math.PI;
+        float f = rand.nextFloat() * (float) Math.PI;
         double d0 = pos.getX() + 8 + MathHelper.sin(f) * this.numberOfBlocks / 8.0F;
         double d1 = pos.getX() + 8 - MathHelper.sin(f) * this.numberOfBlocks / 8.0F;
         double d2 = pos.getZ() + 8 + MathHelper.cos(f) * this.numberOfBlocks / 8.0F;
@@ -41,13 +41,13 @@ public class WorldGenMinableBase extends WorldGenerator
 
         for (int i = 0; i < this.numberOfBlocks; ++i)
         {
-            float f1 = (float)i / (float)this.numberOfBlocks;
+            float f1 = (float) i / (float) this.numberOfBlocks;
             double d6 = d0 + (d1 - d0) * f1;
             double d7 = d4 + (d5 - d4) * f1;
             double d8 = d2 + (d3 - d2) * f1;
             double d9 = rand.nextDouble() * this.numberOfBlocks / 16.0D;
-            double d10 = (MathHelper.sin((float)Math.PI * f1) + 1.0F) * d9 + 1.0D;
-            double d11 = (MathHelper.sin((float)Math.PI * f1) + 1.0F) * d9 + 1.0D;
+            double d10 = (MathHelper.sin((float) Math.PI * f1) + 1.0F) * d9 + 1.0D;
+            double d11 = (MathHelper.sin((float) Math.PI * f1) + 1.0F) * d9 + 1.0D;
             int j = MathHelper.floor(d6 - d10 / 2.0D);
             int k = MathHelper.floor(d7 - d11 / 2.0D);
             int l = MathHelper.floor(d8 - d10 / 2.0D);

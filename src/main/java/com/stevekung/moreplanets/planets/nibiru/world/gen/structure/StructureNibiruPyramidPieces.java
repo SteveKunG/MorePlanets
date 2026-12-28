@@ -61,7 +61,7 @@ public abstract class StructureNibiruPyramidPieces extends StructureComponent
 
             if (tileentity instanceof TileEntityChestMP)
             {
-                ((TileEntityChestMP)tileentity).setLootTable(loot, randomIn.nextLong());
+                ((TileEntityChestMP) tileentity).setLootTable(loot, randomIn.nextLong());
             }
             return true;
         }
@@ -298,7 +298,7 @@ public abstract class StructureNibiruPyramidPieces extends StructureComponent
 
                 if (world.getTileEntity(blockpos) instanceof TileEntityJuicerEgg)
                 {
-                    ((TileEntityJuicerEgg)world.getTileEntity(blockpos)).setNeedPlayerNearby();
+                    ((TileEntityJuicerEgg) world.getTileEntity(blockpos)).setNeedPlayerNearby();
                 }
             }
 

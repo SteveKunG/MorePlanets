@@ -186,7 +186,7 @@ public abstract class BlockChestMP extends BlockContainerMP
 
             if (tile instanceof TileEntityChestMP)
             {
-                ((TileEntityChestMP)tile).setCustomName(heldStack.getDisplayName());
+                ((TileEntityChestMP) tile).setCustomName(heldStack.getDisplayName());
             }
         }
     }
@@ -242,7 +242,7 @@ public abstract class BlockChestMP extends BlockContainerMP
 
         if (tile instanceof IInventory)
         {
-            InventoryHelper.dropInventoryItems(world, pos, (IInventory)tile);
+            InventoryHelper.dropInventoryItems(world, pos, (IInventory) tile);
             world.updateComparatorOutputLevel(pos, this);
         }
         super.breakBlock(world, pos, state);
@@ -470,5 +470,6 @@ public abstract class BlockChestMP extends BlockContainerMP
     }
 
     protected abstract TileEntityChestMP getChestTile();
+
     protected abstract ILockableContainer getLockableContainer(World world, BlockPos pos, boolean allowBlocking);
 }

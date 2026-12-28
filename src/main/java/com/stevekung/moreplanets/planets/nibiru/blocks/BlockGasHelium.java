@@ -39,7 +39,7 @@ public class BlockGasHelium extends BlockFluidFiniteMP
 
             if (living instanceof EntityPlayer)
             {
-                if (((EntityPlayer)living).capabilities.isFlying)
+                if (((EntityPlayer) living).capabilities.isFlying)
                 {
                     return;
                 }

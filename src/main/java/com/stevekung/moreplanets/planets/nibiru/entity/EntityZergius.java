@@ -58,7 +58,7 @@ public class EntityZergius extends EntityFlying implements IMob, IEntityBreathab
         super.onLivingUpdate();
         this.oFlap = this.wingRotation;
         this.oFlapSpeed = this.destPos;
-        this.destPos = (float)(this.destPos + (this.onGround ? -1 : 4) * 0.3D);
+        this.destPos = (float) (this.destPos + (this.onGround ? -1 : 4) * 0.3D);
         this.destPos = MathHelper.clamp(this.destPos, 0.0F, 1.0F);
 
         if (!this.onGround && this.wingRotDelta < 1.0F)
@@ -66,7 +66,7 @@ public class EntityZergius extends EntityFlying implements IMob, IEntityBreathab
             this.wingRotDelta = 1.0F;
         }
 
-        this.wingRotDelta = (float)(this.wingRotDelta * 0.9D);
+        this.wingRotDelta = (float) (this.wingRotDelta * 0.9D);
 
         if (!this.onGround && this.motionY < 0.0D)
         {
@@ -105,7 +105,7 @@ public class EntityZergius extends EntityFlying implements IMob, IEntityBreathab
     @Override
     public boolean attackEntityAsMob(Entity entity)
     {
-        float f = (float)this.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue();
+        float f = (float) this.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue();
         return entity.attackEntityFrom(DamageSource.causeMobDamage(this), f) && EntityEffectUtils.addInfectedSpore(entity);
     }
 
@@ -212,7 +212,7 @@ public class EntityZergius extends EntityFlying implements IMob, IEntityBreathab
     {
         private final EntityZergius entity = EntityZergius.this;
         private final FlyingMoveTargetPosition targetPos = new FlyingMoveTargetPosition();
-        private int courseChangeCooldown = 0;
+        private int courseChangeCooldown;
 
         public ZergiusMoveHelper()
         {
@@ -244,13 +244,13 @@ public class EntityZergius extends EntityFlying implements IMob, IEntityBreathab
             this.entity.motionX += this.targetPos.aimX * acceleration;
             this.entity.motionY += this.targetPos.aimY * acceleration;
             this.entity.motionZ += this.targetPos.aimZ * acceleration;
-            this.entity.renderYawOffset = this.entity.rotationYaw = -((float)Math.atan2(this.targetPos.distX, this.targetPos.distZ)) * 180.0F / (float)Math.PI;
+            this.entity.renderYawOffset = this.entity.rotationYaw = -((float) Math.atan2(this.targetPos.distX, this.targetPos.distZ)) * 180.0F / (float) Math.PI;
 
             if (this.entity.getRNG().nextInt(2) == 0)
             {
                 float strafeAmount = this.entity.getRNG().nextFloat() * 0.4F - 0.2F;
-                this.entity.motionX += strafeAmount * MathHelper.cos(this.entity.rotationYaw * (float)Math.PI / 180.0F);
-                this.entity.motionZ += strafeAmount * MathHelper.sin(this.entity.rotationYaw * (float)Math.PI / 180.0F);
+                this.entity.motionX += strafeAmount * MathHelper.cos(this.entity.rotationYaw * (float) Math.PI / 180.0F);
+                this.entity.motionZ += strafeAmount * MathHelper.sin(this.entity.rotationYaw * (float) Math.PI / 180.0F);
             }
             double closeEnough = 0.3D;
             if (!this.targetPos.isPathClear(1.0D))
@@ -328,16 +328,16 @@ public class EntityZergius extends EntityFlying implements IMob, IEntityBreathab
 
             switch (facing.getAxis())
             {
-            case X:
-                dirX = rand.nextDouble() * facing.getAxisDirection().getOffset() * maxDistance;
-                break;
-            case Y:
-                dirY = rand.nextDouble() * facing.getAxisDirection().getOffset() * maxDistance;
-                break;
-            case Z:
-            default:
-                dirZ = rand.nextDouble() * facing.getAxisDirection().getOffset() * maxDistance;
-                break;
+                case X:
+                    dirX = rand.nextDouble() * facing.getAxisDirection().getOffset() * maxDistance;
+                    break;
+                case Y:
+                    dirY = rand.nextDouble() * facing.getAxisDirection().getOffset() * maxDistance;
+                    break;
+                case Z:
+                default:
+                    dirZ = rand.nextDouble() * facing.getAxisDirection().getOffset() * maxDistance;
+                    break;
             }
             return this.tryGoing(dirX, dirY, dirZ);
         }
@@ -359,7 +359,7 @@ public class EntityZergius extends EntityFlying implements IMob, IEntityBreathab
     {
         private final EntityZergius entity = EntityZergius.this;
         private final FlyingMoveTargetPosition targetPos = new FlyingMoveTargetPosition();
-        private int attackTick = 0;
+        private int attackTick;
 
         public AIZergiusAttackTarget()
         {

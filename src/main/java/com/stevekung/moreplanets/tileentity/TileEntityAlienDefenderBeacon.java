@@ -8,9 +8,9 @@ import net.minecraft.util.EnumFacing;
 public class TileEntityAlienDefenderBeacon extends TileEntityAdvancedMP
 {
     public int bossCountdown = 1;
-    public boolean prepareBossSpawn = false;
-    public boolean creativeSpawn = false;
-    public int age = 0;
+    public boolean prepareBossSpawn;
+    public boolean creativeSpawn;
+    public int age;
 
     public TileEntityAlienDefenderBeacon()
     {

@@ -40,7 +40,7 @@ public class EntityAIShlimeEatGrass extends EntityAIBase
     public void startExecuting()
     {
         this.eatingGrassTimer = 40;
-        this.world.setEntityState(this.entity, (byte)10);
+        this.world.setEntityState(this.entity, (byte) 10);
         this.entity.getNavigator().clearPath();
     }
 

@@ -35,12 +35,12 @@ public class BlockLogMP extends BlockBaseMP
 
         switch (meta)
         {
-        case 0:
-            state = state.withProperty(BlockStateProperty.AXIS, BlockStateProperty.EnumAxis.X);
-            break;
-        case 2:
-            state = state.withProperty(BlockStateProperty.AXIS, BlockStateProperty.EnumAxis.Z);
-            break;
+            case 0:
+                state = state.withProperty(BlockStateProperty.AXIS, BlockStateProperty.EnumAxis.X);
+                break;
+            case 2:
+                state = state.withProperty(BlockStateProperty.AXIS, BlockStateProperty.EnumAxis.Z);
+                break;
             default:
                 state = state.withProperty(BlockStateProperty.AXIS, BlockStateProperty.EnumAxis.Y);
                 break;

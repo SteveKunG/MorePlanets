@@ -28,7 +28,7 @@ public class RenderInfectedPurloniteBomb extends Render<EntityInfectedPurloniteB
     public void doRender(EntityInfectedPurloniteBomb entity, double x, double y, double z, float entityYaw, float partialTicks)
     {
         GlStateManager.pushMatrix();
-        GlStateManager.translate((float)x, (float)y + 1.5F, (float)z);
+        GlStateManager.translate((float) x, (float) y + 1.5F, (float) z);
         GlStateManager.scale(-1.0F, -1.0F, 1.0F);
         this.bindEntityTexture(entity);
         this.model.render(entity, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0625F);

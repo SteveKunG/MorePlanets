@@ -8,7 +8,10 @@ import java.util.UUID;
 public interface IMorePlanetsBoss extends IBoss, IEntityAdditionalSpawnData
 {
     UUID getBossUUID();
+
     String getBossName();
+
     BossType getBossType();
+
     int getBossTextColor();
 }

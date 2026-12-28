@@ -57,13 +57,13 @@ public class EntityInfectedSnowball extends EntityThrowable
             }
             else if (result.entityHit instanceof EntityLivingBase)
             {
-                ((EntityLivingBase)result.entityHit).addPotionEffect(new PotionEffect(MPPotions.INFECTED_SPORE, 100));
+                ((EntityLivingBase) result.entityHit).addPotionEffect(new PotionEffect(MPPotions.INFECTED_SPORE, 100));
             }
             result.entityHit.attackEntityFrom(DamageSource.causeThrownDamage(this, this.getThrower()), i);
         }
         if (!this.world.isRemote)
         {
-            this.world.setEntityState(this, (byte)3);
+            this.world.setEntityState(this, (byte) 3);
             this.setDead();
         }
     }

@@ -34,14 +34,14 @@ public abstract class WorldGenAbstractMegaJungle extends WorldGenAbstractHugeTre
 
             for (int j = pos.getY() + i - 2 - rand.nextInt(4); j > pos.getY() + i / 2; j -= 2 + rand.nextInt(4))
             {
-                float f = rand.nextFloat() * ((float)Math.PI * 2F);
-                int k = pos.getX() + (int)(0.5F + MathHelper.cos(f) * 4.0F);
-                int l = pos.getZ() + (int)(0.5F + MathHelper.sin(f) * 4.0F);
+                float f = rand.nextFloat() * ((float) Math.PI * 2F);
+                int k = pos.getX() + (int) (0.5F + MathHelper.cos(f) * 4.0F);
+                int l = pos.getZ() + (int) (0.5F + MathHelper.sin(f) * 4.0F);
 
                 for (int i1 = 0; i1 < 5; ++i1)
                 {
-                    k = pos.getX() + (int)(1.5F + MathHelper.cos(f) * i1);
-                    l = pos.getZ() + (int)(1.5F + MathHelper.sin(f) * i1);
+                    k = pos.getX() + (int) (1.5F + MathHelper.cos(f) * i1);
+                    l = pos.getZ() + (int) (1.5F + MathHelper.sin(f) * i1);
                     this.setBlockAndNotifyAdequately(world, new BlockPos(k, j - 3 + i1 / 2, l), this.log);
                 }
 
@@ -58,7 +58,7 @@ public abstract class WorldGenAbstractMegaJungle extends WorldGenAbstractHugeTre
             {
                 BlockPos blockpos = pos.up(i2);
 
-                if (this.isAirLeaves(world,blockpos))
+                if (this.isAirLeaves(world, blockpos))
                 {
                     this.setBlockAndNotifyAdequately(world, blockpos, this.log);
 
@@ -73,7 +73,7 @@ public abstract class WorldGenAbstractMegaJungle extends WorldGenAbstractHugeTre
                 {
                     BlockPos blockpos1 = blockpos.east();
 
-                    if (this.isAirLeaves(world,blockpos1))
+                    if (this.isAirLeaves(world, blockpos1))
                     {
                         this.setBlockAndNotifyAdequately(world, blockpos1, this.log);
 
@@ -86,7 +86,7 @@ public abstract class WorldGenAbstractMegaJungle extends WorldGenAbstractHugeTre
 
                     BlockPos blockpos2 = blockpos.south().east();
 
-                    if (this.isAirLeaves(world,blockpos2))
+                    if (this.isAirLeaves(world, blockpos2))
                     {
                         this.setBlockAndNotifyAdequately(world, blockpos2, this.log);
 
@@ -99,7 +99,7 @@ public abstract class WorldGenAbstractMegaJungle extends WorldGenAbstractHugeTre
 
                     BlockPos blockpos3 = blockpos.south();
 
-                    if (this.isAirLeaves(world,blockpos3))
+                    if (this.isAirLeaves(world, blockpos3))
                     {
                         this.setBlockAndNotifyAdequately(world, blockpos3, this.log);
 

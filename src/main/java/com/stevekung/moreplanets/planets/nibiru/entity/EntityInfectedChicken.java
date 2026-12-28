@@ -86,7 +86,7 @@ public class EntityInfectedChicken extends EntityChicken implements ISpaceMob, I
     {
         if (this.getGrowingAge() >= 0)
         {
-            boolean flag = entity.attackEntityFrom(DamageSource.causeMobDamage(this), (int)this.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue());
+            boolean flag = entity.attackEntityFrom(DamageSource.causeMobDamage(this), (int) this.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue());
 
             if (flag)
             {

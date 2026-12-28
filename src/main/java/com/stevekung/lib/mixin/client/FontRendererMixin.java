@@ -72,18 +72,18 @@ abstract class FontRendererMixin
 
             switch (this.state)
             {
-            case 0:
-                this.redN = value;
-                break;
-            case 1:
-                this.greenN = value;
-                break;
-            case 2:
-                this.blueN = value;
-                break;
-            default:
-                this.setColor(1.0F, 1.0F, 1.0F, this.alpha);
-                return 0f;
+                case 0:
+                    this.redN = value;
+                    break;
+                case 1:
+                    this.greenN = value;
+                    break;
+                case 2:
+                    this.blueN = value;
+                    break;
+                default:
+                    this.setColor(1.0F, 1.0F, 1.0F, this.alpha);
+                    return 0f;
             }
 
             this.state = ++this.state % 3;
@@ -117,18 +117,18 @@ abstract class FontRendererMixin
 
             switch (this.state)
             {
-            case 0:
-                this.redN = value;
-                break;
-            case 1:
-                this.greenN = value;
-                break;
-            case 2:
-                this.blueN = value;
-                break;
-            default:
-                this.setColor(1.0F, 1.0F, 1.0F, this.alpha);
-                return 0f;
+                case 0:
+                    this.redN = value;
+                    break;
+                case 1:
+                    this.greenN = value;
+                    break;
+                case 2:
+                    this.blueN = value;
+                    break;
+                default:
+                    this.setColor(1.0F, 1.0F, 1.0F, this.alpha);
+                    return 0f;
             }
 
             this.state = ++this.state % 3;

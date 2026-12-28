@@ -207,7 +207,7 @@ public abstract class EntityFireballMP extends Entity
 
                 if (source.getTrueSource() instanceof EntityLivingBase)
                 {
-                    this.shootingEntity = (EntityLivingBase)source.getTrueSource();
+                    this.shootingEntity = (EntityLivingBase) source.getTrueSource();
                 }
                 return true;
             }

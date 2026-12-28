@@ -70,7 +70,7 @@ public class ModelTerrastoneGolem extends ModelBase
     @Override
     public void setLivingAnimations(EntityLivingBase entity, float limbSwing, float limbSwingAmount, float partialTicks)
     {
-        EntityTerrastoneGolem golem = (EntityTerrastoneGolem)entity;
+        EntityTerrastoneGolem golem = (EntityTerrastoneGolem) entity;
         int i = golem.getAttackTimer();
 
         if (i > 0)

@@ -140,7 +140,9 @@ public class BlockFallenKoentusMeteor extends BlockFallingMP
                 world.setBlockToAir(pos);
                 BlockPos blockpos;
 
-                for (blockpos = pos.down(); (world.isAirBlock(blockpos) || BlockFalling.canFallThrough(world.getBlockState(blockpos))) && blockpos.getY() > 0; blockpos = blockpos.down()) {}
+                for (blockpos = pos.down(); (world.isAirBlock(blockpos) || BlockFalling.canFallThrough(world.getBlockState(blockpos))) && blockpos.getY() > 0; blockpos = blockpos.down())
+                {
+                }
 
                 if (blockpos.getY() > 0)
                 {

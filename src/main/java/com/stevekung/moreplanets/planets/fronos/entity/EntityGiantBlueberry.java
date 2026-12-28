@@ -130,7 +130,7 @@ public class EntityGiantBlueberry extends EntityFronosPet
         }
         else
         {
-            EntityGiantBlueberry pet = (EntityGiantBlueberry)otherAnimal;
+            EntityGiantBlueberry pet = (EntityGiantBlueberry) otherAnimal;
             return pet.isTamed() && !pet.isSitting() && this.isInLove() && pet.isInLove();
         }
     }

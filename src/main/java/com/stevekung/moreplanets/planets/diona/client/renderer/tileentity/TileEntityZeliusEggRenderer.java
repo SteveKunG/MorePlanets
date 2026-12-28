@@ -27,7 +27,7 @@ public class TileEntityZeliusEggRenderer extends TileEntitySpecialRenderer<TileE
         float lightMapSaveY = OpenGlHelper.lastBrightnessY;
         GlStateManager.pushMatrix();
         GlStateManager.enableRescaleNormal();
-        GlStateManager.translate((float)x + 0.5F, (float)y + 1.5F, (float)z + 0.5F);
+        GlStateManager.translate((float) x + 0.5F, (float) y + 1.5F, (float) z + 0.5F);
         GlStateManager.scale(-1.0F, -1.0F, 1.0F);
         this.bindTexture(TileEntityZeliusEggRenderer.TEXTURE);
         this.model.renderAll();

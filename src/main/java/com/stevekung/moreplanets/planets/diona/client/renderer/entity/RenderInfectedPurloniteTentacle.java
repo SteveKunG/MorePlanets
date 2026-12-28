@@ -36,7 +36,7 @@ public class RenderInfectedPurloniteTentacle extends Render<EntityInfectedPurlon
     {
         float f2 = entity.innerRotation + partialTicks;
         GlStateManager.pushMatrix();
-        GlStateManager.translate((float)x, (float)y + 1.5F, (float)z);
+        GlStateManager.translate((float) x, (float) y + 1.5F, (float) z);
         GlStateManager.scale(-1.0F, -1.0F, 1.0F);
         float f3 = MathHelper.sin(f2 * 0.2F) / 2.0F + 0.5F;
         f3 += f3 * f3;

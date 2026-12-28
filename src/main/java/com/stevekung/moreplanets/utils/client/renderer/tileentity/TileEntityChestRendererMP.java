@@ -48,7 +48,7 @@ public class TileEntityChestRendererMP extends TileEntitySpecialRenderer<TileEnt
 
             if (block instanceof BlockChestMP && meta == 0)
             {
-                ((BlockChestMP)block).checkForSurroundingChests(tile.getWorld(), tile.getPos(), tile.getWorld().getBlockState(tile.getPos()));
+                ((BlockChestMP) block).checkForSurroundingChests(tile.getWorld(), tile.getPos(), tile.getWorld().getBlockState(tile.getPos()));
                 meta = tile.getBlockMetadata();
             }
             tile.checkForAdjacentChests();
@@ -119,7 +119,7 @@ public class TileEntityChestRendererMP extends TileEntitySpecialRenderer<TileEnt
                 GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
             }
 
-            GlStateManager.translate((float)x, (float)y + 1.0F, (float)z + 1.0F);
+            GlStateManager.translate((float) x, (float) y + 1.0F, (float) z + 1.0F);
             GlStateManager.scale(1.0F, -1.0F, -1.0F);
             GlStateManager.translate(0.5F, 0.5F, 0.5F);
             short short1 = 0;
@@ -177,7 +177,7 @@ public class TileEntityChestRendererMP extends TileEntitySpecialRenderer<TileEnt
 
             f1 = 1.0F - f1;
             f1 = 1.0F - f1 * f1 * f1;
-            modelchest.chestLid.rotateAngleX = -(f1 * (float)Math.PI / 2.0F);
+            modelchest.chestLid.rotateAngleX = -(f1 * (float) Math.PI / 2.0F);
             modelchest.renderAll();
             GlStateManager.disableRescaleNormal();
             GlStateManager.popMatrix();

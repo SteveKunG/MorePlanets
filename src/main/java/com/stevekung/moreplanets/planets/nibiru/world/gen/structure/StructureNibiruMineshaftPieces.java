@@ -96,48 +96,48 @@ public class StructureNibiruMineshaftPieces
             {
                 switch (enumfacing)
                 {
-                case SOUTH:
-                    if (j <= 1)
-                    {
-                        this.generateAndAddPiece(component, list, rand, this.boundingBox.minX, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.maxZ + 1, enumfacing, i);
-                    }
-                    else if (j == 2)
-                    {
-                        this.generateAndAddPiece(component, list, rand, this.boundingBox.minX - 1, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.maxZ - 3, EnumFacing.WEST, i);
-                    }
-                    else
-                    {
-                        this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.maxZ - 3, EnumFacing.EAST, i);
-                    }
-                    break;
-                case WEST:
-                    if (j <= 1)
-                    {
-                        this.generateAndAddPiece(component, list, rand, this.boundingBox.minX - 1, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.minZ, enumfacing, i);
-                    }
-                    else if (j == 2)
-                    {
-                        this.generateAndAddPiece(component, list, rand, this.boundingBox.minX, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.minZ - 1, EnumFacing.NORTH, i);
-                    }
-                    else
-                    {
-                        this.generateAndAddPiece(component, list, rand, this.boundingBox.minX, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.maxZ + 1, EnumFacing.SOUTH, i);
-                    }
-                    break;
-                case EAST:
-                    if (j <= 1)
-                    {
-                        this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.minZ, enumfacing, i);
-                    }
-                    else if (j == 2)
-                    {
-                        this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX - 3, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.minZ - 1, EnumFacing.NORTH, i);
-                    }
-                    else
-                    {
-                        this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX - 3, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.maxZ + 1, EnumFacing.SOUTH, i);
-                    }
-                    break;
+                    case SOUTH:
+                        if (j <= 1)
+                        {
+                            this.generateAndAddPiece(component, list, rand, this.boundingBox.minX, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.maxZ + 1, enumfacing, i);
+                        }
+                        else if (j == 2)
+                        {
+                            this.generateAndAddPiece(component, list, rand, this.boundingBox.minX - 1, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.maxZ - 3, EnumFacing.WEST, i);
+                        }
+                        else
+                        {
+                            this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.maxZ - 3, EnumFacing.EAST, i);
+                        }
+                        break;
+                    case WEST:
+                        if (j <= 1)
+                        {
+                            this.generateAndAddPiece(component, list, rand, this.boundingBox.minX - 1, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.minZ, enumfacing, i);
+                        }
+                        else if (j == 2)
+                        {
+                            this.generateAndAddPiece(component, list, rand, this.boundingBox.minX, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.minZ - 1, EnumFacing.NORTH, i);
+                        }
+                        else
+                        {
+                            this.generateAndAddPiece(component, list, rand, this.boundingBox.minX, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.maxZ + 1, EnumFacing.SOUTH, i);
+                        }
+                        break;
+                    case EAST:
+                        if (j <= 1)
+                        {
+                            this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.minZ, enumfacing, i);
+                        }
+                        else if (j == 2)
+                        {
+                            this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX - 3, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.minZ - 1, EnumFacing.NORTH, i);
+                        }
+                        else
+                        {
+                            this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX - 3, this.boundingBox.minY - 1 + rand.nextInt(3), this.boundingBox.maxZ + 1, EnumFacing.SOUTH, i);
+                        }
+                        break;
                     default:
                         if (j <= 1)
                         {
@@ -266,7 +266,7 @@ public class StructureNibiruMineshaftPieces
 
                             if (tileentity instanceof TileEntityMobSpawner)
                             {
-                                ((TileEntityMobSpawner)tileentity).getSpawnerBaseLogic().setEntityId(EntityList.getKey(EntityInfectedCaveSpider.class));
+                                ((TileEntityMobSpawner) tileentity).getSpawnerBaseLogic().setEntityId(EntityList.getKey(EntityInfectedCaveSpider.class));
                             }
                         }
                     }
@@ -373,21 +373,21 @@ public class StructureNibiruMineshaftPieces
 
             switch (this.corridorDirection)
             {
-            case SOUTH:
-                this.generateAndAddPiece(component, list, rand, this.boundingBox.minX + 1, this.boundingBox.minY, this.boundingBox.maxZ + 1, EnumFacing.SOUTH, i);
-                this.generateAndAddPiece(component, list, rand, this.boundingBox.minX - 1, this.boundingBox.minY, this.boundingBox.minZ + 1, EnumFacing.WEST, i);
-                this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY, this.boundingBox.minZ + 1, EnumFacing.EAST, i);
-                break;
-            case WEST:
-                this.generateAndAddPiece(component, list, rand, this.boundingBox.minX + 1, this.boundingBox.minY, this.boundingBox.minZ - 1, EnumFacing.NORTH, i);
-                this.generateAndAddPiece(component, list, rand, this.boundingBox.minX + 1, this.boundingBox.minY, this.boundingBox.maxZ + 1, EnumFacing.SOUTH, i);
-                this.generateAndAddPiece(component, list, rand, this.boundingBox.minX - 1, this.boundingBox.minY, this.boundingBox.minZ + 1, EnumFacing.WEST, i);
-                break;
-            case EAST:
-                this.generateAndAddPiece(component, list, rand, this.boundingBox.minX + 1, this.boundingBox.minY, this.boundingBox.minZ - 1, EnumFacing.NORTH, i);
-                this.generateAndAddPiece(component, list, rand, this.boundingBox.minX + 1, this.boundingBox.minY, this.boundingBox.maxZ + 1, EnumFacing.SOUTH, i);
-                this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY, this.boundingBox.minZ + 1, EnumFacing.EAST, i);
-            break;
+                case SOUTH:
+                    this.generateAndAddPiece(component, list, rand, this.boundingBox.minX + 1, this.boundingBox.minY, this.boundingBox.maxZ + 1, EnumFacing.SOUTH, i);
+                    this.generateAndAddPiece(component, list, rand, this.boundingBox.minX - 1, this.boundingBox.minY, this.boundingBox.minZ + 1, EnumFacing.WEST, i);
+                    this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY, this.boundingBox.minZ + 1, EnumFacing.EAST, i);
+                    break;
+                case WEST:
+                    this.generateAndAddPiece(component, list, rand, this.boundingBox.minX + 1, this.boundingBox.minY, this.boundingBox.minZ - 1, EnumFacing.NORTH, i);
+                    this.generateAndAddPiece(component, list, rand, this.boundingBox.minX + 1, this.boundingBox.minY, this.boundingBox.maxZ + 1, EnumFacing.SOUTH, i);
+                    this.generateAndAddPiece(component, list, rand, this.boundingBox.minX - 1, this.boundingBox.minY, this.boundingBox.minZ + 1, EnumFacing.WEST, i);
+                    break;
+                case EAST:
+                    this.generateAndAddPiece(component, list, rand, this.boundingBox.minX + 1, this.boundingBox.minY, this.boundingBox.minZ - 1, EnumFacing.NORTH, i);
+                    this.generateAndAddPiece(component, list, rand, this.boundingBox.minX + 1, this.boundingBox.minY, this.boundingBox.maxZ + 1, EnumFacing.SOUTH, i);
+                    this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY, this.boundingBox.minZ + 1, EnumFacing.EAST, i);
+                    break;
                 default:
                     this.generateAndAddPiece(component, list, rand, this.boundingBox.minX + 1, this.boundingBox.minY, this.boundingBox.minZ - 1, EnumFacing.NORTH, i);
                     this.generateAndAddPiece(component, list, rand, this.boundingBox.minX - 1, this.boundingBox.minY, this.boundingBox.minZ + 1, EnumFacing.WEST, i);
@@ -498,7 +498,7 @@ public class StructureNibiruMineshaftPieces
         {
             for (int i = xMin; i <= x; ++i)
             {
-                if (this.getBlockStateFromPos(world, i,y + 1, z, box).getMaterial() == Material.AIR)
+                if (this.getBlockStateFromPos(world, i, y + 1, z, box).getMaterial() == Material.AIR)
                 {
                     return false;
                 }
@@ -574,18 +574,18 @@ public class StructureNibiruMineshaftPieces
 
                 switch (facing)
                 {
-                case SOUTH:
-                    box.maxX = x + 2;
-                    box.maxZ = z + j - 1;
-                    break;
-                case WEST:
-                    box.minX = x - (j - 1);
-                    box.maxZ = z + 2;
-                    break;
-                case EAST:
-                    box.maxX = x + j - 1;
-                    box.maxZ = z + 2;
-                    break;
+                    case SOUTH:
+                        box.maxX = x + 2;
+                        box.maxZ = z + j - 1;
+                        break;
+                    case WEST:
+                        box.minX = x - (j - 1);
+                        box.maxZ = z + 2;
+                        break;
+                    case EAST:
+                        box.maxX = x + j - 1;
+                        box.maxZ = z + 2;
+                        break;
                     default:
                         box.maxX = x + 2;
                         box.minZ = z - (j - 1);
@@ -611,21 +611,21 @@ public class StructureNibiruMineshaftPieces
 
             switch (facing)
             {
-            case SOUTH:
-                box.minX = x - 1;
-                box.maxX = x + 3;
-                box.maxZ = z + 3 + 1;
-                break;
-            case WEST:
-                box.minX = x - 4;
-                box.minZ = z - 1;
-                box.maxZ = z + 3;
-                break;
-            case EAST:
-                box.maxX = x + 3 + 1;
-                box.minZ = z - 1;
-                box.maxZ = z + 3;
-                break;
+                case SOUTH:
+                    box.minX = x - 1;
+                    box.maxX = x + 3;
+                    box.maxZ = z + 3 + 1;
+                    break;
+                case WEST:
+                    box.minX = x - 4;
+                    box.minZ = z - 1;
+                    box.maxZ = z + 3;
+                    break;
+                case EAST:
+                    box.maxX = x + 3 + 1;
+                    box.minZ = z - 1;
+                    box.maxZ = z + 3;
+                    break;
                 default:
                     box.minX = x - 1;
                     box.maxX = x + 3;
@@ -641,18 +641,18 @@ public class StructureNibiruMineshaftPieces
 
             switch (facing)
             {
-            case SOUTH:
-                box.maxX = x + 2;
-                box.maxZ = z + 8;
-                break;
-            case WEST:
-                box.minX = x - 8;
-                box.maxZ = z + 2;
-                break;
-            case EAST:
-                box.maxX = x + 8;
-                box.maxZ = z + 2;
-                break;
+                case SOUTH:
+                    box.maxX = x + 2;
+                    box.maxZ = z + 8;
+                    break;
+                case WEST:
+                    box.minX = x - 8;
+                    box.maxZ = z + 2;
+                    break;
+                case EAST:
+                    box.maxX = x + 8;
+                    box.maxZ = z + 2;
+                    break;
                 default:
                     box.maxX = x + 2;
                     box.minZ = z - 8;
@@ -835,15 +835,15 @@ public class StructureNibiruMineshaftPieces
             {
                 switch (enumfacing)
                 {
-                case SOUTH:
-                    this.generateAndAddPiece(component, list, rand, this.boundingBox.minX, this.boundingBox.minY, this.boundingBox.maxZ + 1, EnumFacing.SOUTH, i);
-                    break;
-                case WEST:
-                    this.generateAndAddPiece(component, list, rand, this.boundingBox.minX - 1, this.boundingBox.minY, this.boundingBox.minZ, EnumFacing.WEST, i);
-                    break;
-                case EAST:
-                    this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY, this.boundingBox.minZ, EnumFacing.EAST, i);
-                    break;
+                    case SOUTH:
+                        this.generateAndAddPiece(component, list, rand, this.boundingBox.minX, this.boundingBox.minY, this.boundingBox.maxZ + 1, EnumFacing.SOUTH, i);
+                        break;
+                    case WEST:
+                        this.generateAndAddPiece(component, list, rand, this.boundingBox.minX - 1, this.boundingBox.minY, this.boundingBox.minZ, EnumFacing.WEST, i);
+                        break;
+                    case EAST:
+                        this.generateAndAddPiece(component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY, this.boundingBox.minZ, EnumFacing.EAST, i);
+                        break;
                     default:
                         this.generateAndAddPiece(component, list, rand, this.boundingBox.minX, this.boundingBox.minY, this.boundingBox.minZ - 1, EnumFacing.NORTH, i);
                         break;

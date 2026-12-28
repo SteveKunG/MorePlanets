@@ -22,7 +22,7 @@ public class CloudRendererNibiru extends IRenderHandler
     {
         int cloudTickCounter = ClientEventHandler.ticksPaused;
         GlStateManager.disableCull();
-        float f1 = (float)(mc.getRenderViewEntity().lastTickPosY + (mc.getRenderViewEntity().posY - mc.getRenderViewEntity().lastTickPosY) * partialTicks);
+        float f1 = (float) (mc.getRenderViewEntity().lastTickPosY + (mc.getRenderViewEntity().posY - mc.getRenderViewEntity().lastTickPosY) * partialTicks);
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder worldrenderer = tessellator.getBuffer();
         float f2 = 12.0F;
@@ -90,8 +90,8 @@ public class CloudRendererNibiru extends IRenderHandler
                 f10 = 0.00390625F;
                 f8 = MathHelper.floor(d1) * f10;
                 f9 = MathHelper.floor(d2) * f10;
-                float f11 = (float)(d1 - MathHelper.floor(d1));
-                float f12 = (float)(d2 - MathHelper.floor(d2));
+                float f11 = (float) (d1 - MathHelper.floor(d1));
+                float f12 = (float) (d2 - MathHelper.floor(d2));
 
                 for (int l = -b1 + 1; l <= b1; ++l)
                 {

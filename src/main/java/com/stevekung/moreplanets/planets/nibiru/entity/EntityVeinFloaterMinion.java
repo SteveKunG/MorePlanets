@@ -70,7 +70,7 @@ public class EntityVeinFloaterMinion extends EntityMob implements IEntityBreatha
         if (this.heightOffsetUpdateTime <= 0)
         {
             this.heightOffsetUpdateTime = 75;
-            this.heightOffset = 0.5F + (float)this.rand.nextGaussian() * 2.5F;
+            this.heightOffset = 0.5F + (float) this.rand.nextGaussian() * 2.5F;
         }
 
         EntityLivingBase entitylivingbase = this.getAttackTarget();
@@ -110,7 +110,7 @@ public class EntityVeinFloaterMinion extends EntityMob implements IEntityBreatha
                 {
                     if (entity != this)
                     {
-                        this.setRevengeTarget((EntityLivingBase)entity);
+                        this.setRevengeTarget((EntityLivingBase) entity);
                     }
                 }
                 return true;

@@ -150,17 +150,17 @@ public abstract class BlockFarmlandMP extends BlockBaseMP
     {
         switch (facing)
         {
-        case UP:
-            return true;
-        case NORTH:
-        case SOUTH:
-        case WEST:
-        case EAST:
-            IBlockState blockState = world.getBlockState(pos.offset(facing));
-            Block block = blockState.getBlock();
-            return !blockState.isOpaqueCube() && block != this;
-        default:
-            return super.shouldSideBeRendered(state, world, pos, facing);
+            case UP:
+                return true;
+            case NORTH:
+            case SOUTH:
+            case WEST:
+            case EAST:
+                IBlockState blockState = world.getBlockState(pos.offset(facing));
+                Block block = blockState.getBlock();
+                return !blockState.isOpaqueCube() && block != this;
+            default:
+                return super.shouldSideBeRendered(state, world, pos, facing);
         }
     }
 

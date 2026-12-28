@@ -57,7 +57,7 @@ public class EntityPurifiedSnowball extends EntityThrowable
         }
         if (!this.world.isRemote)
         {
-            this.world.setEntityState(this, (byte)3);
+            this.world.setEntityState(this, (byte) 3);
             this.setDead();
         }
     }

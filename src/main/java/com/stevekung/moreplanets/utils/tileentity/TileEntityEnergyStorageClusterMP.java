@@ -20,7 +20,7 @@ public abstract class TileEntityEnergyStorageClusterMP extends TileBaseUniversal
 {
     public int scaledEnergyLevel;
     public int lastScaledEnergyLevel;
-    private float lastEnergy = 0;
+    private float lastEnergy;
     private MachineSidePack[] machineSides;
     public final String containerName;
 
@@ -192,17 +192,17 @@ public abstract class TileEntityEnergyStorageClusterMP extends TileBaseUniversal
     {
         switch (this.getSide(MachineSide.ELECTRIC_IN))
         {
-        case LEFT:
-            return this.byIndex().rotateY();
-        case REAR:
-            return this.byIndex().getOpposite();
-        case TOP:
-            return EnumFacing.UP;
-        case BOTTOM:
-            return EnumFacing.DOWN;
-        case RIGHT:
-        default:
-            return this.byIndex().rotateYCCW();
+            case LEFT:
+                return this.byIndex().rotateY();
+            case REAR:
+                return this.byIndex().getOpposite();
+            case TOP:
+                return EnumFacing.UP;
+            case BOTTOM:
+                return EnumFacing.DOWN;
+            case RIGHT:
+            default:
+                return this.byIndex().rotateYCCW();
         }
     }
 
@@ -211,17 +211,17 @@ public abstract class TileEntityEnergyStorageClusterMP extends TileBaseUniversal
     {
         switch (this.getSide(MachineSide.ELECTRIC_OUT))
         {
-        case RIGHT:
-            return this.byIndex().rotateYCCW();
-        case REAR:
-            return this.byIndex().getOpposite();
-        case TOP:
-            return EnumFacing.UP;
-        case BOTTOM:
-            return EnumFacing.DOWN;
-        case LEFT:
-        default:
-            return this.byIndex().rotateY();
+            case RIGHT:
+                return this.byIndex().rotateYCCW();
+            case REAR:
+                return this.byIndex().getOpposite();
+            case TOP:
+                return EnumFacing.UP;
+            case BOTTOM:
+                return EnumFacing.DOWN;
+            case LEFT:
+            default:
+                return this.byIndex().rotateY();
         }
     }
 

@@ -28,8 +28,8 @@ public class ParticleDarkPortal extends Particle
         this.particleRed = 0.1F;
         this.particleGreen = 0.1F;
         this.particleBlue = 0.1F;
-        this.particleMaxAge = (int)(Math.random() * 10.0D) + 40;
-        this.setParticleTextureIndex((int)(Math.random() * 8.0D));
+        this.particleMaxAge = (int) (Math.random() * 10.0D) + 40;
+        this.setParticleTextureIndex((int) (Math.random() * 8.0D));
     }
 
     @Override
@@ -55,12 +55,12 @@ public class ParticleDarkPortal extends Particle
     public int getBrightnessForRender(float partialTicks)
     {
         int i = super.getBrightnessForRender(partialTicks);
-        float f = (float)this.particleAge / (float)this.particleMaxAge;
+        float f = (float) this.particleAge / (float) this.particleMaxAge;
         f = f * f;
         f = f * f;
         int j = i & 255;
         int k = i >> 16 & 255;
-        k = k + (int)(f * 15.0F * 16.0F);
+        k = k + (int) (f * 15.0F * 16.0F);
 
         if (k > 240)
         {
@@ -75,7 +75,7 @@ public class ParticleDarkPortal extends Particle
         this.prevPosX = this.posX;
         this.prevPosY = this.posY;
         this.prevPosZ = this.posZ;
-        float f = (float)this.particleAge / (float)this.particleMaxAge;
+        float f = (float) this.particleAge / (float) this.particleMaxAge;
         float f1 = -f + f * f * 2.0F;
         float f2 = 1.0F - f1;
         this.posX = this.portalPosX + this.motionX * f2;

@@ -79,136 +79,136 @@ public class EntityNibiruVillager extends EntityAgeable implements INpc, IMercha
     private final InventoryBasic villagerInventory;
 
     private static final EntityVillager.ITradeList[][][][] DEFAULT_TRADE_LIST_MAP =
-        {
-                // profession infected farmer
-                {
-                    // farmer
+            {
+                    // profession infected farmer
                     {
-                        {
-                            new EntityVillager.EmeraldForItems(MPItems.INFECTED_WHEAT, new EntityVillager.PriceInfo(18, 22)),
-                            new EntityVillager.ListItemForEmeralds(Items.BREAD, new EntityVillager.PriceInfo(-4, -2))
-                        },
-                        {
-                            new EntityVillager.EmeraldForItems(Item.getItemFromBlock(MPBlocks.INFECTED_MELON), new EntityVillager.PriceInfo(7, 12)),
-                            new EntityVillager.ListItemForEmeralds(MPItems.INFECTED_APPLE, new EntityVillager.PriceInfo(-7, -5))
-                        },
-                        {
-                            new EntityVillager.ListItemForEmeralds(MPItems.INFECTED_GOLDEN_APPLE, new EntityVillager.PriceInfo(-10, -6)),
-                            new EntityVillager.ListItemForEmeralds(MPItems.ENCHANTED_INFECTED_GOLDEN_APPLE, new EntityVillager.PriceInfo(16, 24))
-                        }
-                    }
-                },
-                // profession infected librarian
-                {
-                    // librarian
+                            // farmer
+                            {
+                                    {
+                                            new EntityVillager.EmeraldForItems(MPItems.INFECTED_WHEAT, new EntityVillager.PriceInfo(18, 22)),
+                                            new EntityVillager.ListItemForEmeralds(Items.BREAD, new EntityVillager.PriceInfo(-4, -2))
+                                    },
+                                    {
+                                            new EntityVillager.EmeraldForItems(Item.getItemFromBlock(MPBlocks.INFECTED_MELON), new EntityVillager.PriceInfo(7, 12)),
+                                            new EntityVillager.ListItemForEmeralds(MPItems.INFECTED_APPLE, new EntityVillager.PriceInfo(-7, -5))
+                                    },
+                                    {
+                                            new EntityVillager.ListItemForEmeralds(MPItems.INFECTED_GOLDEN_APPLE, new EntityVillager.PriceInfo(-10, -6)),
+                                            new EntityVillager.ListItemForEmeralds(MPItems.ENCHANTED_INFECTED_GOLDEN_APPLE, new EntityVillager.PriceInfo(16, 24))
+                                    }
+                            }
+                    },
+                    // profession infected librarian
                     {
-                        {
-                            new EntityVillager.EmeraldForItems(Items.PAPER, new EntityVillager.PriceInfo(24, 36)), new EntityVillager.ListEnchantedBookForEmeralds()
-                        },
-                        {
-                            new EntityVillager.EmeraldForItems(Items.BOOK, new EntityVillager.PriceInfo(8, 10)),
-                            new EntityVillager.ListItemForEmeralds(Items.COMPASS, new EntityVillager.PriceInfo(10, 12)),
-                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(MPBlocks.INFECTED_OAK_BOOKSHELF), new EntityVillager.PriceInfo(3, 4)),
-                        },
-                        {
-                            new EntityVillager.EmeraldForItems(Items.WRITTEN_BOOK, new EntityVillager.PriceInfo(2, 2)),
-                            new EntityVillager.ListItemForEmeralds(Items.CLOCK, new EntityVillager.PriceInfo(10, 12)),
-                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(Blocks.GLASS), new EntityVillager.PriceInfo(-5, -3))
-                        },
-                        {
-                            new EntityVillager.ListEnchantedBookForEmeralds()
-                        },
-                        {
-                            new EntityVillager.ListEnchantedBookForEmeralds()
-                        },
-                        {
-                            new EntityVillager.ListEnchantedBookForEmeralds()
-                        }
-                    }
-                },
-                // profession infected medic
-                {
+                            // librarian
+                            {
+                                    {
+                                            new EntityVillager.EmeraldForItems(Items.PAPER, new EntityVillager.PriceInfo(24, 36)), new EntityVillager.ListEnchantedBookForEmeralds()
+                                    },
+                                    {
+                                            new EntityVillager.EmeraldForItems(Items.BOOK, new EntityVillager.PriceInfo(8, 10)),
+                                            new EntityVillager.ListItemForEmeralds(Items.COMPASS, new EntityVillager.PriceInfo(10, 12)),
+                                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(MPBlocks.INFECTED_OAK_BOOKSHELF), new EntityVillager.PriceInfo(3, 4)),
+                                    },
+                                    {
+                                            new EntityVillager.EmeraldForItems(Items.WRITTEN_BOOK, new EntityVillager.PriceInfo(2, 2)),
+                                            new EntityVillager.ListItemForEmeralds(Items.CLOCK, new EntityVillager.PriceInfo(10, 12)),
+                                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(Blocks.GLASS), new EntityVillager.PriceInfo(-5, -3))
+                                    },
+                                    {
+                                            new EntityVillager.ListEnchantedBookForEmeralds()
+                                    },
+                                    {
+                                            new EntityVillager.ListEnchantedBookForEmeralds()
+                                    },
+                                    {
+                                            new EntityVillager.ListEnchantedBookForEmeralds()
+                                    }
+                            }
+                    },
+                    // profession infected medic
                     {
-                        {
-                            new EntityVillager.EmeraldForItems(Items.IRON_INGOT, new EntityVillager.PriceInfo(12, 24)),
-                            new EmeraldForItemStack(new ItemStack(GCItems.basicItem, 1, 4), new EntityVillager.PriceInfo(8, 10)),
-                            new EntityVillager.EmeraldForItems(MPItems.EMPTY_CAPSULE, new EntityVillager.PriceInfo(4, 8))
-                        },
-                        {
-                            new EntityVillager.ListItemForEmeralds(MPItems.CHEESE_SPORE_BERRY, new EntityVillager.PriceInfo(-5, -2)),
-                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(MPBlocks.CHEESE_SPORE_FLOWER), new EntityVillager.PriceInfo(-4, -2)),
-                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(MPBlocks.PURE_HERB), new EntityVillager.PriceInfo(-3, -1)),
-                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(MPBlocks.TERRAPUFF_HERB), new EntityVillager.PriceInfo(3, 6))
-                        },
-                        {
-                            new EntityVillager.ListItemForEmeralds(MPItems.INFECTED_SPORE_PROTECTION_CAPSULE, new EntityVillager.PriceInfo(-5, -3)),
-                        }
-                    }
-                },
-                // profession green vein farmer
-                {
-                    // farmer
+                            {
+                                    {
+                                            new EntityVillager.EmeraldForItems(Items.IRON_INGOT, new EntityVillager.PriceInfo(12, 24)),
+                                            new EmeraldForItemStack(new ItemStack(GCItems.basicItem, 1, 4), new EntityVillager.PriceInfo(8, 10)),
+                                            new EntityVillager.EmeraldForItems(MPItems.EMPTY_CAPSULE, new EntityVillager.PriceInfo(4, 8))
+                                    },
+                                    {
+                                            new EntityVillager.ListItemForEmeralds(MPItems.CHEESE_SPORE_BERRY, new EntityVillager.PriceInfo(-5, -2)),
+                                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(MPBlocks.CHEESE_SPORE_FLOWER), new EntityVillager.PriceInfo(-4, -2)),
+                                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(MPBlocks.PURE_HERB), new EntityVillager.PriceInfo(-3, -1)),
+                                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(MPBlocks.TERRAPUFF_HERB), new EntityVillager.PriceInfo(3, 6))
+                                    },
+                                    {
+                                            new EntityVillager.ListItemForEmeralds(MPItems.INFECTED_SPORE_PROTECTION_CAPSULE, new EntityVillager.PriceInfo(-5, -3)),
+                                    }
+                            }
+                    },
+                    // profession green vein farmer
                     {
-                        {
-                            new EntityVillager.EmeraldForItems(MPItems.TERRABERRY, new EntityVillager.PriceInfo(15, 19)),
-                        },
-                        {
-                            new EntityVillager.ListItemForEmeralds(MPItems.ALIEN_BERRY, new EntityVillager.PriceInfo(-10, -6)),
-                            new EntityVillager.ListItemForEmeralds(MPItems.GOLDEN_ALIEN_BERRY, new EntityVillager.PriceInfo(5, 10))
-                        }
-                    }
-                },
-                // profession green vein librarian
-                {
-                    // librarian
+                            // farmer
+                            {
+                                    {
+                                            new EntityVillager.EmeraldForItems(MPItems.TERRABERRY, new EntityVillager.PriceInfo(15, 19)),
+                                    },
+                                    {
+                                            new EntityVillager.ListItemForEmeralds(MPItems.ALIEN_BERRY, new EntityVillager.PriceInfo(-10, -6)),
+                                            new EntityVillager.ListItemForEmeralds(MPItems.GOLDEN_ALIEN_BERRY, new EntityVillager.PriceInfo(5, 10))
+                                    }
+                            }
+                    },
+                    // profession green vein librarian
                     {
-                        {
-                            new EntityVillager.EmeraldForItems(Items.PAPER, new EntityVillager.PriceInfo(24, 36)), new EntityVillager.ListEnchantedBookForEmeralds()
-                        },
-                        {
-                            new EntityVillager.EmeraldForItems(Items.BOOK, new EntityVillager.PriceInfo(8, 10)),
-                            new EntityVillager.ListItemForEmeralds(Items.COMPASS, new EntityVillager.PriceInfo(10, 12)),
-                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(MPBlocks.ALIEN_BERRY_OAK_BOOKSHELF), new EntityVillager.PriceInfo(3, 4))
-                        },
-                        {
-                            new EntityVillager.EmeraldForItems(Items.WRITTEN_BOOK, new EntityVillager.PriceInfo(2, 2)),
-                            new EntityVillager.ListItemForEmeralds(Items.CLOCK, new EntityVillager.PriceInfo(10, 12)),
-                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(Blocks.GLASS), new EntityVillager.PriceInfo(-5, -3))
-                        },
-                        {
-                            new EntityVillager.ListEnchantedBookForEmeralds()
-                        },
-                        {
-                            new EntityVillager.ListEnchantedBookForEmeralds()
-                        },
-                        {
-                            new EntityVillager.ListEnchantedBookForEmeralds()
-                        }
-                    }
-                },
-                // profession infected medic
-                {
+                            // librarian
+                            {
+                                    {
+                                            new EntityVillager.EmeraldForItems(Items.PAPER, new EntityVillager.PriceInfo(24, 36)), new EntityVillager.ListEnchantedBookForEmeralds()
+                                    },
+                                    {
+                                            new EntityVillager.EmeraldForItems(Items.BOOK, new EntityVillager.PriceInfo(8, 10)),
+                                            new EntityVillager.ListItemForEmeralds(Items.COMPASS, new EntityVillager.PriceInfo(10, 12)),
+                                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(MPBlocks.ALIEN_BERRY_OAK_BOOKSHELF), new EntityVillager.PriceInfo(3, 4))
+                                    },
+                                    {
+                                            new EntityVillager.EmeraldForItems(Items.WRITTEN_BOOK, new EntityVillager.PriceInfo(2, 2)),
+                                            new EntityVillager.ListItemForEmeralds(Items.CLOCK, new EntityVillager.PriceInfo(10, 12)),
+                                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(Blocks.GLASS), new EntityVillager.PriceInfo(-5, -3))
+                                    },
+                                    {
+                                            new EntityVillager.ListEnchantedBookForEmeralds()
+                                    },
+                                    {
+                                            new EntityVillager.ListEnchantedBookForEmeralds()
+                                    },
+                                    {
+                                            new EntityVillager.ListEnchantedBookForEmeralds()
+                                    }
+                            }
+                    },
+                    // profession infected medic
                     {
-                        {
-                            new EntityVillager.EmeraldForItems(Items.IRON_INGOT, new EntityVillager.PriceInfo(12, 24)),
-                            new EmeraldForItemStack(new ItemStack(GCItems.basicItem, 1, 4), new EntityVillager.PriceInfo(8, 10)),
-                            new EntityVillager.EmeraldForItems(MPItems.EMPTY_CAPSULE, new EntityVillager.PriceInfo(4, 8))
-                        },
-                        {
-                            new EntityVillager.ListItemForEmeralds(MPItems.INFERUMITE_CRYSTAL, new EntityVillager.PriceInfo(-5, -2)),
-                            new EntityVillager.ListItemForEmeralds(MPItems.INFECTED_PURLONITE_SHARD, new EntityVillager.PriceInfo(-4, -2)),
-                            new EntityVillager.ListItemForEmeralds(new ItemStack(MarsItems.marsItemBasic, 1, 0), new EntityVillager.PriceInfo(-3, -1)),
-                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(MPBlocks.TERRAPUFF_HERB), new EntityVillager.PriceInfo(3, 6))
-                        },
-                        {
-                            new EntityVillager.ListItemForEmeralds(MPItems.DARK_ENERGY_PROTECTION_CAPSULE, new EntityVillager.PriceInfo(-3, -1))
-                        }
+                            {
+                                    {
+                                            new EntityVillager.EmeraldForItems(Items.IRON_INGOT, new EntityVillager.PriceInfo(12, 24)),
+                                            new EmeraldForItemStack(new ItemStack(GCItems.basicItem, 1, 4), new EntityVillager.PriceInfo(8, 10)),
+                                            new EntityVillager.EmeraldForItems(MPItems.EMPTY_CAPSULE, new EntityVillager.PriceInfo(4, 8))
+                                    },
+                                    {
+                                            new EntityVillager.ListItemForEmeralds(MPItems.INFERUMITE_CRYSTAL, new EntityVillager.PriceInfo(-5, -2)),
+                                            new EntityVillager.ListItemForEmeralds(MPItems.INFECTED_PURLONITE_SHARD, new EntityVillager.PriceInfo(-4, -2)),
+                                            new EntityVillager.ListItemForEmeralds(new ItemStack(MarsItems.marsItemBasic, 1, 0), new EntityVillager.PriceInfo(-3, -1)),
+                                            new EntityVillager.ListItemForEmeralds(Item.getItemFromBlock(MPBlocks.TERRAPUFF_HERB), new EntityVillager.PriceInfo(3, 6))
+                                    },
+                                    {
+                                            new EntityVillager.ListItemForEmeralds(MPItems.DARK_ENERGY_PROTECTION_CAPSULE, new EntityVillager.PriceInfo(-3, -1))
+                                    }
+                            }
+                    },
+                    {
+                            new EntityVillager.ITradeList[0][]
                     }
-                },
-                {
-                    new EntityVillager.ITradeList[0][]
-                }
-        };
+            };
 
     public EntityNibiruVillager(World world)
     {
@@ -221,7 +221,7 @@ public class EntityNibiruVillager extends EntityAgeable implements INpc, IMercha
         this.villagerInventory = new InventoryBasic("Items", false, 8);
         this.setProfession(professionId);
         this.setSize(0.6F, 1.95F);
-        ((PathNavigateGroundMP)this.getNavigator()).setBreakDoors(true);
+        ((PathNavigateGroundMP) this.getNavigator()).setBreakDoors(true);
         this.setCanPickUpLoot(true);
     }
 
@@ -324,7 +324,7 @@ public class EntityNibiruVillager extends EntityAgeable implements INpc, IMercha
 
                     if (this.village != null && this.lastBuyingPlayer != null)
                     {
-                        this.world.setEntityState(this, (byte)14);
+                        this.world.setEntityState(this, (byte) 14);
                         this.village.modifyPlayerReputation(this.lastBuyingPlayer, 1);
                     }
                 }
@@ -493,7 +493,7 @@ public class EntityNibiruVillager extends EntityAgeable implements INpc, IMercha
 
                 if (this.isEntityAlive())
                 {
-                    this.world.setEntityState(this, (byte)13);
+                    this.world.setEntityState(this, (byte) 13);
                 }
             }
         }
@@ -640,18 +640,18 @@ public class EntityNibiruVillager extends EntityAgeable implements INpc, IMercha
 
             switch (this.getProfession())
             {
-            case 0:
-            case 3:
-                name = "farmer";
-                break;
-            case 1:
-            case 4:
-                name = "librarian";
-                break;
-            case 2:
-            case 5:
-                name = "medic";
-                break;
+                case 0:
+                case 3:
+                    name = "farmer";
+                    break;
+                case 1:
+                case 4:
+                    name = "librarian";
+                    break;
+                case 2:
+                case 5:
+                    name = "medic";
+                    break;
             }
 
             if (name != null)
@@ -882,7 +882,7 @@ public class EntityNibiruVillager extends EntityAgeable implements INpc, IMercha
                 }
                 if (flag)
                 {
-                    this.world.setEntityState(this, (byte)18);
+                    this.world.setEntityState(this, (byte) 18);
                     this.isWillingToMate = true;
                     break;
                 }

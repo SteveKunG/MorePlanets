@@ -114,14 +114,14 @@ public class MapGenRongHouse extends MapGenStructure
             for (int i1 = 0; i1 < this.structureCoords.length; ++i1)
             {
                 double d0 = 4.0D * this.distance + this.distance * j * 6.0D + (rand.nextDouble() - 0.5D) * this.distance * 2.5D;
-                int j1 = (int)Math.round(Math.cos(d1) * d0);
-                int k1 = (int)Math.round(Math.sin(d1) * d0);
+                int j1 = (int) Math.round(Math.cos(d1) * d0);
+                int k1 = (int) Math.round(Math.sin(d1) * d0);
                 BlockPos blockpos = this.world.getBiomeProvider().findBiomePosition((j1 << 4) + 8, (k1 << 4) + 8, 112, Collections.singletonList(MPBiomes.FRONOS_MEADOW), rand);
 
                 if (blockpos != null)
                 {
                     j1 = blockpos.getX() >> 4;
-                k1 = blockpos.getZ() >> 4;
+                    k1 = blockpos.getZ() >> 4;
                 }
 
                 if (i1 >= l)

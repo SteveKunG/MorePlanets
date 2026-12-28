@@ -158,7 +158,7 @@ public class EntityInfectedPurloniteWorm extends EntityMob implements IEntityBre
         {
             if (entity instanceof EntityLivingBase)
             {
-                ((EntityLivingBase)entity).addPotionEffect(new PotionEffect(MPPotions.INFECTED_PURLONITE, 40, 0));
+                ((EntityLivingBase) entity).addPotionEffect(new PotionEffect(MPPotions.INFECTED_PURLONITE, 40, 0));
                 this.world.playSound(null, this.getPosition(), MPSounds.INFECTED_MOB_ATTACK, SoundCategory.PLAYERS, 1.0F, 1.0F);
             }
             return true;

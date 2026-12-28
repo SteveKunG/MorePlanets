@@ -25,7 +25,7 @@ public class ParticleLavaMC extends Particle
         this.particleRed = this.particleGreen = this.particleBlue = 1.0F;
         this.particleScale *= this.rand.nextFloat() * 1.8F + 0.2F;
         this.lavaParticleScale = this.particleScale;
-        this.particleMaxAge = (int)(16.0D / (Math.random() * 0.8D + 0.2D));
+        this.particleMaxAge = (int) (16.0D / (Math.random() * 0.8D + 0.2D));
     }
 
     @Override
@@ -62,7 +62,7 @@ public class ParticleLavaMC extends Particle
             this.setExpired();
         }
 
-        float f = (float)this.particleAge / (float)this.particleMaxAge;
+        float f = (float) this.particleAge / (float) this.particleMaxAge;
 
         if (this.rand.nextFloat() > f)
         {

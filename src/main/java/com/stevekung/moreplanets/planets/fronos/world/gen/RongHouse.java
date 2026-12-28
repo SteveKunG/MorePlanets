@@ -140,12 +140,12 @@ public class RongHouse extends StructureComponent
             {
                 switch (facing)
                 {
-                case EAST:
-                case WEST:
-                    return EnumFacing.EAST;
-                default:
-                    this.printDebug(rotation, facing, pos);
-                    break;
+                    case EAST:
+                    case WEST:
+                        return EnumFacing.EAST;
+                    default:
+                        this.printDebug(rotation, facing, pos);
+                        break;
                 }
             }
             else
@@ -169,38 +169,9 @@ public class RongHouse extends StructureComponent
             {
                 switch (facing)
                 {
-                case EAST:
-                case WEST:
-                    return EnumFacing.SOUTH;
-                default:
-                    this.printDebug(rotation, facing, pos);
-                    break;
-                }
-            }
-            else
-            {
-                switch (facing)
-                {
+                    case EAST:
                     case WEST:
-                case EAST:
-                    this.printDebug(rotation, facing, pos);
-                    break;
-                case NORTH:
-                case SOUTH:
-                default:
-                    return EnumFacing.SOUTH;
-                }
-            }
-        }
-        else if (rotation == Rotation.CLOCKWISE_180)
-        {
-            if (facing.getAxis() == EnumFacing.Axis.X)
-            {
-                switch (facing)
-                {
-                case WEST:
-                case EAST:
-                    return EnumFacing.WEST;
+                        return EnumFacing.SOUTH;
                     default:
                         this.printDebug(rotation, facing, pos);
                         break;
@@ -210,14 +181,43 @@ public class RongHouse extends StructureComponent
             {
                 switch (facing)
                 {
-                case EAST:
-                    this.printDebug(rotation, facing, pos);
-                    break;
-                case NORTH:
-                case SOUTH:
-                case WEST:
-                default:
-                    return EnumFacing.WEST;
+                    case WEST:
+                    case EAST:
+                        this.printDebug(rotation, facing, pos);
+                        break;
+                    case NORTH:
+                    case SOUTH:
+                    default:
+                        return EnumFacing.SOUTH;
+                }
+            }
+        }
+        else if (rotation == Rotation.CLOCKWISE_180)
+        {
+            if (facing.getAxis() == EnumFacing.Axis.X)
+            {
+                switch (facing)
+                {
+                    case WEST:
+                    case EAST:
+                        return EnumFacing.WEST;
+                    default:
+                        this.printDebug(rotation, facing, pos);
+                        break;
+                }
+            }
+            else
+            {
+                switch (facing)
+                {
+                    case EAST:
+                        this.printDebug(rotation, facing, pos);
+                        break;
+                    case NORTH:
+                    case SOUTH:
+                    case WEST:
+                    default:
+                        return EnumFacing.WEST;
                 }
             }
         }
@@ -227,26 +227,26 @@ public class RongHouse extends StructureComponent
             {
                 switch (facing)
                 {
-                case EAST:
-                case WEST:
-                    return EnumFacing.NORTH;
-                default:
-                    this.printDebug(rotation, facing, pos);
-                    break;
+                    case EAST:
+                    case WEST:
+                        return EnumFacing.NORTH;
+                    default:
+                        this.printDebug(rotation, facing, pos);
+                        break;
                 }
             }
             else
             {
                 switch (facing)
                 {
-                case EAST:
+                    case EAST:
                     case WEST:
-                    this.printDebug(rotation, facing, pos);
-                    break;
-                case NORTH:
-                case SOUTH:
-                default:
-                    return EnumFacing.NORTH;
+                        this.printDebug(rotation, facing, pos);
+                        break;
+                    case NORTH:
+                    case SOUTH:
+                    default:
+                        return EnumFacing.NORTH;
                 }
             }
         }

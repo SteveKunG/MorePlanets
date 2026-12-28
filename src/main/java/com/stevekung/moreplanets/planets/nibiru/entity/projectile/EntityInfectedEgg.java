@@ -68,7 +68,7 @@ public class EntityInfectedEgg extends EntityThrowable
                     this.world.spawnEntity(chicken);
                 }
             }
-            this.world.setEntityState(this, (byte)3);
+            this.world.setEntityState(this, (byte) 3);
             this.setDead();
         }
     }

@@ -69,7 +69,7 @@ public abstract class BlockCropsMP extends BlockBushMP implements IGrowable
             {
                 float f = this.getGrowthChance(this, world, pos, state);
 
-                if (rand.nextInt((int)(25.0F / f) + 1) == 0)
+                if (rand.nextInt((int) (25.0F / f) + 1) == 0)
                 {
                     world.setBlockState(pos, state.withProperty(BlockStateProperty.AGE_7, i + 1), 2);
                 }
@@ -142,7 +142,7 @@ public abstract class BlockCropsMP extends BlockBushMP implements IGrowable
     public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune)
     {
         int age = state.getValue(BlockStateProperty.AGE_7);
-        Random rand = world instanceof World ? ((World)world).rand : RANDOM;
+        Random rand = world instanceof World ? ((World) world).rand : RANDOM;
 
         if (age >= 7)
         {
@@ -225,5 +225,6 @@ public abstract class BlockCropsMP extends BlockBushMP implements IGrowable
     }
 
     protected abstract Item getSeed();
+
     protected abstract Item getCrop();
 }

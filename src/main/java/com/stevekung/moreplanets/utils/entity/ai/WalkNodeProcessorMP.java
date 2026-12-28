@@ -23,7 +23,7 @@ public class WalkNodeProcessorMP extends WalkNodeProcessor
 
         if (this.getCanSwim() && this.entity.isInWater())
         {
-            i = (int)this.entity.getEntityBoundingBox().minY;
+            i = (int) this.entity.getEntityBoundingBox().minY;
             BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos(MathHelper.floor(this.entity.posX), i, MathHelper.floor(this.entity.posZ));
 
             for (Block block = this.blockaccess.getBlockState(mutablePos).getBlock(); block == Blocks.FLOWING_WATER || block == Blocks.WATER || block instanceof BlockFluidBase; block = this.blockaccess.getBlockState(mutablePos).getBlock())
@@ -39,7 +39,9 @@ public class WalkNodeProcessorMP extends WalkNodeProcessor
         else
         {
             BlockPos pos;
-            for (pos = new BlockPos(this.entity); (this.blockaccess.getBlockState(pos).getMaterial() == Material.AIR || this.blockaccess.getBlockState(pos).getBlock().isPassable(this.blockaccess, pos)) && pos.getY() > 0; pos = pos.down()) {}
+            for (pos = new BlockPos(this.entity); (this.blockaccess.getBlockState(pos).getMaterial() == Material.AIR || this.blockaccess.getBlockState(pos).getBlock().isPassable(this.blockaccess, pos)) && pos.getY() > 0; pos = pos.down())
+            {
+            }
             i = pos.up().getY();
         }
 

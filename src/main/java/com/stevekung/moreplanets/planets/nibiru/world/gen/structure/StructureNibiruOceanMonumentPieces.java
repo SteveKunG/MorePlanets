@@ -646,27 +646,27 @@ public class StructureNibiruOceanMonumentPieces
             list1.add(new FitSimpleRoomTopHelper());
             list1.add(new FitSimpleRoomHelper());
             label294:
-                for (RoomDefinition roomdefinition : list)
+            for (RoomDefinition roomdefinition : list)
+            {
+                if (!roomdefinition.claimed && !roomdefinition.isSpecial())
                 {
-                    if (!roomdefinition.claimed && !roomdefinition.isSpecial())
+                    Iterator<MonumentRoomFitHelper> iterator = list1.iterator();
+                    MonumentRoomFitHelper helper;
+
+                    do
                     {
-                        Iterator<MonumentRoomFitHelper> iterator = list1.iterator();
-                        MonumentRoomFitHelper helper;
-
-                        do
+                        if (!iterator.hasNext())
                         {
-                            if (!iterator.hasNext())
-                            {
-                                continue label294;
-                            }
-
-                            helper = iterator.next();
-
+                            continue label294;
                         }
-                        while (!helper.fits(roomdefinition));
-                        this.childPieces.add(helper.create(enumfacing, roomdefinition));
+
+                        helper = iterator.next();
+
                     }
+                    while (!helper.fits(roomdefinition));
+                    this.childPieces.add(helper.create(enumfacing, roomdefinition));
                 }
+            }
 
             int j = this.boundingBox.minY;
             int k = this.getXWithOffset(9, 22);
@@ -1322,6 +1322,7 @@ public class StructureNibiruOceanMonumentPieces
     interface MonumentRoomFitHelper
     {
         boolean fits(RoomDefinition room);
+
         Piece create(EnumFacing facing, RoomDefinition room);
     }
 
@@ -1439,17 +1440,17 @@ public class StructureNibiruOceanMonumentPieces
 
             switch (facing)
             {
-            case NORTH:
-                this.boundingBox.offset(j * 8, l * 4, -(k + z) * 8 + 1);
-                break;
-            case SOUTH:
-                this.boundingBox.offset(j * 8, l * 4, k * 8);
-                break;
-            case WEST:
-                this.boundingBox.offset(-(k + z) * 8 + 1, l * 4, j * 8);
-                break;
-            default:
-                this.boundingBox.offset(k * 8, l * 4, j * 8);
+                case NORTH:
+                    this.boundingBox.offset(j * 8, l * 4, -(k + z) * 8 + 1);
+                    break;
+                case SOUTH:
+                    this.boundingBox.offset(j * 8, l * 4, k * 8);
+                    break;
+                case WEST:
+                    this.boundingBox.offset(-(k + z) * 8 + 1, l * 4, j * 8);
+                    break;
+                default:
+                    this.boundingBox.offset(k * 8, l * 4, j * 8);
             }
         }
 

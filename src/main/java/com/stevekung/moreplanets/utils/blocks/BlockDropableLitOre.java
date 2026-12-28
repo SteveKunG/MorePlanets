@@ -39,7 +39,7 @@ public class BlockDropableLitOre extends BlockBasicMP implements IDetectableReso
     @Override
     public int getLightValue(IBlockState state, IBlockAccess world, BlockPos pos)
     {
-        return state.getValue(LIT) ? (int)(15.0F * 0.625F) : 0;
+        return state.getValue(LIT) ? (int) (15.0F * 0.625F) : 0;
     }
 
     @Override

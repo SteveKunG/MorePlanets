@@ -37,7 +37,7 @@ public class RenderSpaceFishHook extends Render<EntitySpaceFishHook>
         if (player != null && !this.renderOutlines)
         {
             GlStateManager.pushMatrix();
-            GlStateManager.translate((float)x, (float)y, (float)z);
+            GlStateManager.translate((float) x, (float) y, (float) z);
             GlStateManager.enableRescaleNormal();
             GlStateManager.scale(0.5F, 0.5F, 0.5F);
             this.bindEntityTexture(entity);
@@ -76,7 +76,7 @@ public class RenderSpaceFishHook extends Render<EntitySpaceFishHook>
             }
 
             float f7 = player.getSwingProgress(partialTicks);
-            float f8 = MathHelper.sin(MathHelper.sqrt(f7) * (float)Math.PI);
+            float f8 = MathHelper.sin(MathHelper.sqrt(f7) * (float) Math.PI);
             float f9 = (player.prevRenderYawOffset + (player.renderYawOffset - player.prevRenderYawOffset) * partialTicks) * 0.017453292F;
             double d0 = MathHelper.sin(f9);
             double d1 = MathHelper.cos(f9);
@@ -114,9 +114,9 @@ public class RenderSpaceFishHook extends Render<EntitySpaceFishHook>
             double d13 = entity.prevPosX + (entity.posX - entity.prevPosX) * partialTicks;
             double d8 = entity.prevPosY + (entity.posY - entity.prevPosY) * partialTicks + 0.25D;
             double d9 = entity.prevPosZ + (entity.posZ - entity.prevPosZ) * partialTicks;
-            double d10 = (float)(d4 - d13) + dz;
-            double d11 = (float)(d5 - d8) + d7;
-            double d12 = (float)(d6 - d9);
+            double d10 = (float) (d4 - d13) + dz;
+            double d11 = (float) (d5 - d8) + d7;
+            double d12 = (float) (d6 - d9);
             GlStateManager.disableTexture2D();
             GlStateManager.disableLighting();
             vertexbuffer.begin(3, DefaultVertexFormats.POSITION_COLOR);

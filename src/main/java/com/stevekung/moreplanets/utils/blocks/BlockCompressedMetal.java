@@ -84,7 +84,9 @@ public class BlockCompressedMetal extends BlockBaseMP
                 world.setBlockToAir(pos);
                 BlockPos blockpos;
 
-                for (blockpos = pos.up(); (world.isAirBlock(blockpos) || BlockFalling.canFallThrough(world.getBlockState(blockpos))) && blockpos.getY() > 0; blockpos = blockpos.up()) {}
+                for (blockpos = pos.up(); (world.isAirBlock(blockpos) || BlockFalling.canFallThrough(world.getBlockState(blockpos))) && blockpos.getY() > 0; blockpos = blockpos.up())
+                {
+                }
 
                 if (blockpos.getY() < 256)
                 {

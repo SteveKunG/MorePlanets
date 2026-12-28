@@ -141,7 +141,7 @@ public class ModelShlime extends ModelBase
     @Override
     public void setLivingAnimations(EntityLivingBase entity, float limbSwing, float limbSwingAmount, float partialTicks)
     {
-        this.tailRotationAngleX = ((EntityShlime)entity).getTailRotationAngleX(partialTicks);
+        this.tailRotationAngleX = ((EntityShlime) entity).getTailRotationAngleX(partialTicks);
     }
 
     @Override

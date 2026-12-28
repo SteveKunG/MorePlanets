@@ -26,8 +26,8 @@ public class ParticleAlienMinerSpark extends Particle
         this.particleScale *= 0.75F;
         this.particleScale *= 1.0F;
         this.reddustParticleScale = this.particleScale;
-        this.particleMaxAge = (int)(8.0D / (Math.random() * 0.8D + 0.2D));
-        this.particleMaxAge = (int)(this.particleMaxAge * 1.0F);
+        this.particleMaxAge = (int) (8.0D / (Math.random() * 0.8D + 0.2D));
+        this.particleMaxAge = (int) (this.particleMaxAge * 1.0F);
     }
 
     @Override

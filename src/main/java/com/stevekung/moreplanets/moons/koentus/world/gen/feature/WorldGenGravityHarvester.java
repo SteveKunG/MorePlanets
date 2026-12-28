@@ -25,7 +25,7 @@ public class WorldGenGravityHarvester extends WorldGenerator
     private static final ResourceLocation GRAVITY_HARVESTER_0 = new ResourceLocation("moreplanets:gravity_harvester/gravity_harvester_0");
     private static final ResourceLocation GRAVITY_HARVESTER_1 = new ResourceLocation("moreplanets:gravity_harvester/gravity_harvester_1");
     private static final ResourceLocation GRAVITY_HARVESTER_2 = new ResourceLocation("moreplanets:gravity_harvester/gravity_harvester_2");
-    private static final ResourceLocation[] GRAVITY_HARVESTERS = new ResourceLocation[] { GRAVITY_HARVESTER_0, GRAVITY_HARVESTER_1, GRAVITY_HARVESTER_2 };
+    private static final ResourceLocation[] GRAVITY_HARVESTERS = { GRAVITY_HARVESTER_0, GRAVITY_HARVESTER_1, GRAVITY_HARVESTER_2 };
 
     @Override
     public boolean generate(World world, Random rand, BlockPos pos)
@@ -56,7 +56,7 @@ public class WorldGenGravityHarvester extends WorldGenerator
 
                 if (tile instanceof TileEntityGravityExtractor)
                 {
-                    ((TileEntityGravityExtractor)tile).setLifeTime(6000 + rand.nextInt(6000));
+                    ((TileEntityGravityExtractor) tile).setLifeTime(6000 + rand.nextInt(6000));
                 }
             }
             else if ("extractor_with_vines".equals(entry.getValue()))
@@ -68,7 +68,7 @@ public class WorldGenGravityHarvester extends WorldGenerator
 
                 if (tile instanceof TileEntityGravityExtractor)
                 {
-                    ((TileEntityGravityExtractor)tile).setLifeTime(6000 + rand.nextInt(6000));
+                    ((TileEntityGravityExtractor) tile).setLifeTime(6000 + rand.nextInt(6000));
                 }
             }
         }

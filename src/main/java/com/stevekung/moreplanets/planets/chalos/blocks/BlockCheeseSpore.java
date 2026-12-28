@@ -31,7 +31,7 @@ public class BlockCheeseSpore extends BlockBaseMP
     @Override
     public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune)
     {
-        Random rand = world instanceof World ? ((World)world).rand : RANDOM;
+        Random rand = world instanceof World ? ((World) world).rand : RANDOM;
         int chance = 20;
 
         if (fortune > 0)

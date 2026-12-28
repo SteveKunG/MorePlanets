@@ -221,7 +221,7 @@ public class ClientEventHandler
                 {
                     if (tile instanceof TileEntityShieldGenerator)
                     {
-                        ShieldRenderer.addShield((TileEntityShieldGenerator)tile);
+                        ShieldRenderer.addShield((TileEntityShieldGenerator) tile);
                     }
                 }
             }
@@ -259,7 +259,7 @@ public class ClientEventHandler
 
         if (entity instanceof EntityLivingBase)
         {
-            EntityLivingBase living = (EntityLivingBase)entity;
+            EntityLivingBase living = (EntityLivingBase) entity;
 
             if (living.isPotionActive(MPPotions.INFECTED_PURLONITE))
             {
@@ -267,7 +267,7 @@ public class ClientEventHandler
                 TextureMap texturemap = this.mc.getTextureMapBlocks();
                 TextureAtlasSprite textureatlassprite = texturemap.getAtlasSprite("moreplanets:blocks/infected_purlonite");
                 GlStateManager.pushMatrix();
-                GlStateManager.translate((float)event.getX(), (float)event.getY(), (float)event.getZ());
+                GlStateManager.translate((float) event.getX(), (float) event.getY(), (float) event.getZ());
                 float f = living.width * 1.4F;
                 GlStateManager.scale(f, f, f);
                 Tessellator tessellator = Tessellator.getInstance();
@@ -275,9 +275,9 @@ public class ClientEventHandler
                 float f1 = 0.5F;
                 float f2 = 0.0F;
                 float f3 = living.height / f;
-                float f4 = (float)(living.posY - living.getEntityBoundingBox().minY);
+                float f4 = (float) (living.posY - living.getEntityBoundingBox().minY);
                 GlStateManager.rotate(-this.mc.getRenderManager().playerViewY, 0.0F, 1.0F, 0.0F);
-                GlStateManager.translate(0.0F, 0.0F, -0.3F + (int)f3 * 0.02F);
+                GlStateManager.translate(0.0F, 0.0F, -0.3F + (int) f3 * 0.02F);
                 GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
                 float f5 = 0.0F;
                 int i = 0;

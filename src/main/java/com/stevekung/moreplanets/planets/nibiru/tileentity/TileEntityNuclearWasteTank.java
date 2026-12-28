@@ -36,12 +36,12 @@ public class TileEntityNuclearWasteTank extends TileEntityDummy implements IMult
 {
     @NetworkedField(targetSide = Side.CLIENT)
     public int renderTicks;
-    public int rodCreateTime = 0;
-    public int time = 0;
+    public int rodCreateTime;
+    public int time;
     @NetworkedField(targetSide = Side.CLIENT)
     public boolean hasRod = true;
     @NetworkedField(targetSide = Side.CLIENT)
-    public boolean createRod = false;
+    public boolean createRod;
     @NetworkedField(targetSide = Side.CLIENT)
     public FluidTankGC fluidTank = new FluidTankGC(3000, this);
 

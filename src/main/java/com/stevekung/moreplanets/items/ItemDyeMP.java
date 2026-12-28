@@ -21,7 +21,7 @@ public class ItemDyeMP extends ItemBaseMP
     {
         if (target instanceof EntitySheep)
         {
-            EntitySheep entitysheep = (EntitySheep)target;
+            EntitySheep entitysheep = (EntitySheep) target;
             EnumDyeColor enumdyecolor = EnumDyeColor.BLUE;
 
             if (!entitysheep.getSheared() && entitysheep.getFleeceColor() != enumdyecolor)
@@ -33,7 +33,7 @@ public class ItemDyeMP extends ItemBaseMP
         }
         if (target instanceof EntityShlime)
         {
-            EntityShlime entitysheep = (EntityShlime)target;
+            EntityShlime entitysheep = (EntityShlime) target;
             EnumDyeColor enumdyecolor = EnumDyeColor.BLUE;
 
             if (!entitysheep.getSheared() && entitysheep.getFleeceColor() != enumdyecolor)

@@ -120,11 +120,11 @@ public class BlockSaplingMP extends BlockBushMP implements IGrowable
 
             switch (this.type)
             {
-            case INFECTED_OAK_SAPLING:
-                worldGen = rand.nextInt(10) == 0 ? new WorldGenInfectedBigTree(true, MPBlocks.INFECTED_OAK_LOG.getDefaultState(), MPBlocks.INFECTED_OAK_LEAVES.getDefaultState()) : new WorldGenInfectedTrees(true, MPBlocks.INFECTED_OAK_LOG.getDefaultState(), MPBlocks.INFECTED_OAK_LEAVES.getDefaultState());
-                break;
-            case INFECTED_SPRUCE_SAPLING:
-                label68:
+                case INFECTED_OAK_SAPLING:
+                    worldGen = rand.nextInt(10) == 0 ? new WorldGenInfectedBigTree(true, MPBlocks.INFECTED_OAK_LOG.getDefaultState(), MPBlocks.INFECTED_OAK_LEAVES.getDefaultState()) : new WorldGenInfectedTrees(true, MPBlocks.INFECTED_OAK_LOG.getDefaultState(), MPBlocks.INFECTED_OAK_LEAVES.getDefaultState());
+                    break;
+                case INFECTED_SPRUCE_SAPLING:
+                    label68:
                     for (i = 0; i >= -1; --i)
                     {
                         for (j = 0; j >= -1; --j)
@@ -137,15 +137,15 @@ public class BlockSaplingMP extends BlockBushMP implements IGrowable
                             }
                         }
                     }
-            if (!flag)
-            {
-                i = 0;
-                j = 0;
-                worldGen = new WorldGenInfectedDeadSpruce(true);
-            }
-            break;
-            case INFECTED_JUNGLE_SAPLING:
-                label269:
+                    if (!flag)
+                    {
+                        i = 0;
+                        j = 0;
+                        worldGen = new WorldGenInfectedDeadSpruce(true);
+                    }
+                    break;
+                case INFECTED_JUNGLE_SAPLING:
+                    label269:
                     for (i = 0; i >= -1; --i)
                     {
                         for (j = 0; j >= -1; --j)
@@ -158,28 +158,28 @@ public class BlockSaplingMP extends BlockBushMP implements IGrowable
                             }
                         }
                     }
-            if (!flag)
-            {
-                j = 0;
-                i = 0;
-                worldGen = new WorldGenInfectedJungleTrees(true, 4 + rand.nextInt(7), false);
-            }
-            break;
-            case ALIEN_BERRY_OAK_SAPLING:
-                worldGen = rand.nextInt(10) == 0 ? new WorldGenAlienBerryBigTree() : new WorldGenAlienBerryTree();
-                break;
-            case OSCALEA_SAPLING:
-                worldGen = new WorldGenOscaleaTrees();
-                break;
-            case FROLIA_SAPLING:
-                worldGen = new WorldGenFroliaTree();
-                break;
-            case CHEESE_SPORE_FLOWER:
-                if (!state.getValue(NATURAL_GEN))
-                {
-                    worldGen = new WorldGenCheeseSporeTree(6 + rand.nextInt(4), true);
-                }
-                break;
+                    if (!flag)
+                    {
+                        j = 0;
+                        i = 0;
+                        worldGen = new WorldGenInfectedJungleTrees(true, 4 + rand.nextInt(7), false);
+                    }
+                    break;
+                case ALIEN_BERRY_OAK_SAPLING:
+                    worldGen = rand.nextInt(10) == 0 ? new WorldGenAlienBerryBigTree() : new WorldGenAlienBerryTree();
+                    break;
+                case OSCALEA_SAPLING:
+                    worldGen = new WorldGenOscaleaTrees();
+                    break;
+                case FROLIA_SAPLING:
+                    worldGen = new WorldGenFroliaTree();
+                    break;
+                case CHEESE_SPORE_FLOWER:
+                    if (!state.getValue(NATURAL_GEN))
+                    {
+                        worldGen = new WorldGenCheeseSporeTree(6 + rand.nextInt(4), true);
+                    }
+                    break;
             }
 
             if (worldGen != null)

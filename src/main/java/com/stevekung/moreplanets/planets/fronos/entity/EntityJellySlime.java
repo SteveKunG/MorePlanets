@@ -90,22 +90,22 @@ public class EntityJellySlime extends EntitySlimeBaseMP
         {
             switch (this.getJellySlimeType())
             {
-            case 0:
-                return MPLootTables.JELLY_SLIME_GRAPE;
-            case 1:
-                return MPLootTables.JELLY_SLIME_RASPBERRY;
-            case 2:
-                return MPLootTables.JELLY_SLIME_STRAWBERRY;
-            case 3:
-                return MPLootTables.JELLY_SLIME_BERRY;
-            case 4:
-                return MPLootTables.JELLY_SLIME_LIME;
-            case 5:
-                return MPLootTables.JELLY_SLIME_ORANGE;
-            case 6:
-                return MPLootTables.JELLY_SLIME_GREEN;
-            case 7:
-                return MPLootTables.JELLY_SLIME_LEMON;
+                case 0:
+                    return MPLootTables.JELLY_SLIME_GRAPE;
+                case 1:
+                    return MPLootTables.JELLY_SLIME_RASPBERRY;
+                case 2:
+                    return MPLootTables.JELLY_SLIME_STRAWBERRY;
+                case 3:
+                    return MPLootTables.JELLY_SLIME_BERRY;
+                case 4:
+                    return MPLootTables.JELLY_SLIME_LIME;
+                case 5:
+                    return MPLootTables.JELLY_SLIME_ORANGE;
+                case 6:
+                    return MPLootTables.JELLY_SLIME_GREEN;
+                case 7:
+                    return MPLootTables.JELLY_SLIME_LEMON;
             }
         }
         return null;
@@ -156,7 +156,7 @@ public class EntityJellySlime extends EntitySlimeBaseMP
 
         for (int j = 0; j < i * 8; ++j)
         {
-            float f = this.rand.nextFloat() * (float)Math.PI * 2.0F;
+            float f = this.rand.nextFloat() * (float) Math.PI * 2.0F;
             float f1 = this.rand.nextFloat() * 0.5F + 0.5F;
             float f2 = MathHelper.sin(f) * i * 0.5F * f1;
             float f3 = MathHelper.cos(f) * i * 0.5F * f1;
@@ -166,30 +166,30 @@ public class EntityJellySlime extends EntitySlimeBaseMP
 
             switch (this.getJellySlimeType())
             {
-            case 0:
-                item = MPItems.GRAPE_JELLY;
-                break;
-            case 1:
-                item = MPItems.RASPBERRY_JELLY;
-                break;
-            case 2:
-                item = MPItems.STRAWBERRY_JELLY;
-                break;
-            case 3:
-                item = MPItems.BERRY_JELLY;
-                break;
-            case 4:
-                item = MPItems.LIME_JELLY;
-                break;
-            case 5:
-                item = MPItems.ORANGE_JELLY;
-                break;
-            case 6:
-                item = MPItems.GREEN_JELLY;
-                break;
-            case 7:
-                item = MPItems.LEMON_JELLY;
-                break;
+                case 0:
+                    item = MPItems.GRAPE_JELLY;
+                    break;
+                case 1:
+                    item = MPItems.RASPBERRY_JELLY;
+                    break;
+                case 2:
+                    item = MPItems.STRAWBERRY_JELLY;
+                    break;
+                case 3:
+                    item = MPItems.BERRY_JELLY;
+                    break;
+                case 4:
+                    item = MPItems.LIME_JELLY;
+                    break;
+                case 5:
+                    item = MPItems.ORANGE_JELLY;
+                    break;
+                case 6:
+                    item = MPItems.GREEN_JELLY;
+                    break;
+                case 7:
+                    item = MPItems.LEMON_JELLY;
+                    break;
             }
             MorePlanetsMod.PROXY.spawnParticle(EnumParticleTypesMP.CUSTOM_BREAKING, d0, this.getEntityBoundingBox().minY, d1, new Object[] { item });
         }

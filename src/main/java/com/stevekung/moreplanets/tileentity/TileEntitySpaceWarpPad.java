@@ -9,7 +9,7 @@ import java.util.ArrayList;
 
 public class TileEntitySpaceWarpPad extends TileEntity implements ITickable
 {
-    private int corner = 0;
+    private int corner;
 
     @Override
     public void update()
@@ -24,7 +24,7 @@ public class TileEntitySpaceWarpPad extends TileEntity implements ITickable
                 {
                     TileEntity tile = this.world.getTileEntity(new BlockPos(x, this.getPos().getY(), z));
 
-                    if (tile instanceof TileEntitySpaceWarpPad && !tile.isInvalid() && ((TileEntitySpaceWarpPad)tile).corner == 0)
+                    if (tile instanceof TileEntitySpaceWarpPad && !tile.isInvalid() && ((TileEntitySpaceWarpPad) tile).corner == 0)
                     {
                         attachedLaunchPads.add(tile);
                     }
@@ -36,7 +36,7 @@ public class TileEntitySpaceWarpPad extends TileEntity implements ITickable
                 for (TileEntity tile : attachedLaunchPads)
                 {
                     this.world.markTileEntityForRemoval(tile);
-                    ((TileEntitySpaceWarpPad)tile).corner = 1;
+                    ((TileEntitySpaceWarpPad) tile).corner = 1;
                 }
 
                 this.world.setBlockState(this.getPos(), MPBlocks.SPACE_WARP_PAD_FULL.getDefaultState(), 2);

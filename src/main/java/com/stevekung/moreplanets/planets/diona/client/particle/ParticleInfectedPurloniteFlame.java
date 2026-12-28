@@ -25,7 +25,7 @@ public class ParticleInfectedPurloniteFlame extends Particle
         this.posY += (this.rand.nextFloat() - this.rand.nextFloat()) * 0.05F;
         this.posZ += (this.rand.nextFloat() - this.rand.nextFloat()) * 0.05F;
         this.flameScale = this.particleScale;
-        this.particleMaxAge = (int)(8.0D / (Math.random() * 0.8D + 0.2D)) + 4;
+        this.particleMaxAge = (int) (8.0D / (Math.random() * 0.8D + 0.2D)) + 4;
     }
 
     @Override
@@ -57,7 +57,7 @@ public class ParticleInfectedPurloniteFlame extends Particle
         int i = super.getBrightnessForRender(partialTicks);
         int j = i & 255;
         int k = i >> 16 & 255;
-        j = j + (int)(f * 15.0F * 16.0F);
+        j = j + (int) (f * 15.0F * 16.0F);
 
         if (j > 240)
         {

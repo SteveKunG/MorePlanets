@@ -91,7 +91,7 @@ public class ItemVeinEye extends ItemBaseMP
         {
             if (!world.isRemote)
             {
-                BlockPos pos = ((WorldServer)world).getChunkProvider().getNearestStructurePos(world, "NibiruStronghold", new BlockPos(player), false);
+                BlockPos pos = ((WorldServer) world).getChunkProvider().getNearestStructurePos(world, "NibiruStronghold", new BlockPos(player), false);
 
                 if (pos != null)
                 {

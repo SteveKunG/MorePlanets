@@ -127,37 +127,37 @@ public class WorldGenSpaceDungeons extends WorldGenerator
                     {
                         label100:
                         {
-                        j2 = pos.getX() + rand.nextInt(i * 2 + 1) - i;
-                        int l2 = pos.getY();
-                        int i3 = pos.getZ() + rand.nextInt(l * 2 + 1) - l;
-                        BlockPos blockpos2 = new BlockPos(j2, l2, i3);
+                            j2 = pos.getX() + rand.nextInt(i * 2 + 1) - i;
+                            int l2 = pos.getY();
+                            int i3 = pos.getZ() + rand.nextInt(l * 2 + 1) - l;
+                            BlockPos blockpos2 = new BlockPos(j2, l2, i3);
 
-                        if (world.isAirBlock(blockpos2))
-                        {
-                            int k2 = 0;
-
-                            for (EnumFacing enumfacing : EnumFacing.Plane.HORIZONTAL)
+                            if (world.isAirBlock(blockpos2))
                             {
-                                if (world.getBlockState(blockpos2.offset(enumfacing)).getMaterial().isSolid())
+                                int k2 = 0;
+
+                                for (EnumFacing enumfacing : EnumFacing.Plane.HORIZONTAL)
                                 {
-                                    ++k2;
+                                    if (world.getBlockState(blockpos2.offset(enumfacing)).getMaterial().isSolid())
+                                    {
+                                        ++k2;
+                                    }
+                                }
+
+                                if (k2 == 1)
+                                {
+                                    world.setBlockState(blockpos2, ((BlockChestMP) this.chest.getBlock()).correctFacing(world, blockpos2, this.chest), 2);
+                                    TileEntity tileentity1 = world.getTileEntity(blockpos2);
+
+                                    if (tileentity1 instanceof TileEntityChestMP)
+                                    {
+                                        ((TileEntityChestMP) tileentity1).setLootTable(MPLootTables.COMMON_SPACE_DUNGEON, rand.nextLong());
+                                    }
+                                    break label100;
                                 }
                             }
-
-                            if (k2 == 1)
-                            {
-                                world.setBlockState(blockpos2, ((BlockChestMP)this.chest.getBlock()).correctFacing(world, blockpos2, this.chest), 2);
-                                TileEntity tileentity1 = world.getTileEntity(blockpos2);
-
-                                if (tileentity1 instanceof TileEntityChestMP)
-                                {
-                                    ((TileEntityChestMP)tileentity1).setLootTable(MPLootTables.COMMON_SPACE_DUNGEON, rand.nextLong());
-                                }
-                                break label100;
-                            }
-                        }
-                        ++i2;
-                        continue;
+                            ++i2;
+                            continue;
                         }
                     }
                     ++l1;
@@ -170,7 +170,7 @@ public class WorldGenSpaceDungeons extends WorldGenerator
 
             if (tile instanceof TileEntityMobSpawner)
             {
-                TileEntityMobSpawner spawner = (TileEntityMobSpawner)tile;
+                TileEntityMobSpawner spawner = (TileEntityMobSpawner) tile;
                 MobSpawnerBaseLogic logic = spawner.getSpawnerBaseLogic();
                 logic.setEntityId(EntityList.getKey(this.pickMobSpawner(rand)));
 
@@ -181,7 +181,9 @@ public class WorldGenSpaceDungeons extends WorldGenerator
                     method.setAccessible(true);
                     LoggerMP.debug("Generate {} spawner at {} {} {}", method.invoke(logic).toString(), pos.getX(), pos.getY(), pos.getZ());
                 }
-                catch (Exception ignored) {}
+                catch (Exception ignored)
+                {
+                }
             }
             else
             {

@@ -31,7 +31,7 @@ public class ItemBlockSpaceWarpPad extends ItemBlockMP
         {
             if (ClientUtils.isShiftKeyDown())
             {
-                ((IDescription)this.block).getDescription().addDescription(itemStack, list);
+                ((IDescription) this.block).getDescription().addDescription(itemStack, list);
             }
             else
             {

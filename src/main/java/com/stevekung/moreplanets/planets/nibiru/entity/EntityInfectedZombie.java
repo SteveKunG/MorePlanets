@@ -96,7 +96,7 @@ public class EntityInfectedZombie extends EntityZombie implements IEntityBreatha
 
         if (data instanceof GroupData)
         {
-            GroupData entityzombie$groupdata = (GroupData)data;
+            GroupData entityzombie$groupdata = (GroupData) data;
 
             if (entityzombie$groupdata.isBaby)
             {

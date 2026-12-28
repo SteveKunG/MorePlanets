@@ -70,7 +70,7 @@ public class BlockTerraberry extends BlockCropsMP
     public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune)
     {
         int age = state.getValue(BlockStateProperty.AGE_7);
-        Random rand = world instanceof World ? ((World)world).rand : new Random();
+        Random rand = world instanceof World ? ((World) world).rand : new Random();
 
         if (age >= 7)
         {

@@ -120,46 +120,46 @@ public class PacketSimpleMP extends PacketBase
 
         switch (this.type)
         {
-        case C_REMOVE_GUIDE_POS:
-            pos = (BlockPos) this.data.get(0);
-            ClientEventHandler.RECEIVER_RENDER_POS.remove(pos);
-            break;
-        case C_RELOAD_RENDERER:
-            FMLClientHandler.instance().getClient().renderGlobal.loadRenderers();
-            break;
-        case C_SWITCH_SHIELD_GENERATOR_GUI:
-            pos = (BlockPos) this.data.get(0);
-            boolean isConfig = (boolean) this.data.get(2);
+            case C_REMOVE_GUIDE_POS:
+                pos = (BlockPos) this.data.get(0);
+                ClientEventHandler.RECEIVER_RENDER_POS.remove(pos);
+                break;
+            case C_RELOAD_RENDERER:
+                FMLClientHandler.instance().getClient().renderGlobal.loadRenderers();
+                break;
+            case C_SWITCH_SHIELD_GENERATOR_GUI:
+                pos = (BlockPos) this.data.get(0);
+                boolean isConfig = (boolean) this.data.get(2);
 
-            if (pos != null)
-            {
-                TileEntity tile = player.world.getTileEntity(pos);
-
-                if (tile instanceof TileEntityShieldGenerator)
+                if (pos != null)
                 {
-                    FMLClientHandler.instance().getClient().displayGuiScreen(isConfig ? new GuiShieldGeneratorConfig(player.inventory, (TileEntityShieldGenerator) tile) : new GuiShieldGenerator(player.inventory, (TileEntityShieldGenerator) tile));
-                    player.openContainer.windowId = (Integer) this.data.get(1);
+                    TileEntity tile = player.world.getTileEntity(pos);
+
+                    if (tile instanceof TileEntityShieldGenerator)
+                    {
+                        FMLClientHandler.instance().getClient().displayGuiScreen(isConfig ? new GuiShieldGeneratorConfig(player.inventory, (TileEntityShieldGenerator) tile) : new GuiShieldGenerator(player.inventory, (TileEntityShieldGenerator) tile));
+                        player.openContainer.windowId = (Integer) this.data.get(1);
+                    }
                 }
-            }
-            break;
-        case C_REMOVE_GENERATOR_GUIDE_POS:
-            pos = (BlockPos) this.data.get(0);
-            ClientEventHandler.WASTE_RENDER_POS.remove(pos);
-            break;
-        case C_OPEN_SURVIVAL_PLANET_GUI:
-            GuiCelestialSelection gui = new GuiCelestialSelection();
-            FMLClientHandler.instance().getClient().displayGuiScreen(gui);
-            break;
-        case C_MESSAGE_SURVIVAL_PLANET:
-            String name = (String)this.data.get(0);
-            player.sendMessage(new TextComponentString(ColorUtils.stringToRGB(ItemRarity.ALIEN).toColoredFont() + "[More Planets] ").appendSibling(JsonUtils.create(LangUtils.translate("message.survival_planet_selected.1") + " " + TextFormatting.AQUA + LangUtils.translate(name) + TextFormatting.RESET + " " + LangUtils.translate("message.survival_planet_selected.2"))));
-            break;
-        case C_PLAY_CREATED_BLACK_HOLE_SOUND:
-            player.playSound(MPSounds.BLACK_HOLE_CREATED, 5.0F, 0.8F);
-            player.playSound(MPSounds.BLACK_HOLE_AMBIENT, 5.0F, 1.0F);
-            break;
-        default:
-            break;
+                break;
+            case C_REMOVE_GENERATOR_GUIDE_POS:
+                pos = (BlockPos) this.data.get(0);
+                ClientEventHandler.WASTE_RENDER_POS.remove(pos);
+                break;
+            case C_OPEN_SURVIVAL_PLANET_GUI:
+                GuiCelestialSelection gui = new GuiCelestialSelection();
+                FMLClientHandler.instance().getClient().displayGuiScreen(gui);
+                break;
+            case C_MESSAGE_SURVIVAL_PLANET:
+                String name = (String) this.data.get(0);
+                player.sendMessage(new TextComponentString(ColorUtils.stringToRGB(ItemRarity.ALIEN).toColoredFont() + "[More Planets] ").appendSibling(JsonUtils.create(LangUtils.translate("message.survival_planet_selected.1") + " " + TextFormatting.AQUA + LangUtils.translate(name) + TextFormatting.RESET + " " + LangUtils.translate("message.survival_planet_selected.2"))));
+                break;
+            case C_PLAY_CREATED_BLACK_HOLE_SOUND:
+                player.playSound(MPSounds.BLACK_HOLE_CREATED, 5.0F, 0.8F);
+                player.playSound(MPSounds.BLACK_HOLE_AMBIENT, 5.0F, 1.0F);
+                break;
+            default:
+                break;
         }
     }
 
@@ -196,136 +196,136 @@ public class PacketSimpleMP extends PacketBase
 
         switch (this.type)
         {
-        case S_BLACK_HOLE_STORAGE_OPTION:
-            tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
-            type = (String) this.data.get(1);
+            case S_BLACK_HOLE_STORAGE_OPTION:
+                tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
+                type = (String) this.data.get(1);
 
-            if (tile instanceof TileEntityBlackHoleStorage && player.getGameProfile().getId().toString().equals(((TileEntityBlackHoleStorage) tile).ownerUUID))
-            {
-                TileEntityBlackHoleStorage storage = (TileEntityBlackHoleStorage) tile;
-
-                switch (type)
+                if (tile instanceof TileEntityBlackHoleStorage && player.getGameProfile().getId().toString().equals(((TileEntityBlackHoleStorage) tile).ownerUUID))
                 {
-                case "disable":
-                    storage.disableBlackHole = !storage.disableBlackHole;
-                    break;
-                case "collect_mode":
-                    storage.modeInt++;
-                    storage.modeInt %= 3;
+                    TileEntityBlackHoleStorage storage = (TileEntityBlackHoleStorage) tile;
 
-                    switch (storage.modeInt)
+                    switch (type)
                     {
-                    case 0:
-                        storage.collectMode = "item";
-                        break;
-                    case 1:
-                        storage.collectMode = "xp";
-                        break;
-                    case 2:
-                        storage.collectMode = "item_and_xp";
-                        break;
+                        case "disable":
+                            storage.disableBlackHole = !storage.disableBlackHole;
+                            break;
+                        case "collect_mode":
+                            storage.modeInt++;
+                            storage.modeInt %= 3;
+
+                            switch (storage.modeInt)
+                            {
+                                case 0:
+                                    storage.collectMode = "item";
+                                    break;
+                                case 1:
+                                    storage.collectMode = "xp";
+                                    break;
+                                case 2:
+                                    storage.collectMode = "item_and_xp";
+                                    break;
+                            }
+                            break;
+                        case "use_hopper":
+                            storage.useHopper = !storage.useHopper;
+                            break;
                     }
-                    break;
-                case "use_hopper":
-                    storage.useHopper = !storage.useHopper;
-                    break;
                 }
-            }
-            break;
-        case S_SHIELD_VISIBLE:
-            tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
+                break;
+            case S_SHIELD_VISIBLE:
+                tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
 
-            if (tile instanceof TileEntityShieldGenerator)
-            {
-                TileEntityShieldGenerator shield = (TileEntityShieldGenerator) tile;
-                shield.setBubbleVisible((boolean) this.data.get(1));
-            }
-            break;
-        case S_ENABLE_SHIELD:
-            tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
-
-            if (tile instanceof TileEntityShieldGenerator)
-            {
-                TileEntityShieldGenerator shield = (TileEntityShieldGenerator) tile;
-                shield.enableShield = !shield.enableShield;
-            }
-            break;
-        case S_ENABLE_SHIELD_DAMAGE:
-            tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
-
-            if (tile instanceof TileEntityShieldGenerator)
-            {
-                TileEntityShieldGenerator shield = (TileEntityShieldGenerator) tile;
-                shield.enableDamage = !shield.enableDamage;
-            }
-            break;
-        case S_SHIELD_GENERATOR_OPTION:
-            tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
-            int value = (int) this.data.get(1);
-            type = (String) this.data.get(2);
-
-            if (tile instanceof TileEntityShieldGenerator)
-            {
-                TileEntityShieldGenerator shield = (TileEntityShieldGenerator) tile;
-
-                switch (type)
+                if (tile instanceof TileEntityShieldGenerator)
                 {
-                case "damage":
-                    shield.shieldDamage = MathHelper.clamp(value, 0, Math.max(shield.maxShieldDamage, 0));
-                    break;
-                case "size":
-                    shield.maxShieldSize = MathHelper.clamp(value, 1, Math.max(shield.maxShieldSizeUpgrade, 1));
-                    break;
+                    TileEntityShieldGenerator shield = (TileEntityShieldGenerator) tile;
+                    shield.setBubbleVisible((boolean) this.data.get(1));
                 }
-            }
-            break;
-        case S_SWITCH_SHIELD_GENERATOR_GUI:
-            tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
-            boolean isConfig = (boolean) this.data.get(1);
+                break;
+            case S_ENABLE_SHIELD:
+                tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
 
-            if (tile instanceof TileEntityShieldGenerator)
-            {
-                TileEntityShieldGenerator shield = (TileEntityShieldGenerator) tile;
-                PacketSimpleMP.openShieldGeneratorConfig(player, shield, isConfig);
-            }
-            break;
-        case S_FAILED_UNLOCK_CHEST:
-            GCPlayerStats stats = GCPlayerStats.get(player);
-
-            if (stats.getChatCooldown() == 0)
-            {
-                player.sendMessage(new TextComponentString(LangUtils.translate("gui.valid_key.message", this.data.get(0))));
-                stats.setChatCooldown(100);
-            }
-            break;
-        case S_START_SURVIVAL_PLANET:
-            if (WorldTickEventHandler.survivalPlanetData != null && !WorldTickEventHandler.survivalPlanetData.hasSurvivalPlanetData && PacketSimpleMP.canChangeSurvivalPlanet(player))
-            {
-                String celestialName = (String)this.data.get(0);
-                WorldProvider provider = SurvivalPlanetUtils.getSurvivalPlanetProvider(celestialName);
-
-                if (provider == null || !SurvivalPlanetUtils.isSelectable(provider.getDimension()))
+                if (tile instanceof TileEntityShieldGenerator)
                 {
-                    LoggerMP.warning("{} tried to start on invalid survival planet: {}", player.getName(), celestialName);
-                    return;
+                    TileEntityShieldGenerator shield = (TileEntityShieldGenerator) tile;
+                    shield.enableShield = !shield.enableShield;
                 }
+                break;
+            case S_ENABLE_SHIELD_DAMAGE:
+                tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
 
-                LoggerMP.info("Start survival planet at: {}, Dimension: {}", celestialName, provider.getDimension());
-                WorldTickEventHandler.survivalPlanetData.hasSurvivalPlanetData = true;
-                WorldTickEventHandler.survivalPlanetData.survivalPlanetName = celestialName;
-                WorldTickEventHandler.survivalPlanetData.setDirty(true);
-                TeleportUtils.teleportPlayerToPlanet(player, player.getServer(), player.dimension, provider.getDimension());
-            }
-            break;
-        case S_SAVE_DISABLE_MESSAGE:
-            if (WorldTickEventHandler.survivalPlanetData != null && !WorldTickEventHandler.survivalPlanetData.disableMessage && PacketSimpleMP.canChangeSurvivalPlanet(player))
-            {
-                WorldTickEventHandler.survivalPlanetData.disableMessage = true;
-                WorldTickEventHandler.survivalPlanetData.setDirty(true);
-            }
-            break;
-        default:
-            break;
+                if (tile instanceof TileEntityShieldGenerator)
+                {
+                    TileEntityShieldGenerator shield = (TileEntityShieldGenerator) tile;
+                    shield.enableDamage = !shield.enableDamage;
+                }
+                break;
+            case S_SHIELD_GENERATOR_OPTION:
+                tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
+                int value = (int) this.data.get(1);
+                type = (String) this.data.get(2);
+
+                if (tile instanceof TileEntityShieldGenerator)
+                {
+                    TileEntityShieldGenerator shield = (TileEntityShieldGenerator) tile;
+
+                    switch (type)
+                    {
+                        case "damage":
+                            shield.shieldDamage = MathHelper.clamp(value, 0, Math.max(shield.maxShieldDamage, 0));
+                            break;
+                        case "size":
+                            shield.maxShieldSize = MathHelper.clamp(value, 1, Math.max(shield.maxShieldSizeUpgrade, 1));
+                            break;
+                    }
+                }
+                break;
+            case S_SWITCH_SHIELD_GENERATOR_GUI:
+                tile = PacketSimpleMP.getReachableTile(player, (BlockPos) this.data.get(0));
+                boolean isConfig = (boolean) this.data.get(1);
+
+                if (tile instanceof TileEntityShieldGenerator)
+                {
+                    TileEntityShieldGenerator shield = (TileEntityShieldGenerator) tile;
+                    PacketSimpleMP.openShieldGeneratorConfig(player, shield, isConfig);
+                }
+                break;
+            case S_FAILED_UNLOCK_CHEST:
+                GCPlayerStats stats = GCPlayerStats.get(player);
+
+                if (stats.getChatCooldown() == 0)
+                {
+                    player.sendMessage(new TextComponentString(LangUtils.translate("gui.valid_key.message", this.data.get(0))));
+                    stats.setChatCooldown(100);
+                }
+                break;
+            case S_START_SURVIVAL_PLANET:
+                if (WorldTickEventHandler.survivalPlanetData != null && !WorldTickEventHandler.survivalPlanetData.hasSurvivalPlanetData && PacketSimpleMP.canChangeSurvivalPlanet(player))
+                {
+                    String celestialName = (String) this.data.get(0);
+                    WorldProvider provider = SurvivalPlanetUtils.getSurvivalPlanetProvider(celestialName);
+
+                    if (provider == null || !SurvivalPlanetUtils.isSelectable(provider.getDimension()))
+                    {
+                        LoggerMP.warning("{} tried to start on invalid survival planet: {}", player.getName(), celestialName);
+                        return;
+                    }
+
+                    LoggerMP.info("Start survival planet at: {}, Dimension: {}", celestialName, provider.getDimension());
+                    WorldTickEventHandler.survivalPlanetData.hasSurvivalPlanetData = true;
+                    WorldTickEventHandler.survivalPlanetData.survivalPlanetName = celestialName;
+                    WorldTickEventHandler.survivalPlanetData.setDirty(true);
+                    TeleportUtils.teleportPlayerToPlanet(player, player.getServer(), player.dimension, provider.getDimension());
+                }
+                break;
+            case S_SAVE_DISABLE_MESSAGE:
+                if (WorldTickEventHandler.survivalPlanetData != null && !WorldTickEventHandler.survivalPlanetData.disableMessage && PacketSimpleMP.canChangeSurvivalPlanet(player))
+                {
+                    WorldTickEventHandler.survivalPlanetData.disableMessage = true;
+                    WorldTickEventHandler.survivalPlanetData.setDirty(true);
+                }
+                break;
+            default:
+                break;
         }
     }
 

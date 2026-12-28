@@ -130,7 +130,7 @@ public class EntityBearry extends EntityFronosPet
         }
         else
         {
-            EntityBearry pet = (EntityBearry)otherAnimal;
+            EntityBearry pet = (EntityBearry) otherAnimal;
             return pet.isTamed() && !pet.isSitting() && this.isInLove() && pet.isInLove();
         }
     }

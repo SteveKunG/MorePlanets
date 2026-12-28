@@ -146,6 +146,7 @@ public abstract class WorldProviderMP extends WorldProviderSpace implements ISol
     }
 
     protected void renderSky() {}
+
     protected void renderWeather() {}
 
     @Override

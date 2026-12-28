@@ -51,13 +51,13 @@ public class RenderZeliusCreeper extends RenderLiving<EntityZeliusCreeper>
     {
         float f2 = entity.getCreeperFlashIntensity(partialTicks);
 
-        if ((int)(f2 * 10.0F) % 2 == 0)
+        if ((int) (f2 * 10.0F) % 2 == 0)
         {
             return 0;
         }
         else
         {
-            int i = (int)(f2 * 0.2F * 255.0F);
+            int i = (int) (f2 * 0.2F * 255.0F);
 
             if (i < 0)
             {

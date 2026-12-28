@@ -54,14 +54,14 @@ public class ItemArrowMP extends ItemArrow implements MorePlanetsItem
     {
         switch (this.type)
         {
-        case INFECTED_PURLONITE:
-            return new EntityInfectedPurloniteArrow(world, shooter);
-        case INFECTED:
-            return new EntityInfectedArrow(world, shooter);
-        case ANTI_GRAVITY:
-            return new EntityAntiGravityArrow(world, shooter);
-        default:
-            return super.createArrow(world, itemStack, shooter);
+            case INFECTED_PURLONITE:
+                return new EntityInfectedPurloniteArrow(world, shooter);
+            case INFECTED:
+                return new EntityInfectedArrow(world, shooter);
+            case ANTI_GRAVITY:
+                return new EntityAntiGravityArrow(world, shooter);
+            default:
+                return super.createArrow(world, itemStack, shooter);
         }
     }
 

@@ -38,35 +38,35 @@ public class GuiHandlerMP implements IGuiHandler
         }
         if (tile instanceof TileEntitySpaceWarpPadFull)
         {
-            return new ContainerSpaceWarpPad(player.inventory, (TileEntitySpaceWarpPadFull)tile);
+            return new ContainerSpaceWarpPad(player.inventory, (TileEntitySpaceWarpPadFull) tile);
         }
         else if (tile instanceof TileEntityDarkEnergyReceiver)
         {
-            return new ContainerDarkEnergyReceiver(player.inventory, (TileEntityDarkEnergyReceiver)tile);
+            return new ContainerDarkEnergyReceiver(player.inventory, (TileEntityDarkEnergyReceiver) tile);
         }
         else if (tile instanceof TileEntityNuclearWasteGenerator)
         {
-            return new ContainerNuclearWasteGenerator(player.inventory, (TileEntityNuclearWasteGenerator)tile);
+            return new ContainerNuclearWasteGenerator(player.inventory, (TileEntityNuclearWasteGenerator) tile);
         }
         else if (tile instanceof TileEntityEnergyStorageClusterMP)
         {
-            return new ContainerEnergyStorageCluster(player.inventory, (TileEntityEnergyStorageClusterMP)tile);
+            return new ContainerEnergyStorageCluster(player.inventory, (TileEntityEnergyStorageClusterMP) tile);
         }
         else if (tile instanceof TileEntityDarkEnergyGenerator)
         {
-            return new ContainerDarkEnergyGenerator(player.inventory, (TileEntityDarkEnergyGenerator)tile);
+            return new ContainerDarkEnergyGenerator(player.inventory, (TileEntityDarkEnergyGenerator) tile);
         }
         else if (tile instanceof TileEntityCrashedAlienProbe)
         {
-            return new ContainerCrashedAlienProbe(player.inventory, (TileEntityCrashedAlienProbe)tile, player);
+            return new ContainerCrashedAlienProbe(player.inventory, (TileEntityCrashedAlienProbe) tile, player);
         }
         else if (tile instanceof TileEntityBlackHoleStorage)
         {
-            return new ContainerBlackHoleStorage(player.inventory, (TileEntityBlackHoleStorage)tile);
+            return new ContainerBlackHoleStorage(player.inventory, (TileEntityBlackHoleStorage) tile);
         }
         else if (tile instanceof TileEntityShieldGenerator)
         {
-            return new ContainerShieldGenerator(player.inventory, (TileEntityShieldGenerator)tile);
+            return new ContainerShieldGenerator(player.inventory, (TileEntityShieldGenerator) tile);
         }
         return tile;
     }
@@ -83,35 +83,35 @@ public class GuiHandlerMP implements IGuiHandler
         }
         if (tile instanceof TileEntitySpaceWarpPadFull)
         {
-            return new GuiSpaceWarpPad(player.inventory, (TileEntitySpaceWarpPadFull)tile);
+            return new GuiSpaceWarpPad(player.inventory, (TileEntitySpaceWarpPadFull) tile);
         }
         else if (tile instanceof TileEntityDarkEnergyReceiver)
         {
-            return new GuiDarkEnergyReceiver(player.inventory, (TileEntityDarkEnergyReceiver)tile);
+            return new GuiDarkEnergyReceiver(player.inventory, (TileEntityDarkEnergyReceiver) tile);
         }
         else if (tile instanceof TileEntityNuclearWasteGenerator)
         {
-            return new GuiNuclearWasteGenerator(player.inventory, (TileEntityNuclearWasteGenerator)tile);
+            return new GuiNuclearWasteGenerator(player.inventory, (TileEntityNuclearWasteGenerator) tile);
         }
         else if (tile instanceof TileEntityEnergyStorageClusterMP)
         {
-            return new GuiEnergyStorageClusterMP(player.inventory, (TileEntityEnergyStorageClusterMP)tile);
+            return new GuiEnergyStorageClusterMP(player.inventory, (TileEntityEnergyStorageClusterMP) tile);
         }
         else if (tile instanceof TileEntityDarkEnergyGenerator)
         {
-            return new GuiDarkEnergyGenerator(player.inventory, (TileEntityDarkEnergyGenerator)tile);
+            return new GuiDarkEnergyGenerator(player.inventory, (TileEntityDarkEnergyGenerator) tile);
         }
         else if (tile instanceof TileEntityCrashedAlienProbe)
         {
-            return new GuiCrashedAlienProbe(player.inventory, (TileEntityCrashedAlienProbe)tile);
+            return new GuiCrashedAlienProbe(player.inventory, (TileEntityCrashedAlienProbe) tile);
         }
         else if (tile instanceof TileEntityBlackHoleStorage)
         {
-            return new GuiBlackHoleStorage(player.inventory, (TileEntityBlackHoleStorage)tile);
+            return new GuiBlackHoleStorage(player.inventory, (TileEntityBlackHoleStorage) tile);
         }
         else if (tile instanceof TileEntityShieldGenerator)
         {
-            return new GuiShieldGenerator(player.inventory, (TileEntityShieldGenerator)tile);
+            return new GuiShieldGenerator(player.inventory, (TileEntityShieldGenerator) tile);
         }
         return tile;
     }

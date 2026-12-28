@@ -260,19 +260,19 @@ public class StructureNibiruVillagePieces
 
             for (int i = 1; i <= 7; ++i)
             {
-                int j = ((BlockCropsMP)this.cropTypeA).getMaxAge();
+                int j = ((BlockCropsMP) this.cropTypeA).getMaxAge();
                 int k = j / 3;
                 this.setBlockState(world, this.cropTypeA.getStateFromMeta(MathHelper.getInt(rand, k, j)), 1, 1, i, box);
                 this.setBlockState(world, this.cropTypeA.getStateFromMeta(MathHelper.getInt(rand, k, j)), 2, 1, i, box);
-                int l = ((BlockCropsMP)this.cropTypeB).getMaxAge();
+                int l = ((BlockCropsMP) this.cropTypeB).getMaxAge();
                 int i1 = l / 3;
                 this.setBlockState(world, this.cropTypeB.getStateFromMeta(MathHelper.getInt(rand, i1, l)), 4, 1, i, box);
                 this.setBlockState(world, this.cropTypeB.getStateFromMeta(MathHelper.getInt(rand, i1, l)), 5, 1, i, box);
-                int j1 = ((BlockCropsMP)this.cropTypeC).getMaxAge();
+                int j1 = ((BlockCropsMP) this.cropTypeC).getMaxAge();
                 int k1 = j1 / 3;
                 this.setBlockState(world, this.cropTypeC.getStateFromMeta(MathHelper.getInt(rand, k1, j1)), 7, 1, i, box);
                 this.setBlockState(world, this.cropTypeC.getStateFromMeta(MathHelper.getInt(rand, k1, j1)), 8, 1, i, box);
-                int l1 = ((BlockCropsMP)this.cropTypeD).getMaxAge();
+                int l1 = ((BlockCropsMP) this.cropTypeD).getMaxAge();
                 int i2 = l1 / 3;
                 this.setBlockState(world, this.cropTypeD.getStateFromMeta(MathHelper.getInt(rand, i2, l1)), 10, 1, i, box);
                 this.setBlockState(world, this.cropTypeD.getStateFromMeta(MathHelper.getInt(rand, i2, l1)), 11, 1, i, box);
@@ -352,11 +352,11 @@ public class StructureNibiruVillagePieces
 
             for (int i = 1; i <= 7; ++i)
             {
-                int j = ((BlockCropsMP)this.cropTypeA).getMaxAge();
+                int j = ((BlockCropsMP) this.cropTypeA).getMaxAge();
                 int k = j / 3;
                 this.setBlockState(world, this.cropTypeA.getStateFromMeta(MathHelper.getInt(rand, k, j)), 1, 1, i, box);
                 this.setBlockState(world, this.cropTypeA.getStateFromMeta(MathHelper.getInt(rand, k, j)), 2, 1, i, box);
-                int l = ((BlockCropsMP)this.cropTypeB).getMaxAge();
+                int l = ((BlockCropsMP) this.cropTypeB).getMaxAge();
                 int i1 = l / 3;
                 this.setBlockState(world, this.cropTypeB.getStateFromMeta(MathHelper.getInt(rand, i1, l)), 4, 1, i, box);
                 this.setBlockState(world, this.cropTypeB.getStateFromMeta(MathHelper.getInt(rand, i1, l)), 5, 1, i, box);
@@ -1059,7 +1059,7 @@ public class StructureNibiruVillagePieces
 
             for (int i = rand.nextInt(5); i < this.length - 8; i += 2 + rand.nextInt(5))
             {
-                StructureComponent structurecomponent = this.getNextComponentNN((Start)component, list, rand, 0, i);
+                StructureComponent structurecomponent = this.getNextComponentNN((Start) component, list, rand, 0, i);
 
                 if (structurecomponent != null)
                 {
@@ -1070,7 +1070,7 @@ public class StructureNibiruVillagePieces
 
             for (int j = rand.nextInt(5); j < this.length - 8; j += 2 + rand.nextInt(5))
             {
-                StructureComponent structurecomponent1 = this.getNextComponentPP((Start)component, list, rand, 0, j);
+                StructureComponent structurecomponent1 = this.getNextComponentPP((Start) component, list, rand, 0, j);
 
                 if (structurecomponent1 != null)
                 {
@@ -1086,16 +1086,16 @@ public class StructureNibiruVillagePieces
                 switch (facing)
                 {
                     case SOUTH:
-                        this.generateAndAddRoadPiece((Start)component, list, rand, this.boundingBox.minX - 1, this.boundingBox.minY, this.boundingBox.maxZ - 2, EnumFacing.WEST, this.getComponentType());
+                        this.generateAndAddRoadPiece((Start) component, list, rand, this.boundingBox.minX - 1, this.boundingBox.minY, this.boundingBox.maxZ - 2, EnumFacing.WEST, this.getComponentType());
                         break;
                     case WEST:
-                        this.generateAndAddRoadPiece((Start)component, list, rand, this.boundingBox.minX, this.boundingBox.minY, this.boundingBox.minZ - 1, EnumFacing.NORTH, this.getComponentType());
+                        this.generateAndAddRoadPiece((Start) component, list, rand, this.boundingBox.minX, this.boundingBox.minY, this.boundingBox.minZ - 1, EnumFacing.NORTH, this.getComponentType());
                         break;
                     case EAST:
-                        this.generateAndAddRoadPiece((Start)component, list, rand, this.boundingBox.maxX - 2, this.boundingBox.minY, this.boundingBox.minZ - 1, EnumFacing.NORTH, this.getComponentType());
+                        this.generateAndAddRoadPiece((Start) component, list, rand, this.boundingBox.maxX - 2, this.boundingBox.minY, this.boundingBox.minZ - 1, EnumFacing.NORTH, this.getComponentType());
                         break;
                     default:
-                        this.generateAndAddRoadPiece((Start)component, list, rand, this.boundingBox.minX - 1, this.boundingBox.minY, this.boundingBox.minZ, EnumFacing.WEST, this.getComponentType());
+                        this.generateAndAddRoadPiece((Start) component, list, rand, this.boundingBox.minX - 1, this.boundingBox.minY, this.boundingBox.minZ, EnumFacing.WEST, this.getComponentType());
                         break;
                 }
             }
@@ -1105,16 +1105,16 @@ public class StructureNibiruVillagePieces
                 switch (facing)
                 {
                     case SOUTH:
-                        this.generateAndAddRoadPiece((Start)component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY, this.boundingBox.maxZ - 2, EnumFacing.EAST, this.getComponentType());
+                        this.generateAndAddRoadPiece((Start) component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY, this.boundingBox.maxZ - 2, EnumFacing.EAST, this.getComponentType());
                         break;
                     case WEST:
-                        this.generateAndAddRoadPiece((Start)component, list, rand, this.boundingBox.minX, this.boundingBox.minY, this.boundingBox.maxZ + 1, EnumFacing.SOUTH, this.getComponentType());
+                        this.generateAndAddRoadPiece((Start) component, list, rand, this.boundingBox.minX, this.boundingBox.minY, this.boundingBox.maxZ + 1, EnumFacing.SOUTH, this.getComponentType());
                         break;
                     case EAST:
-                        this.generateAndAddRoadPiece((Start)component, list, rand, this.boundingBox.maxX - 2, this.boundingBox.minY, this.boundingBox.maxZ + 1, EnumFacing.SOUTH, this.getComponentType());
+                        this.generateAndAddRoadPiece((Start) component, list, rand, this.boundingBox.maxX - 2, this.boundingBox.minY, this.boundingBox.maxZ + 1, EnumFacing.SOUTH, this.getComponentType());
                         break;
                     default:
-                        this.generateAndAddRoadPiece((Start)component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY, this.boundingBox.minZ, EnumFacing.EAST, this.getComponentType());
+                        this.generateAndAddRoadPiece((Start) component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.minY, this.boundingBox.minZ, EnumFacing.EAST, this.getComponentType());
                         break;
                 }
             }
@@ -1316,7 +1316,7 @@ public class StructureNibiruVillagePieces
         {
             nbt.setInteger("HPos", this.averageGroundLvl);
             nbt.setInteger("VCount", this.villagersSpawned);
-            nbt.setByte("Type", (byte)this.structureType);
+            nbt.setByte("Type", (byte) this.structureType);
         }
 
         @Override
@@ -1375,7 +1375,7 @@ public class StructureNibiruVillagePieces
 
                 if (tileentity instanceof TileEntityChestMP)
                 {
-                    ((TileEntityChestMP)tileentity).setLootTable(loot, rand.nextLong());
+                    ((TileEntityChestMP) tileentity).setLootTable(loot, rand.nextLong());
                 }
                 return true;
             }
@@ -1850,10 +1850,10 @@ public class StructureNibiruVillagePieces
         @Override
         public void buildComponent(StructureComponent component, List<StructureComponent> list, Random rand)
         {
-            this.generateAndAddRoadPiece((Start)component, list, rand, this.boundingBox.minX - 1, this.boundingBox.maxY - 4, this.boundingBox.minZ + 1, EnumFacing.WEST, this.getComponentType());
-            this.generateAndAddRoadPiece((Start)component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.maxY - 4, this.boundingBox.minZ + 1, EnumFacing.EAST, this.getComponentType());
-            this.generateAndAddRoadPiece((Start)component, list, rand, this.boundingBox.minX + 1, this.boundingBox.maxY - 4, this.boundingBox.minZ - 1, EnumFacing.NORTH, this.getComponentType());
-            this.generateAndAddRoadPiece((Start)component, list, rand, this.boundingBox.minX + 1, this.boundingBox.maxY - 4, this.boundingBox.maxZ + 1, EnumFacing.SOUTH, this.getComponentType());
+            this.generateAndAddRoadPiece((Start) component, list, rand, this.boundingBox.minX - 1, this.boundingBox.maxY - 4, this.boundingBox.minZ + 1, EnumFacing.WEST, this.getComponentType());
+            this.generateAndAddRoadPiece((Start) component, list, rand, this.boundingBox.maxX + 1, this.boundingBox.maxY - 4, this.boundingBox.minZ + 1, EnumFacing.EAST, this.getComponentType());
+            this.generateAndAddRoadPiece((Start) component, list, rand, this.boundingBox.minX + 1, this.boundingBox.maxY - 4, this.boundingBox.minZ - 1, EnumFacing.NORTH, this.getComponentType());
+            this.generateAndAddRoadPiece((Start) component, list, rand, this.boundingBox.minX + 1, this.boundingBox.maxY - 4, this.boundingBox.maxZ + 1, EnumFacing.SOUTH, this.getComponentType());
         }
 
         @Override

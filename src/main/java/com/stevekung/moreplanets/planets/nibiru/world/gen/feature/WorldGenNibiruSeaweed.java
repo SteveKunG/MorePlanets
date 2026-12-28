@@ -25,7 +25,7 @@ public class WorldGenNibiruSeaweed extends WorldGenerator
         {
             BlockPos pos1 = pos.add(rand.nextInt(8) - rand.nextInt(8), rand.nextInt(4) - rand.nextInt(4), rand.nextInt(8) - rand.nextInt(8));
 
-            if (world.getBlockState(pos1).getBlock() == MPBlocks.INFECTED_WATER_FLUID_BLOCK && pos1.getY() < 255 && ((BlockBushMP)this.flower.getBlock()).canBlockStay(world, pos1, this.flower))
+            if (world.getBlockState(pos1).getBlock() == MPBlocks.INFECTED_WATER_FLUID_BLOCK && pos1.getY() < 255 && ((BlockBushMP) this.flower.getBlock()).canBlockStay(world, pos1, this.flower))
             {
                 world.setBlockState(pos1, this.flower, 2);
             }

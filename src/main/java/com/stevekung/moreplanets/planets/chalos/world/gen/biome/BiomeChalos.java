@@ -45,7 +45,7 @@ public class BiomeChalos extends BiomeMP
         IBlockState topState = this.topBlock;
         IBlockState fillerState = this.fillerBlock;
         int j = -1;
-        int k = (int)(noiseVal / 3.0D + 3.0D + rand.nextDouble() * 0.25D);
+        int k = (int) (noiseVal / 3.0D + 3.0D + rand.nextDouble() * 0.25D);
         int x = chunkZ & 15;// WTF??
         int z = chunkX & 15;// WTF??
 

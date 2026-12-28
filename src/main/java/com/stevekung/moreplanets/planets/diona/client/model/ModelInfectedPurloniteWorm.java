@@ -63,11 +63,11 @@ public class ModelInfectedPurloniteWorm extends ModelBase
     @Override
     public void setRotationAngles(float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scale, Entity entity)
     {
-        this.body2.rotateAngleY = MathHelper.cos(ageInTicks * 0.9F + 2 * 0.15F * (float)Math.PI) * (float)Math.PI * 0.05F * 1;
-        this.body2.rotationPointX = MathHelper.sin(ageInTicks * 0.9F + 2 * 0.15F * (float)Math.PI) * (float)Math.PI * 0.2F;
-        this.body3.rotateAngleY = MathHelper.cos(ageInTicks * 0.9F + 3 * 0.15F * (float)Math.PI) * (float)Math.PI * 0.05F * 2;
-        this.body3.rotationPointX = MathHelper.sin(ageInTicks * 0.9F + 3 * 0.15F * (float)Math.PI) * (float)Math.PI * 0.2F * 1;
-        this.body4.rotateAngleY = MathHelper.cos(ageInTicks * 0.9F + 5 * 0.15F * (float)Math.PI) * (float)Math.PI * 0.05F * 4;
-        this.body4.rotationPointX = MathHelper.sin(ageInTicks * 0.9F + 5 * 0.15F * (float)Math.PI) * (float)Math.PI * 0.2F * 3;
+        this.body2.rotateAngleY = MathHelper.cos(ageInTicks * 0.9F + 2 * 0.15F * (float) Math.PI) * (float) Math.PI * 0.05F * 1;
+        this.body2.rotationPointX = MathHelper.sin(ageInTicks * 0.9F + 2 * 0.15F * (float) Math.PI) * (float) Math.PI * 0.2F;
+        this.body3.rotateAngleY = MathHelper.cos(ageInTicks * 0.9F + 3 * 0.15F * (float) Math.PI) * (float) Math.PI * 0.05F * 2;
+        this.body3.rotationPointX = MathHelper.sin(ageInTicks * 0.9F + 3 * 0.15F * (float) Math.PI) * (float) Math.PI * 0.2F * 1;
+        this.body4.rotateAngleY = MathHelper.cos(ageInTicks * 0.9F + 5 * 0.15F * (float) Math.PI) * (float) Math.PI * 0.05F * 4;
+        this.body4.rotationPointX = MathHelper.sin(ageInTicks * 0.9F + 5 * 0.15F * (float) Math.PI) * (float) Math.PI * 0.2F * 3;
     }
 }

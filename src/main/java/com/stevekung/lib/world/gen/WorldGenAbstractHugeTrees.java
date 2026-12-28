@@ -54,7 +54,7 @@ public abstract class WorldGenAbstractHugeTrees extends WorldGenAbstractTree
                 {
                     for (int l = -j; l <= j && flag; ++l)
                     {
-                        if (leavesPos.getY() + i < 0 || leavesPos.getY() + i >= 256 || !this.isReplaceable(world,leavesPos.add(k, i, l)))
+                        if (leavesPos.getY() + i < 0 || leavesPos.getY() + i >= 256 || !this.isReplaceable(world, leavesPos.add(k, i, l)))
                         {
                             flag = false;
                         }

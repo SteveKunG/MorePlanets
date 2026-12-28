@@ -35,22 +35,22 @@ import java.util.Random;
 public class StructureNibiruStrongholdPieces
 {
     private static final PieceWeight[] PIECE_WEIGHTS = {
-                    new PieceWeight(Straight.class, 40, 0), new PieceWeight(Prison.class, 5, 5), new PieceWeight(LeftTurn.class, 20, 0), new PieceWeight(RightTurn.class, 20, 0), new PieceWeight(RoomCrossing.class, 10, 6), new PieceWeight(StairsStraight.class, 5, 5), new PieceWeight(Stairs.class, 5, 5), new PieceWeight(Crossing.class, 5, 4), new PieceWeight(ChestCorridor.class, 5, 4), new PieceWeight(Library.class, 10, 2)
-                    {
-                        @Override
-                        public boolean canSpawnMoreStructuresOfType(int type)
-                        {
-                            return super.canSpawnMoreStructuresOfType(type) && type > 4;
-                        }
-                    }, new PieceWeight(PortalRoom.class, 20, 1)
-                    {
-                        @Override
-                        public boolean canSpawnMoreStructuresOfType(int type)
-                        {
-                            return super.canSpawnMoreStructuresOfType(type) && type > 5;
-                        }
-                    }
-            };
+            new PieceWeight(Straight.class, 40, 0), new PieceWeight(Prison.class, 5, 5), new PieceWeight(LeftTurn.class, 20, 0), new PieceWeight(RightTurn.class, 20, 0), new PieceWeight(RoomCrossing.class, 10, 6), new PieceWeight(StairsStraight.class, 5, 5), new PieceWeight(Stairs.class, 5, 5), new PieceWeight(Crossing.class, 5, 4), new PieceWeight(ChestCorridor.class, 5, 4), new PieceWeight(Library.class, 10, 2)
+    {
+        @Override
+        public boolean canSpawnMoreStructuresOfType(int type)
+        {
+            return super.canSpawnMoreStructuresOfType(type) && type > 4;
+        }
+    }, new PieceWeight(PortalRoom.class, 20, 1)
+    {
+        @Override
+        public boolean canSpawnMoreStructuresOfType(int type)
+        {
+            return super.canSpawnMoreStructuresOfType(type) && type > 5;
+        }
+    }
+    };
 
     private static final List<PieceWeight> structurePieceList = new ArrayList<>();
     private static Class<? extends Stronghold> strongComponentType;
@@ -272,7 +272,7 @@ public class StructureNibiruStrongholdPieces
         @Override
         public void buildComponent(StructureComponent component, List<StructureComponent> list, Random rand)
         {
-            this.getNextComponentNormal((Stairs2)component, list, rand, 1, 1);
+            this.getNextComponentNormal((Stairs2) component, list, rand, 1, 1);
         }
 
         @Override
@@ -454,23 +454,23 @@ public class StructureNibiruStrongholdPieces
                 j = 8 - j;
             }
 
-            this.getNextComponentNormal((Stairs2)component, list, rand, 5, 1);
+            this.getNextComponentNormal((Stairs2) component, list, rand, 5, 1);
 
             if (this.leftLow)
             {
-                this.getNextComponentX((Stairs2)component, list, rand, i, 1);
+                this.getNextComponentX((Stairs2) component, list, rand, i, 1);
             }
             if (this.leftHigh)
             {
-                this.getNextComponentX((Stairs2)component, list, rand, j, 7);
+                this.getNextComponentX((Stairs2) component, list, rand, j, 7);
             }
             if (this.rightLow)
             {
-                this.getNextComponentZ((Stairs2)component, list, rand, i, 1);
+                this.getNextComponentZ((Stairs2) component, list, rand, i, 1);
             }
             if (this.rightHigh)
             {
-                this.getNextComponentZ((Stairs2)component, list, rand, j, 7);
+                this.getNextComponentZ((Stairs2) component, list, rand, j, 7);
             }
         }
 
@@ -548,11 +548,11 @@ public class StructureNibiruStrongholdPieces
 
             if (facing != EnumFacing.NORTH && facing != EnumFacing.EAST)
             {
-                this.getNextComponentZ((Stairs2)component, list, rand, 1, 1);
+                this.getNextComponentZ((Stairs2) component, list, rand, 1, 1);
             }
             else
             {
-                this.getNextComponentX((Stairs2)component, list, rand, 1, 1);
+                this.getNextComponentX((Stairs2) component, list, rand, 1, 1);
             }
         }
 
@@ -891,7 +891,7 @@ public class StructureNibiruStrongholdPieces
 
                 if (tileentity instanceof TileEntityMobSpawner)
                 {
-                    ((TileEntityMobSpawner)tileentity).getSpawnerBaseLogic().setEntityId(EntityList.getKey(entity));
+                    ((TileEntityMobSpawner) tileentity).getSpawnerBaseLogic().setEntityId(EntityList.getKey(entity));
                 }
             }
         }
@@ -912,7 +912,7 @@ public class StructureNibiruStrongholdPieces
         @Override
         public void buildComponent(StructureComponent component, List<StructureComponent> list, Random rand)
         {
-            this.getNextComponentNormal((Stairs2)component, list, rand, 1, 1);
+            this.getNextComponentNormal((Stairs2) component, list, rand, 1, 1);
         }
 
         @Override
@@ -961,11 +961,11 @@ public class StructureNibiruStrongholdPieces
 
             if (facing != EnumFacing.NORTH && facing != EnumFacing.EAST)
             {
-                this.getNextComponentX((Stairs2)component, list, rand, 1, 1);
+                this.getNextComponentX((Stairs2) component, list, rand, 1, 1);
             }
             else
             {
-                this.getNextComponentZ((Stairs2)component, list, rand, 1, 1);
+                this.getNextComponentZ((Stairs2) component, list, rand, 1, 1);
             }
         }
 
@@ -1027,9 +1027,9 @@ public class StructureNibiruStrongholdPieces
         @Override
         public void buildComponent(StructureComponent component, List<StructureComponent> list, Random rand)
         {
-            this.getNextComponentNormal((Stairs2)component, list, rand, 4, 1);
-            this.getNextComponentX((Stairs2)component, list, rand, 1, 4);
-            this.getNextComponentZ((Stairs2)component, list, rand, 1, 4);
+            this.getNextComponentNormal((Stairs2) component, list, rand, 4, 1);
+            this.getNextComponentX((Stairs2) component, list, rand, 1, 4);
+            this.getNextComponentZ((Stairs2) component, list, rand, 1, 4);
         }
 
         @Override
@@ -1049,84 +1049,84 @@ public class StructureNibiruStrongholdPieces
 
                 switch (this.roomType)
                 {
-                case 0:
-                    this.createWasteTank(new BlockPos(this.getXWithOffset(5, 5), this.getYWithOffset(1), this.getZWithOffset(5, 5)), world, rand, box);
-                    this.setBlockState(world, MPBlocks.INFECTED_TORCH.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.WEST), 4, 3, 5, box);
-                    this.setBlockState(world, MPBlocks.INFECTED_TORCH.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.EAST), 6, 3, 5, box);
-                    this.setBlockState(world, MPBlocks.INFECTED_TORCH.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.SOUTH), 5, 3, 4, box);
-                    this.setBlockState(world, MPBlocks.INFECTED_TORCH.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.NORTH), 5, 3, 6, box);
-                    this.createJuicerEgg(4, 1, 4, world, box);
-                    this.createJuicerEgg(4, 1, 5, world, box);
-                    this.createJuicerEgg(4, 1, 6, world, box);
-                    this.createJuicerEgg(6, 1, 4, world, box);
-                    this.createJuicerEgg(6, 1, 5, world, box);
-                    this.createJuicerEgg(6, 1, 6, world, box);
-                    this.createJuicerEgg(5, 1, 4, world, box);
-                    this.createJuicerEgg(5, 1, 6, world, box);
-                    break;
-                case 1:
-                    for (int i1 = 0; i1 < 5; ++i1)
-                    {
-                        this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), 3, 1, 3 + i1, box);
-                        this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), 7, 1, 3 + i1, box);
-                        this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), 3 + i1, 1, 3, box);
-                        this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), 3 + i1, 1, 7, box);
-                    }
-                    this.createWasteTank(new BlockPos(this.getXWithOffset(5, 5), this.getYWithOffset(1), this.getZWithOffset(5, 5)), world, rand, box);
-                    this.setBlockState(world, MPBlocks.INFECTED_WATER_FLUID_BLOCK.getDefaultState(), 5, 4, 5, box);
-                    break;
-                case 2:
-                    for (int i = 1; i <= 9; ++i)
-                    {
-                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 1, 3, i, box);
-                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 9, 3, i, box);
-                    }
-                    for (int j = 1; j <= 9; ++j)
-                    {
-                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), j, 3, 1, box);
-                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), j, 3, 9, box);
-                    }
-
-                    this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 5, 1, 4, box);
-                    this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 5, 1, 6, box);
-                    this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 5, 3, 4, box);
-                    this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 5, 3, 6, box);
-                    this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 4, 1, 5, box);
-                    this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 6, 1, 5, box);
-                    this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 4, 3, 5, box);
-                    this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 6, 3, 5, box);
-
-                    for (int k = 1; k <= 3; ++k)
-                    {
-                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 4, k, 4, box);
-                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 6, k, 4, box);
-                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 4, k, 6, box);
-                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 6, k, 6, box);
-                    }
-
-                    this.setBlockState(world, MPBlocks.INFECTED_TORCH.getDefaultState(), 5, 3, 5, box);
-
-                    for (int l = 2; l <= 8; ++l)
-                    {
-                        this.setBlockState(world, MPBlocks.INFECTED_OAK_PLANKS.getDefaultState(), 2, 3, l, box);
-                        this.setBlockState(world, MPBlocks.INFECTED_OAK_PLANKS.getDefaultState(), 3, 3, l, box);
-
-                        if (l <= 3 || l >= 7)
+                    case 0:
+                        this.createWasteTank(new BlockPos(this.getXWithOffset(5, 5), this.getYWithOffset(1), this.getZWithOffset(5, 5)), world, rand, box);
+                        this.setBlockState(world, MPBlocks.INFECTED_TORCH.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.WEST), 4, 3, 5, box);
+                        this.setBlockState(world, MPBlocks.INFECTED_TORCH.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.EAST), 6, 3, 5, box);
+                        this.setBlockState(world, MPBlocks.INFECTED_TORCH.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.SOUTH), 5, 3, 4, box);
+                        this.setBlockState(world, MPBlocks.INFECTED_TORCH.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.NORTH), 5, 3, 6, box);
+                        this.createJuicerEgg(4, 1, 4, world, box);
+                        this.createJuicerEgg(4, 1, 5, world, box);
+                        this.createJuicerEgg(4, 1, 6, world, box);
+                        this.createJuicerEgg(6, 1, 4, world, box);
+                        this.createJuicerEgg(6, 1, 5, world, box);
+                        this.createJuicerEgg(6, 1, 6, world, box);
+                        this.createJuicerEgg(5, 1, 4, world, box);
+                        this.createJuicerEgg(5, 1, 6, world, box);
+                        break;
+                    case 1:
+                        for (int i1 = 0; i1 < 5; ++i1)
                         {
-                            this.setBlockState(world, MPBlocks.INFECTED_OAK_PLANKS.getDefaultState(), 4, 3, l, box);
-                            this.setBlockState(world, MPBlocks.INFECTED_OAK_PLANKS.getDefaultState(), 5, 3, l, box);
-                            this.setBlockState(world, MPBlocks.INFECTED_OAK_PLANKS.getDefaultState(), 6, 3, l, box);
+                            this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), 3, 1, 3 + i1, box);
+                            this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), 7, 1, 3 + i1, box);
+                            this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), 3 + i1, 1, 3, box);
+                            this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), 3 + i1, 1, 7, box);
+                        }
+                        this.createWasteTank(new BlockPos(this.getXWithOffset(5, 5), this.getYWithOffset(1), this.getZWithOffset(5, 5)), world, rand, box);
+                        this.setBlockState(world, MPBlocks.INFECTED_WATER_FLUID_BLOCK.getDefaultState(), 5, 4, 5, box);
+                        break;
+                    case 2:
+                        for (int i = 1; i <= 9; ++i)
+                        {
+                            this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 1, 3, i, box);
+                            this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 9, 3, i, box);
+                        }
+                        for (int j = 1; j <= 9; ++j)
+                        {
+                            this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), j, 3, 1, box);
+                            this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), j, 3, 9, box);
                         }
 
-                        this.setBlockState(world, MPBlocks.INFECTED_OAK_PLANKS.getDefaultState(), 7, 3, l, box);
-                        this.setBlockState(world, MPBlocks.INFECTED_OAK_PLANKS.getDefaultState(), 8, 3, l, box);
-                    }
+                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 5, 1, 4, box);
+                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 5, 1, 6, box);
+                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 5, 3, 4, box);
+                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 5, 3, 6, box);
+                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 4, 1, 5, box);
+                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 6, 1, 5, box);
+                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 4, 3, 5, box);
+                        this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 6, 3, 5, box);
 
-                    IBlockState iblockstate = Blocks.LADDER.getDefaultState().withProperty(BlockLadder.FACING, EnumFacing.WEST);
-                    this.setBlockState(world, iblockstate, 9, 1, 3, box);
-                    this.setBlockState(world, iblockstate, 9, 2, 3, box);
-                    this.setBlockState(world, iblockstate, 9, 3, 3, box);
-                    this.generateChest(world, box, rand, 3, 4, 8, MPLootTables.NIBIRU_STRONGHOLD_CROSSING);
+                        for (int k = 1; k <= 3; ++k)
+                        {
+                            this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 4, k, 4, box);
+                            this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 6, k, 4, box);
+                            this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 4, k, 6, box);
+                            this.setBlockState(world, MPBlocks.NIBIRU_COBBLESTONE.getDefaultState(), 6, k, 6, box);
+                        }
+
+                        this.setBlockState(world, MPBlocks.INFECTED_TORCH.getDefaultState(), 5, 3, 5, box);
+
+                        for (int l = 2; l <= 8; ++l)
+                        {
+                            this.setBlockState(world, MPBlocks.INFECTED_OAK_PLANKS.getDefaultState(), 2, 3, l, box);
+                            this.setBlockState(world, MPBlocks.INFECTED_OAK_PLANKS.getDefaultState(), 3, 3, l, box);
+
+                            if (l <= 3 || l >= 7)
+                            {
+                                this.setBlockState(world, MPBlocks.INFECTED_OAK_PLANKS.getDefaultState(), 4, 3, l, box);
+                                this.setBlockState(world, MPBlocks.INFECTED_OAK_PLANKS.getDefaultState(), 5, 3, l, box);
+                                this.setBlockState(world, MPBlocks.INFECTED_OAK_PLANKS.getDefaultState(), 6, 3, l, box);
+                            }
+
+                            this.setBlockState(world, MPBlocks.INFECTED_OAK_PLANKS.getDefaultState(), 7, 3, l, box);
+                            this.setBlockState(world, MPBlocks.INFECTED_OAK_PLANKS.getDefaultState(), 8, 3, l, box);
+                        }
+
+                        IBlockState iblockstate = Blocks.LADDER.getDefaultState().withProperty(BlockLadder.FACING, EnumFacing.WEST);
+                        this.setBlockState(world, iblockstate, 9, 1, 3, box);
+                        this.setBlockState(world, iblockstate, 9, 2, 3, box);
+                        this.setBlockState(world, iblockstate, 9, 3, 3, box);
+                        this.generateChest(world, box, rand, 3, 4, 8, MPLootTables.NIBIRU_STRONGHOLD_CROSSING);
                 }
                 return true;
             }
@@ -1184,7 +1184,7 @@ public class StructureNibiruStrongholdPieces
             {
                 strongComponentType = Crossing.class;
             }
-            this.getNextComponentNormal((Stairs2)component, list, rand, 1, 1);
+            this.getNextComponentNormal((Stairs2) component, list, rand, 1, 1);
         }
 
         @Override
@@ -1256,7 +1256,7 @@ public class StructureNibiruStrongholdPieces
         @Override
         public void buildComponent(StructureComponent component, List<StructureComponent> list, Random rand)
         {
-            this.getNextComponentNormal((Stairs2)component, list, rand, 1, 1);
+            this.getNextComponentNormal((Stairs2) component, list, rand, 1, 1);
         }
 
         @Override
@@ -1368,15 +1368,15 @@ public class StructureNibiruStrongholdPieces
         @Override
         public void buildComponent(StructureComponent component, List<StructureComponent> list, Random rand)
         {
-            this.getNextComponentNormal((Stairs2)component, list, rand, 1, 1);
+            this.getNextComponentNormal((Stairs2) component, list, rand, 1, 1);
 
             if (this.expandsX)
             {
-                this.getNextComponentX((Stairs2)component, list, rand, 1, 2);
+                this.getNextComponentX((Stairs2) component, list, rand, 1, 2);
             }
             if (this.expandsZ)
             {
-                this.getNextComponentZ((Stairs2)component, list, rand, 1, 2);
+                this.getNextComponentZ((Stairs2) component, list, rand, 1, 2);
             }
         }
 
@@ -1445,43 +1445,43 @@ public class StructureNibiruStrongholdPieces
         {
             switch (door)
             {
-            case OPENING:
-                this.fillWithBlocks(world, box, x, y, z, x + 3 - 1, y + 3 - 1, z, Blocks.AIR.getDefaultState(), Blocks.AIR.getDefaultState(), false);
-                break;
-            case WOOD_DOOR:
-                this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x, y, z, box);
-                this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x, y + 1, z, box);
-                this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x, y + 2, z, box);
-                this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 1, y + 2, z, box);
-                this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 2, y + 2, z, box);
-                this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 2, y + 1, z, box);
-                this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 2, y, z, box);
-                this.setBlockState(world, MPBlocks.INFECTED_OAK_DOOR.getDefaultState(), x + 1, y, z, box);
-                this.setBlockState(world, MPBlocks.INFECTED_OAK_DOOR.getDefaultState().withProperty(BlockDoor.HALF, BlockDoor.EnumDoorHalf.UPPER), x + 1, y + 1, z, box);
-                break;
-            case GRATES:
-                this.setBlockState(world, Blocks.AIR.getDefaultState(), x + 1, y, z, box);
-                this.setBlockState(world, Blocks.AIR.getDefaultState(), x + 1, y + 1, z, box);
-                this.setBlockState(world, Blocks.IRON_BARS.getDefaultState(), x, y, z, box);
-                this.setBlockState(world, Blocks.IRON_BARS.getDefaultState(), x, y + 1, z, box);
-                this.setBlockState(world, Blocks.IRON_BARS.getDefaultState(), x, y + 2, z, box);
-                this.setBlockState(world, Blocks.IRON_BARS.getDefaultState(), x + 1, y + 2, z, box);
-                this.setBlockState(world, Blocks.IRON_BARS.getDefaultState(), x + 2, y + 2, z, box);
-                this.setBlockState(world, Blocks.IRON_BARS.getDefaultState(), x + 2, y + 1, z, box);
-                this.setBlockState(world, Blocks.IRON_BARS.getDefaultState(), x + 2, y, z, box);
-                break;
-            case IRON_DOOR:
-                this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x, y, z, box);
-                this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x, y + 1, z, box);
-                this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x, y + 2, z, box);
-                this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 1, y + 2, z, box);
-                this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 2, y + 2, z, box);
-                this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 2, y + 1, z, box);
-                this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 2, y, z, box);
-                this.setBlockState(world, Blocks.IRON_DOOR.getDefaultState(), x + 1, y, z, box);
-                this.setBlockState(world, Blocks.IRON_DOOR.getDefaultState().withProperty(BlockDoor.HALF, BlockDoor.EnumDoorHalf.UPPER), x + 1, y + 1, z, box);
-                this.setBlockState(world, Blocks.STONE_BUTTON.getDefaultState().withProperty(BlockDirectional.FACING, EnumFacing.NORTH), x + 2, y + 1, z + 1, box);
-                this.setBlockState(world, Blocks.STONE_BUTTON.getDefaultState().withProperty(BlockDirectional.FACING, EnumFacing.SOUTH), x + 2, y + 1, z - 1, box);
+                case OPENING:
+                    this.fillWithBlocks(world, box, x, y, z, x + 3 - 1, y + 3 - 1, z, Blocks.AIR.getDefaultState(), Blocks.AIR.getDefaultState(), false);
+                    break;
+                case WOOD_DOOR:
+                    this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x, y, z, box);
+                    this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x, y + 1, z, box);
+                    this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x, y + 2, z, box);
+                    this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 1, y + 2, z, box);
+                    this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 2, y + 2, z, box);
+                    this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 2, y + 1, z, box);
+                    this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 2, y, z, box);
+                    this.setBlockState(world, MPBlocks.INFECTED_OAK_DOOR.getDefaultState(), x + 1, y, z, box);
+                    this.setBlockState(world, MPBlocks.INFECTED_OAK_DOOR.getDefaultState().withProperty(BlockDoor.HALF, BlockDoor.EnumDoorHalf.UPPER), x + 1, y + 1, z, box);
+                    break;
+                case GRATES:
+                    this.setBlockState(world, Blocks.AIR.getDefaultState(), x + 1, y, z, box);
+                    this.setBlockState(world, Blocks.AIR.getDefaultState(), x + 1, y + 1, z, box);
+                    this.setBlockState(world, Blocks.IRON_BARS.getDefaultState(), x, y, z, box);
+                    this.setBlockState(world, Blocks.IRON_BARS.getDefaultState(), x, y + 1, z, box);
+                    this.setBlockState(world, Blocks.IRON_BARS.getDefaultState(), x, y + 2, z, box);
+                    this.setBlockState(world, Blocks.IRON_BARS.getDefaultState(), x + 1, y + 2, z, box);
+                    this.setBlockState(world, Blocks.IRON_BARS.getDefaultState(), x + 2, y + 2, z, box);
+                    this.setBlockState(world, Blocks.IRON_BARS.getDefaultState(), x + 2, y + 1, z, box);
+                    this.setBlockState(world, Blocks.IRON_BARS.getDefaultState(), x + 2, y, z, box);
+                    break;
+                case IRON_DOOR:
+                    this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x, y, z, box);
+                    this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x, y + 1, z, box);
+                    this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x, y + 2, z, box);
+                    this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 1, y + 2, z, box);
+                    this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 2, y + 2, z, box);
+                    this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 2, y + 1, z, box);
+                    this.setBlockState(world, MPBlocks.INFECTED_STONE_BRICKS.getDefaultState(), x + 2, y, z, box);
+                    this.setBlockState(world, Blocks.IRON_DOOR.getDefaultState(), x + 1, y, z, box);
+                    this.setBlockState(world, Blocks.IRON_DOOR.getDefaultState().withProperty(BlockDoor.HALF, BlockDoor.EnumDoorHalf.UPPER), x + 1, y + 1, z, box);
+                    this.setBlockState(world, Blocks.STONE_BUTTON.getDefaultState().withProperty(BlockDirectional.FACING, EnumFacing.NORTH), x + 2, y + 1, z + 1, box);
+                    this.setBlockState(world, Blocks.STONE_BUTTON.getDefaultState().withProperty(BlockDirectional.FACING, EnumFacing.SOUTH), x + 2, y + 1, z - 1, box);
             }
         }
 
@@ -1500,7 +1500,7 @@ public class StructureNibiruStrongholdPieces
 
                 if (tile instanceof TileEntityChestMP)
                 {
-                    ((TileEntityChestMP)tile).setLootTable(lootTable, rand.nextLong());
+                    ((TileEntityChestMP) tile).setLootTable(lootTable, rand.nextLong());
                 }
                 return true;
             }
@@ -1516,12 +1516,12 @@ public class StructureNibiruStrongholdPieces
 
             switch (i)
             {
-            case 2:
-                return Door.WOOD_DOOR;
-            case 3:
-                return Door.GRATES;
-            case 4:
-                return Door.IRON_DOOR;
+                case 2:
+                    return Door.WOOD_DOOR;
+                case 3:
+                    return Door.GRATES;
+                case 4:
+                    return Door.IRON_DOOR;
                 default:
                     return Door.OPENING;
             }
@@ -1536,12 +1536,12 @@ public class StructureNibiruStrongholdPieces
             {
                 switch (facing)
                 {
-                case SOUTH:
-                    return generateAndAddPiece(stairs, component, rand, this.boundingBox.minX + x, this.boundingBox.minY + z, this.boundingBox.maxZ + 1, facing, this.getComponentType());
-                case WEST:
-                    return generateAndAddPiece(stairs, component, rand, this.boundingBox.minX - 1, this.boundingBox.minY + z, this.boundingBox.minZ + x, facing, this.getComponentType());
-                case EAST:
-                    return generateAndAddPiece(stairs, component, rand, this.boundingBox.maxX + 1, this.boundingBox.minY + z, this.boundingBox.minZ + x, facing, this.getComponentType());
+                    case SOUTH:
+                        return generateAndAddPiece(stairs, component, rand, this.boundingBox.minX + x, this.boundingBox.minY + z, this.boundingBox.maxZ + 1, facing, this.getComponentType());
+                    case WEST:
+                        return generateAndAddPiece(stairs, component, rand, this.boundingBox.minX - 1, this.boundingBox.minY + z, this.boundingBox.minZ + x, facing, this.getComponentType());
+                    case EAST:
+                        return generateAndAddPiece(stairs, component, rand, this.boundingBox.maxX + 1, this.boundingBox.minY + z, this.boundingBox.minZ + x, facing, this.getComponentType());
                     default:
                         return generateAndAddPiece(stairs, component, rand, this.boundingBox.minX + x, this.boundingBox.minY + z, this.boundingBox.minZ - 1, facing, this.getComponentType());
                 }

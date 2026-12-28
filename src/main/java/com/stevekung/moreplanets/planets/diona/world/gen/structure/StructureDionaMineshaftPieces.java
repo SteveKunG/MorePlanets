@@ -267,7 +267,7 @@ public class StructureDionaMineshaftPieces
 
                             if (tileentity instanceof TileEntityMobSpawner)
                             {
-                                ((TileEntityMobSpawner)tileentity).getSpawnerBaseLogic().setEntityId(EntityList.getKey(EntityInfectedPurloniteSpider.class));
+                                ((TileEntityMobSpawner) tileentity).getSpawnerBaseLogic().setEntityId(EntityList.getKey(EntityInfectedPurloniteSpider.class));
                             }
                         }
                     }
@@ -500,7 +500,7 @@ public class StructureDionaMineshaftPieces
         {
             for (int i = xMin; i <= x; ++i)
             {
-                if (this.getBlockStateFromPos(world, i,y + 1, z, box).getMaterial() == Material.AIR)
+                if (this.getBlockStateFromPos(world, i, y + 1, z, box).getMaterial() == Material.AIR)
                 {
                     return false;
                 }

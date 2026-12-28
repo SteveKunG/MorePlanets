@@ -26,7 +26,7 @@ public class EntityAINibiruVillagerInteract extends EntityAIWatchClosest2
     {
         super.startExecuting();
 
-        if (this.entity.canAbondonItems() && this.closestEntity instanceof EntityNibiruVillager && ((EntityNibiruVillager)this.closestEntity).wantsMoreFood())
+        if (this.entity.canAbondonItems() && this.closestEntity instanceof EntityNibiruVillager && ((EntityNibiruVillager) this.closestEntity).wantsMoreFood())
         {
             this.interactionDelay = 10;
         }

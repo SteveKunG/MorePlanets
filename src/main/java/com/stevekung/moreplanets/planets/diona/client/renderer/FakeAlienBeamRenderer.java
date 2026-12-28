@@ -55,7 +55,7 @@ public class FakeAlienBeamRenderer
         GlStateManager.depthMask(true);
         GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240.0F, 240.0F);
-        double d0 = (double)Minecraft.getMinecraft().world.getTotalWorldTime() + partialTicks;
+        double d0 = (double) Minecraft.getMinecraft().world.getTotalWorldTime() + partialTicks;
         double d1 = MathHelper.frac(-d0 * 0.2D - MathHelper.floor(-d0 * 0.1D));
         float red = 0.4F;
         float green = 0.6F;
@@ -73,7 +73,7 @@ public class FakeAlienBeamRenderer
         double d12;
         double d13;
         double d14 = -1.0D + d1;
-        double d15 = (float)512 * 512 * 2.5D + d14;
+        double d15 = (float) 512 * 512 * 2.5D + d14;
         GlStateManager.enableBlend();
         worldrenderer.begin(GLConstants.QUADS, DefaultVertexFormats.POSITION_TEX_COLOR);
         worldrenderer.pos(x + d4, y + k, z + d5).tex(1.0D, d15).color(red, green, blue, alpha).endVertex();
@@ -97,7 +97,7 @@ public class FakeAlienBeamRenderer
         GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
         GlStateManager.depthMask(false);
         d12 = -1.0D + d1;
-        d13 = (float)512 * 512 + d12;
+        d13 = (float) 512 * 512 + d12;
         worldrenderer.begin(GLConstants.QUADS, DefaultVertexFormats.POSITION_TEX_COLOR);
         worldrenderer.pos(x + 0.2D, y + k, z + 0.2D).tex(1.0D, d13).color(red, green, blue, 0.125F).endVertex();
         worldrenderer.pos(x + 0.2D, y, z + 0.2D).tex(1.0D, d12).color(red, green, blue, 0.125F).endVertex();

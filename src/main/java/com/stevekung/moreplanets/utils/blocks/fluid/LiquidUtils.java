@@ -35,7 +35,7 @@ public class LiquidUtils
 
         if (block instanceof IFluidBlock)
         {
-            filled = ((IFluidBlock)block).getFilledPercentage(player.world, pos);
+            filled = ((IFluidBlock) block).getFilledPercentage(player.world, pos);
         }
         else if (block instanceof BlockLiquid)
         {

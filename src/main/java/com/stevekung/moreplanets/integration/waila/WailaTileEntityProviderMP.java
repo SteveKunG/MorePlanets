@@ -64,7 +64,7 @@ public class WailaTileEntityProviderMP implements IWailaDataProvider, IWailaPlug
     }
 
     @Override
-    public ItemStack getWailaStack(IWailaDataAccessor accessor,	IWailaConfigHandler config)
+    public ItemStack getWailaStack(IWailaDataAccessor accessor, IWailaConfigHandler config)
     {
         return ItemStack.EMPTY;
     }

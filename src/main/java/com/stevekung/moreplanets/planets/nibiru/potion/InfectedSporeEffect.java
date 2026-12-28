@@ -37,7 +37,7 @@ public class InfectedSporeEffect extends PotionMP
 
             if (living instanceof EntityPlayer)
             {
-                ((EntityPlayer)living).addExhaustion(0.025F * (food + 1));
+                ((EntityPlayer) living).addExhaustion(0.025F * (food + 1));
             }
         }
     }

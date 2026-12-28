@@ -50,7 +50,7 @@ public class WorldProviderKoentus extends WorldProviderMP implements IExitHeight
     public float getStarBrightness(float partialTicks)
     {
         float angle = this.world.getCelestialAngle(partialTicks);
-        float value = 1.0F - (MathHelper.cos(angle * ((float)Math.PI * 2.0F)) * 2.0F + 0.25F);
+        float value = 1.0F - (MathHelper.cos(angle * ((float) Math.PI * 2.0F)) * 2.0F + 0.25F);
         value = MathHelper.clamp(value, 0.0F, 1.0F);
         return value * value * 0.75F;
     }
@@ -60,7 +60,7 @@ public class WorldProviderKoentus extends WorldProviderMP implements IExitHeight
     public float getSunBrightness(float partialTicks)
     {
         float angle = this.world.getCelestialAngle(partialTicks);
-        float value = 1.0F - (MathHelper.cos(angle * ((float)Math.PI * 2.0F)) * 2.0F + 0.25F);
+        float value = 1.0F - (MathHelper.cos(angle * ((float) Math.PI * 2.0F)) * 2.0F + 0.25F);
         value = MathHelper.clamp(value, 0.3F, 1.0F);
         value = 1.0F - value;
         return value * 0.8F;

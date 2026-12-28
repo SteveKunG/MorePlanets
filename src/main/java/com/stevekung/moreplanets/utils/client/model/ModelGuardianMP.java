@@ -62,23 +62,23 @@ public class ModelGuardianMP extends ModelBase
     {
         if (entity instanceof EntityGuardian)
         {
-            EntityGuardian entityguardian = (EntityGuardian)entity;
+            EntityGuardian entityguardian = (EntityGuardian) entity;
             float f6 = ageInTicks - entityguardian.ticksExisted;
-            this.guardianBody.rotateAngleY = netHeadYaw / (180F / (float)Math.PI);
-            this.guardianBody.rotateAngleX = headPitch / (180F / (float)Math.PI);
-            float[] afloat = {1.75F, 0.25F, 0.0F, 0.0F, 0.5F, 0.5F, 0.5F, 0.5F, 1.25F, 0.75F, 0.0F, 0.0F};
-            float[] afloat1 = {0.0F, 0.0F, 0.0F, 0.0F, 0.25F, 1.75F, 1.25F, 0.75F, 0.0F, 0.0F, 0.0F, 0.0F};
-            float[] afloat2 = {0.0F, 0.0F, 0.25F, 1.75F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.75F, 1.25F};
-            float[] afloat3 = {0.0F, 0.0F, 8.0F, -8.0F, -8.0F, 8.0F, 8.0F, -8.0F, 0.0F, 0.0F, 8.0F, -8.0F};
-            float[] afloat4 = { -8.0F, -8.0F, -8.0F, -8.0F, 0.0F, 0.0F, 0.0F, 0.0F, 8.0F, 8.0F, 8.0F, 8.0F};
-            float[] afloat5 = {8.0F, -8.0F, 0.0F, 0.0F, -8.0F, -8.0F, 8.0F, 8.0F, 8.0F, -8.0F, 0.0F, 0.0F};
+            this.guardianBody.rotateAngleY = netHeadYaw / (180F / (float) Math.PI);
+            this.guardianBody.rotateAngleX = headPitch / (180F / (float) Math.PI);
+            float[] afloat = { 1.75F, 0.25F, 0.0F, 0.0F, 0.5F, 0.5F, 0.5F, 0.5F, 1.25F, 0.75F, 0.0F, 0.0F };
+            float[] afloat1 = { 0.0F, 0.0F, 0.0F, 0.0F, 0.25F, 1.75F, 1.25F, 0.75F, 0.0F, 0.0F, 0.0F, 0.0F };
+            float[] afloat2 = { 0.0F, 0.0F, 0.25F, 1.75F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.75F, 1.25F };
+            float[] afloat3 = { 0.0F, 0.0F, 8.0F, -8.0F, -8.0F, 8.0F, 8.0F, -8.0F, 0.0F, 0.0F, 8.0F, -8.0F };
+            float[] afloat4 = { -8.0F, -8.0F, -8.0F, -8.0F, 0.0F, 0.0F, 0.0F, 0.0F, 8.0F, 8.0F, 8.0F, 8.0F };
+            float[] afloat5 = { 8.0F, -8.0F, 0.0F, 0.0F, -8.0F, -8.0F, 8.0F, 8.0F, 8.0F, -8.0F, 0.0F, 0.0F };
             float f7 = (1.0F - entityguardian.getSpikesAnimation(f6)) * 0.55F;
 
             for (int i = 0; i < 12; ++i)
             {
-                this.guardianSpines[i].rotateAngleX = (float)Math.PI * afloat[i];
-                this.guardianSpines[i].rotateAngleY = (float)Math.PI * afloat1[i];
-                this.guardianSpines[i].rotateAngleZ = (float)Math.PI * afloat2[i];
+                this.guardianSpines[i].rotateAngleX = (float) Math.PI * afloat[i];
+                this.guardianSpines[i].rotateAngleY = (float) Math.PI * afloat1[i];
+                this.guardianSpines[i].rotateAngleZ = (float) Math.PI * afloat2[i];
                 this.guardianSpines[i].rotationPointX = afloat3[i] * (1.0F + MathHelper.cos(ageInTicks * 1.5F + i) * 0.01F - f7);
                 this.guardianSpines[i].rotationPointY = 16.0F + afloat4[i] * (1.0F + MathHelper.cos(ageInTicks * 1.5F + i) * 0.01F - f7);
                 this.guardianSpines[i].rotationPointZ = afloat5[i] * (1.0F + MathHelper.cos(ageInTicks * 1.5F + i) * 0.01F - f7);
@@ -107,18 +107,18 @@ public class ModelGuardianMP extends ModelBase
                 }
                 Vec3d vec32 = entity.getLook(0.0F);
                 vec32 = new Vec3d(vec32.x, 0.0D, vec32.z);
-                Vec3d vec33 = new Vec3d(vec31.x - vec3.x, 0.0D, vec31.z - vec3.z).normalize().rotateYaw((float)Math.PI / 2F);
+                Vec3d vec33 = new Vec3d(vec31.x - vec3.x, 0.0D, vec31.z - vec3.z).normalize().rotateYaw((float) Math.PI / 2F);
                 double d1 = vec32.dotProduct(vec33);
-                this.guardianEye.rotationPointX = MathHelper.sqrt((float)Math.abs(d1)) * 2.0F * (float)Math.signum(d1);
+                this.guardianEye.rotationPointX = MathHelper.sqrt((float) Math.abs(d1)) * 2.0F * (float) Math.signum(d1);
             }
             this.guardianEye.showModel = true;
             float f8 = entityguardian.getTailAnimation(f6);
-            this.guardianTail[0].rotateAngleY = MathHelper.sin(f8) * (float)Math.PI * 0.05F;
-            this.guardianTail[1].rotateAngleY = MathHelper.sin(f8) * (float)Math.PI * 0.1F;
+            this.guardianTail[0].rotateAngleY = MathHelper.sin(f8) * (float) Math.PI * 0.05F;
+            this.guardianTail[1].rotateAngleY = MathHelper.sin(f8) * (float) Math.PI * 0.1F;
             this.guardianTail[1].rotationPointX = -1.5F;
             this.guardianTail[1].rotationPointY = 0.5F;
             this.guardianTail[1].rotationPointZ = 14.0F;
-            this.guardianTail[2].rotateAngleY = MathHelper.sin(f8) * (float)Math.PI * 0.15F;
+            this.guardianTail[2].rotateAngleY = MathHelper.sin(f8) * (float) Math.PI * 0.15F;
             this.guardianTail[2].rotationPointX = 0.5F;
             this.guardianTail[2].rotationPointY = 0.5F;
             this.guardianTail[2].rotationPointZ = 6.0F;

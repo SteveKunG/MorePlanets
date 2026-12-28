@@ -52,8 +52,8 @@ public class ModelCheeseCubeEyeBoss extends ModelBase
     private void updateRotation(Entity entity, float ageInTicks)
     {
         float partialTicks = entity.ticksExisted + ageInTicks;
-        float z = (float)Math.PI * 0.05F;
-        float z1 = (float)Math.PI * -0.05F;
+        float z = (float) Math.PI * 0.05F;
+        float z1 = (float) Math.PI * -0.05F;
         this.body1.offsetZ = -0.025F;
         this.body3.offsetZ = 0.025F;
         this.body1.rotateAngleZ = partialTicks * z + (float) (Math.PI / 8);

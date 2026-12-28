@@ -81,7 +81,7 @@ public class BlockCreep extends BlockFallingMP implements ITileEntityProvider
                 {
                     double x = pos.getX() + rand.nextDouble();
                     double z = pos.getZ() + rand.nextDouble();
-                    MorePlanetsMod.PROXY.spawnParticle(EnumParticleTypesMP.GRAVITY_HARVESTER, x, pos.getY(), z, new Object[] {true});
+                    MorePlanetsMod.PROXY.spawnParticle(EnumParticleTypesMP.GRAVITY_HARVESTER, x, pos.getY(), z, new Object[] { true });
                 }
             }
             if (!world.getBlockState(pos.down()).isSideSolid(world, pos.down(), EnumFacing.DOWN))
@@ -90,7 +90,7 @@ public class BlockCreep extends BlockFallingMP implements ITileEntityProvider
                 {
                     double x = pos.getX() + rand.nextDouble();
                     double z = pos.getZ() + rand.nextDouble();
-                    MorePlanetsMod.PROXY.spawnParticle(EnumParticleTypesMP.GRAVITY_HARVESTER, x, pos.getY() - 1, z, new Object[] {false});
+                    MorePlanetsMod.PROXY.spawnParticle(EnumParticleTypesMP.GRAVITY_HARVESTER, x, pos.getY() - 1, z, new Object[] { false });
                 }
             }
         }
@@ -142,7 +142,9 @@ public class BlockCreep extends BlockFallingMP implements ITileEntityProvider
                 for (blockpos = pos.down(); (world.isAirBlock(blockpos) || world.getBlockState(blockpos.down()).getBlock() == MPBlocks.GRAVITY_CREEP_VINES || BlockFalling.canFallThrough(world.getBlockState(blockpos))) &&
                         world.getBlockState(blockpos.north()).getBlock() != MPBlocks.GRAVITY_CREEP_BLOCK && world.getBlockState(blockpos.east()).getBlock() != MPBlocks.GRAVITY_CREEP_BLOCK && world.getBlockState(blockpos.south()).getBlock() != MPBlocks.GRAVITY_CREEP_BLOCK && world.getBlockState(blockpos.west()).getBlock() != MPBlocks.GRAVITY_CREEP_BLOCK && world.getBlockState(blockpos.up()).getBlock() != MPBlocks.GRAVITY_CREEP_BLOCK
                         && world.getBlockState(blockpos.north()).getBlock() != MPBlocks.GRAVITY_CREEP_EXTRACTOR && world.getBlockState(blockpos.east()).getBlock() != MPBlocks.GRAVITY_CREEP_EXTRACTOR && world.getBlockState(blockpos.south()).getBlock() != MPBlocks.GRAVITY_CREEP_EXTRACTOR && world.getBlockState(blockpos.west()).getBlock() != MPBlocks.GRAVITY_CREEP_EXTRACTOR && world.getBlockState(blockpos.up()).getBlock() != MPBlocks.GRAVITY_CREEP_EXTRACTOR
-                        && blockpos.getY() > 0; blockpos = blockpos.down()) {}
+                        && blockpos.getY() > 0; blockpos = blockpos.down())
+                {
+                }
 
                 if (blockpos.getY() > 0)
                 {
@@ -176,7 +178,9 @@ public class BlockCreep extends BlockFallingMP implements ITileEntityProvider
                 world.setBlockToAir(pos);
                 BlockPos blockpos;
 
-                for (blockpos = pos.up(); (world.isAirBlock(blockpos) || BlockFalling.canFallThrough(world.getBlockState(blockpos))) && world.getBlockState(blockpos.north()).getBlock() != MPBlocks.CREEP_BLOCK && world.getBlockState(blockpos.east()).getBlock() != MPBlocks.CREEP_BLOCK && world.getBlockState(blockpos.south()).getBlock() != MPBlocks.CREEP_BLOCK && world.getBlockState(blockpos.west()).getBlock() != MPBlocks.CREEP_BLOCK && world.getBlockState(blockpos.down()).getBlock() != MPBlocks.CREEP_BLOCK && blockpos.getY() > 0; blockpos = blockpos.up()) {}
+                for (blockpos = pos.up(); (world.isAirBlock(blockpos) || BlockFalling.canFallThrough(world.getBlockState(blockpos))) && world.getBlockState(blockpos.north()).getBlock() != MPBlocks.CREEP_BLOCK && world.getBlockState(blockpos.east()).getBlock() != MPBlocks.CREEP_BLOCK && world.getBlockState(blockpos.south()).getBlock() != MPBlocks.CREEP_BLOCK && world.getBlockState(blockpos.west()).getBlock() != MPBlocks.CREEP_BLOCK && world.getBlockState(blockpos.down()).getBlock() != MPBlocks.CREEP_BLOCK && blockpos.getY() > 0; blockpos = blockpos.up())
+                {
+                }
 
                 if (blockpos.getY() < 256)
                 {

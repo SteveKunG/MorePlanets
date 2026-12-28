@@ -40,7 +40,7 @@ public class CraftingManagerMP
     protected static void addBlockRecipe()
     {
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.SPACE_WARP_PAD, 9), new Object[] { "PPP", "MMM", 'P', new ItemStack(AsteroidsItems.basicItem, 1, 5), 'M', new ItemStack(GCBlocks.basicBlock, 1, 12) });
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', "glass", 'D', "compressedDesh"});
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', "glass", 'D', "compressedDesh" });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.POLISHED_TIN_DECORATION_BLOCK, 4), new Object[] { "TT", "TT", 'T', new ItemStack(GCBlocks.basicBlock, 1, 4) });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.POLISHED_ALUMINUM_DECORATION_BLOCK, 8), new Object[] { "TTT", "TAT", "TTT", 'T', MPBlocks.POLISHED_TIN_DECORATION_BLOCK, 'A', new ItemStack(GCItems.basicItem, 1, 8) });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.DARK_ENERGY_RECEIVER), new Object[] { "HPH", "SCS", "ITI", 'H', new ItemStack(AsteroidsItems.basicItem, 1, 5), 'P', GCItems.flagPole, 'S', new ItemStack(GCItems.basicItem, 1, 1), 'C', MPItems.SPACE_WARPER_CORE, 'I', "ingotIron", 'T', new ItemStack(AsteroidsItems.basicItem, 1, 5) });
@@ -87,40 +87,40 @@ public class CraftingManagerMP
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.OSCALEA_SLAB, 6), "wooden_slab", new Object[] { "XXX", 'X', MPBlocks.OSCALEA_PLANKS });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.FROLIA_SLAB, 6), "wooden_slab", new Object[] { "XXX", 'X', MPBlocks.FROLIA_PLANKS });
 
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.WHITE_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeWhite"});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.ORANGE_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeOrange"});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.MAGENTA_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeMagenta"});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.LIGHT_BLUE_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeLightBlue"});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.YELLOW_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeYellow"});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.LIME_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeLime"});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.PINK_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyePink"});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.GRAY_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeGray"});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.SILVER_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeLightGray"});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.CYAN_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeCyan"});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.PURPLE_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyePurple"});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.BLUE_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeBlue"});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.BROWN_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeBrown"});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.GREEN_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeGreen"});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.RED_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeRed"});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.BLACK_TINTED_GLASS, 8), "tinted_glass", new Object[] {"III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeBlack"});
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.WHITE_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeWhite" });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.ORANGE_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeOrange" });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.MAGENTA_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeMagenta" });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.LIGHT_BLUE_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeLightBlue" });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.YELLOW_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeYellow" });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.LIME_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeLime" });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.PINK_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyePink" });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.GRAY_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeGray" });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.SILVER_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeLightGray" });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.CYAN_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeCyan" });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.PURPLE_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyePurple" });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.BLUE_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeBlue" });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.BROWN_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeBrown" });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.GREEN_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeGreen" });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.RED_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeRed" });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.BLACK_TINTED_GLASS, 8), "tinted_glass", new Object[] { "III", "IDI", "III", 'I', MPBlocks.TINTED_GLASS, 'D', "dyeBlack" });
 
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.WHITE_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.WHITE_TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.ORANGE_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.ORANGE_TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.MAGENTA_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.MAGENTA_TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.LIGHT_BLUE_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.LIGHT_BLUE_TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.YELLOW_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.YELLOW_TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.LIME_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.LIME_TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.PINK_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.PINK_TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.GRAY_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.GRAY_TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.SILVER_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.SILVER_TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.CYAN_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.CYAN_TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.PURPLE_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.PURPLE_TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.BLUE_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.BLUE_TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.BROWN_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.BROWN_TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.GREEN_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.GREEN_TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.RED_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.RED_TINTED_GLASS});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.BLACK_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] {"GGG", "GGG", 'G', MPBlocks.BLACK_TINTED_GLASS});
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.WHITE_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.WHITE_TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.ORANGE_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.ORANGE_TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.MAGENTA_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.MAGENTA_TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.LIGHT_BLUE_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.LIGHT_BLUE_TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.YELLOW_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.YELLOW_TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.LIME_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.LIME_TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.PINK_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.PINK_TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.GRAY_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.GRAY_TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.SILVER_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.SILVER_TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.CYAN_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.CYAN_TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.PURPLE_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.PURPLE_TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.BLUE_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.BLUE_TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.BROWN_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.BROWN_TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.GREEN_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.GREEN_TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.RED_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.RED_TINTED_GLASS });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.BLACK_TINTED_GLASS_PANE, 16), "tinted_glass_pane", new Object[] { "GGG", "GGG", 'G', MPBlocks.BLACK_TINTED_GLASS });
 
         RecipeHelper.addRecipe(new ItemStack(MPItems.EMPTY_CAPSULE), "capsule", new Object[] { " C", "X ", 'C', new ItemStack(GCItems.canister), 'X', "ingotIron" });
         RecipeHelper.addShapelessRecipe(new ItemStack(MPItems.INFECTED_SPORE_PROTECTION_CAPSULE), "capsule", MPItems.EMPTY_CAPSULE, MPItems.CHEESE_SPORE_BERRY, MPBlocks.CHEESE_SPORE_FLOWER, Blocks.BROWN_MUSHROOM);
@@ -150,7 +150,7 @@ public class CraftingManagerMP
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.CHALOS_COBBLESTONE_STAIRS, 4), "cobblestone_stairs", new Object[] { "X  ", "XX ", "XXX", 'X', MPBlocks.CHALOS_COBBLESTONE });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.CHALOS_DUNGEON_BRICK_STAIRS, 4), "dungeon_brick_stairs", new Object[] { "X  ", "XX ", "XXX", 'X', MPBlocks.CHALOS_DUNGEON_BRICK });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.CHEESE_SPORE_STAIRS, 4), "wooden_stairs", new Object[] { "X  ", "XX ", "XXX", 'X', MPBlocks.CHEESE_SPORE_PLANKS });
-        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.CHEESE_SPORE_PLANKS, 4), "planks", MPBlocks.CHEESE_SPORE_STEM );
+        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.CHEESE_SPORE_PLANKS, 4), "planks", MPBlocks.CHEESE_SPORE_STEM);
 
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.INFECTED_OAK_PRESSURE_PLATE), new Object[] { "XX", 'X', "infectedPlank" });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.ALIEN_BERRY_OAK_PRESSURE_PLATE), new Object[] { "XX", 'X', MPBlocks.ALIEN_BERRY_OAK_PLANKS });
@@ -179,9 +179,9 @@ public class CraftingManagerMP
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.ALIEN_BERRY_CHEST), new Object[] { "XXX", "X X", "XXX", 'X', MPBlocks.ALIEN_BERRY_OAK_PLANKS });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.INFECTED_SNOW_LAYER, 6), new Object[] { "XXX", 'X', MPBlocks.INFECTED_SNOW });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.PURIFIED_SNOW_LAYER, 6), new Object[] { "XXX", 'X', MPBlocks.PURIFIED_SNOW });
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.INFECTED_TORCH, 4), new Object[] { "C", "S", 'S', "stickWood", 'C', MPItems.INFECTED_COAL});
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.INFECTED_TORCH, 4), new Object[] { "C", "S", 'S', "stickWood", 'C', MPItems.INFECTED_COAL });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.INFECTED_TORCH, 4), null, "infected_torch_from_charcoal", "C", "S", 'S', "stickWood", 'C', MPItems.INFECTED_CHARCOAL);
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.INFECTED_FURNACE), new Object[] { "XXX", "X X", "XXX", 'X', MPBlocks.NIBIRU_COBBLESTONE});
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.INFECTED_FURNACE), new Object[] { "XXX", "X X", "XXX", 'X', MPBlocks.NIBIRU_COBBLESTONE });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.INFECTED_PRISMARINE_SLAB, 6), new Object[] { "XXX", 'X', MPBlocks.INFECTED_PRISMARINE });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.INFECTED_PRISMARINE_BRICK_SLAB, 6), new Object[] { "XXX", 'X', MPBlocks.INFECTED_PRISMARINE_BRICKS });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.INFECTED_DARK_PRISMARINE_SLAB, 6), new Object[] { "XXX", 'X', MPBlocks.INFECTED_DARK_PRISMARINE });
@@ -195,8 +195,8 @@ public class CraftingManagerMP
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.INFECTED_CHISELED_SANDSTONE), new Object[] { "X", "X", 'X', MPBlocks.INFECTED_SANDSTONE_SLAB });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.NUCLEAR_WASTE_GENERATOR), new Object[] { "PXP", "ATA", "IWI", 'W', new ItemStack(GCItems.basicItem, 1, 14), 'I', new ItemStack(GCBlocks.aluminumWire, 1, 1), 'T', MPBlocks.NUCLEAR_WASTE_TANK, 'A', MPItems.ALIEN_MINER_PART, 'P', new ItemStack(AsteroidsItems.basicItem, 1, 5), 'X', MPItems.MULTALIC_CRYSTAL_PIECES });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.MULTALIC_CRYSTAL_BLOCK), new Object[] { "XXX", "XXX", "XXX", 'X', MPItems.MULTALIC_CRYSTAL_PIECES });
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.TERRASTONE_FURNACE), new Object[] { "XXX", "X X", "XXX", 'X', MPBlocks.TERRASTONE});
-        RecipeHelper.addRecipe(new ItemStack(MPBlocks.SEALABLE_NUCLEAR_WASTE_ROD, 16), new Object[] { "TGT", "GWG", "TGT", 'T', new ItemStack(GCBlocks.basicBlock, 1, 4), 'G', "blockGlassLightGray", 'W', MPItems.NUCLEAR_WASTE_ROD});
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.TERRASTONE_FURNACE), new Object[] { "XXX", "X X", "XXX", 'X', MPBlocks.TERRASTONE });
+        RecipeHelper.addRecipe(new ItemStack(MPBlocks.SEALABLE_NUCLEAR_WASTE_ROD, 16), new Object[] { "TGT", "GWG", "TGT", 'T', new ItemStack(GCBlocks.basicBlock, 1, 4), 'G', "blockGlassLightGray", 'W', MPItems.NUCLEAR_WASTE_ROD });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.NIBIRU_COBBLESTONE_STAIRS, 4), "cobblestone_stairs", new Object[] { "X  ", "XX ", "XXX", 'X', MPBlocks.NIBIRU_COBBLESTONE });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.NIBIRU_DUNGEON_BRICK_STAIRS, 4), "dungeon_brick_stairs", new Object[] { "X  ", "XX ", "XXX", 'X', MPBlocks.NIBIRU_DUNGEON_BRICK });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.INFECTED_STONE_BRICKS_STAIRS, 4), new Object[] { "X  ", "XX ", "XXX", 'X', MPBlocks.INFECTED_STONE_BRICKS });
@@ -211,18 +211,18 @@ public class CraftingManagerMP
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.TERRASTONE_STAIRS, 4), new Object[] { "X  ", "XX ", "XXX", 'X', MPBlocks.TERRASTONE });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.INFECTED_SANDSTONE_STAIRS, 4), new Object[] { "X  ", "XX ", "XXX", 'X', "sandstoneNibiru" });
 
-        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.INFECTED_OAK_PLANKS, 4), "planks", MPBlocks.INFECTED_OAK_LOG );
-        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.INFECTED_OAK_PLANKS, 4), "planks", "infected_oak_planks_from_jungle_log", MPBlocks.INFECTED_JUNGLE_LOG );
-        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.ALIEN_BERRY_OAK_PLANKS, 4), "planks", MPBlocks.ALIEN_BERRY_OAK_LOG );
-        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.NIBIRU_VEIN_COBBLESTONE), MPBlocks.NIBIRU_COBBLESTONE, MPBlocks.INFECTED_VINES );
-        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.INFECTED_VEIN_STONE_BRICKS), MPBlocks.INFECTED_STONE_BRICKS, MPBlocks.INFECTED_VINES );
-        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 1, EnumDyeColor.GREEN.getDyeDamage()), null, "green_dye_from_pure_herb", MPBlocks.PURE_HERB );
-        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 1, EnumDyeColor.LIGHT_BLUE.getDyeDamage()), null, "light_blue_dye_from_terrapuff_herb", MPBlocks.TERRAPUFF_HERB );
-        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 1, EnumDyeColor.PINK.getDyeDamage()), null, "pink_dye_from_batasia_dandelion", MPBlocks.BATASIA_DANDELION );
-        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 1, EnumDyeColor.ORANGE.getDyeDamage()), null, "orange_dye_from_pyolonia", MPBlocks.PYOLONIA );
-        RecipeHelper.addShapelessRecipe(new ItemStack(MPItems.BLUE_DYE), null, "blue_dye_from_philipy", MPBlocks.PHILIPY );
-        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 2, EnumDyeColor.ORANGE.getDyeDamage()), null, "orange_dye_from_orange_rose_bush", MPBlocks.INFECTED_ORANGE_ROSE_BUSH );
-        RecipeHelper.addShapelessRecipe(new ItemStack(MPItems.NIBIRU_DUNGEON_KEY), MPItems.NIBIRU_DUNGEON_KEY_BLADE, MPItems.NIBIRU_DUNGEON_KEY_BOW );
+        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.INFECTED_OAK_PLANKS, 4), "planks", MPBlocks.INFECTED_OAK_LOG);
+        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.INFECTED_OAK_PLANKS, 4), "planks", "infected_oak_planks_from_jungle_log", MPBlocks.INFECTED_JUNGLE_LOG);
+        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.ALIEN_BERRY_OAK_PLANKS, 4), "planks", MPBlocks.ALIEN_BERRY_OAK_LOG);
+        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.NIBIRU_VEIN_COBBLESTONE), MPBlocks.NIBIRU_COBBLESTONE, MPBlocks.INFECTED_VINES);
+        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.INFECTED_VEIN_STONE_BRICKS), MPBlocks.INFECTED_STONE_BRICKS, MPBlocks.INFECTED_VINES);
+        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 1, EnumDyeColor.GREEN.getDyeDamage()), null, "green_dye_from_pure_herb", MPBlocks.PURE_HERB);
+        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 1, EnumDyeColor.LIGHT_BLUE.getDyeDamage()), null, "light_blue_dye_from_terrapuff_herb", MPBlocks.TERRAPUFF_HERB);
+        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 1, EnumDyeColor.PINK.getDyeDamage()), null, "pink_dye_from_batasia_dandelion", MPBlocks.BATASIA_DANDELION);
+        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 1, EnumDyeColor.ORANGE.getDyeDamage()), null, "orange_dye_from_pyolonia", MPBlocks.PYOLONIA);
+        RecipeHelper.addShapelessRecipe(new ItemStack(MPItems.BLUE_DYE), null, "blue_dye_from_philipy", MPBlocks.PHILIPY);
+        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 2, EnumDyeColor.ORANGE.getDyeDamage()), null, "orange_dye_from_orange_rose_bush", MPBlocks.INFECTED_ORANGE_ROSE_BUSH);
+        RecipeHelper.addShapelessRecipe(new ItemStack(MPItems.NIBIRU_DUNGEON_KEY), MPItems.NIBIRU_DUNGEON_KEY_BLADE, MPItems.NIBIRU_DUNGEON_KEY_BOW);
 
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.FRONOS_STONE_BRICKS, 4), new Object[] { "XX", "XX", 'X', MPBlocks.FRONOS_STONE });
 
@@ -244,13 +244,13 @@ public class CraftingManagerMP
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.PURPLE_CANDY_CANE), "candy_cane_block", new Object[] { "XXX", "XXX", "XXX", 'X', MPItems.PURPLE_CANDY_CANE_STICK });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.RAINBOW_CANDY_CANE), "candy_cane_block", new Object[] { "XXX", "XXX", "XXX", 'X', MPItems.RAINBOW_CANDY_CANE_STICK });
 
-        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.FRONOS_MOSSY_STONE_BRICKS), MPBlocks.FRONOS_STONE_BRICKS, "vine" );
+        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.FRONOS_MOSSY_STONE_BRICKS), MPBlocks.FRONOS_STONE_BRICKS, "vine");
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.FRONOS_COARSE_DIRT, 4), "coarse_dirt", new Object[] { "DG", "GD", 'D', MPBlocks.FRONOS_DIRT, 'G', "gravel" });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.ALIEN_SHIP_DECORATION_1, 4), new Object[] { "XX", "XX", 'X', MPBlocks.ALIEN_SHIP_DECORATION_0 });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.ALIEN_CHEST), new Object[] { "XXX", "X X", "XXX", 'X', MPBlocks.ALIEN_SHIP_DECORATION_1 });
 
-        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.OSCALEA_PLANKS, 4), "planks", MPBlocks.OSCALEA_LOG );
-        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.FROLIA_PLANKS, 4), "planks", MPBlocks.FROLIA_LOG );
+        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.OSCALEA_PLANKS, 4), "planks", MPBlocks.OSCALEA_LOG);
+        RecipeHelper.addShapelessRecipe(new ItemStack(MPBlocks.FROLIA_PLANKS, 4), "planks", MPBlocks.FROLIA_LOG);
 
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.OSCALEA_FENCE, 3), "wooden_fence", new Object[] { "XSX", "XSX", 'X', MPBlocks.OSCALEA_PLANKS, 'S', "stickWood" });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.FROLIA_FENCE, 3), "wooden_fence", new Object[] { "XSX", "XSX", 'X', MPBlocks.FROLIA_PLANKS, 'S', "stickWood" });
@@ -260,9 +260,9 @@ public class CraftingManagerMP
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.FROLIA_PRESSURE_PLATE), new Object[] { "XX", 'X', MPBlocks.FROLIA_PLANKS });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.OSCALEA_STAIRS, 4), "wooden_stairs", new Object[] { "X  ", "XX ", "XXX", 'X', MPBlocks.OSCALEA_PLANKS });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.FROLIA_STAIRS, 4), "wooden_stairs", new Object[] { "X  ", "XX ", "XXX", 'X', MPBlocks.FROLIA_PLANKS });
-        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 1, EnumDyeColor.LIGHT_BLUE.getDyeDamage()), null, "light_blue_dye_from_nemophila", MPBlocks.NEMOPHILA );
-        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 1, EnumDyeColor.PINK.getDyeDamage()), null, "pink_dye_from_blechnum", MPBlocks.PINK_BLECHNUM );
-        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 1, EnumDyeColor.PURPLE.getDyeDamage()), null, "purple_dye_from_bush", MPBlocks.PURPLE_BUSH );
+        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 1, EnumDyeColor.LIGHT_BLUE.getDyeDamage()), null, "light_blue_dye_from_nemophila", MPBlocks.NEMOPHILA);
+        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 1, EnumDyeColor.PINK.getDyeDamage()), null, "pink_dye_from_blechnum", MPBlocks.PINK_BLECHNUM);
+        RecipeHelper.addShapelessRecipe(new ItemStack(Items.DYE, 1, EnumDyeColor.PURPLE.getDyeDamage()), null, "purple_dye_from_bush", MPBlocks.PURPLE_BUSH);
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.OSCALEA_TRAPDOOR), new Object[] { "XXX", "XXX", 'X', MPBlocks.OSCALEA_PLANKS });
         RecipeHelper.addRecipe(new ItemStack(MPBlocks.FROLIA_TRAPDOOR), new Object[] { "XXX", "XXX", 'X', MPBlocks.FROLIA_PLANKS });
     }
@@ -272,7 +272,7 @@ public class CraftingManagerMP
     {
         RecipeHelper.addRecipe(new ItemStack(MPItems.SPACE_WARPER_CORE), new Object[] { "PDP", "DED", "PDP", 'P', "compressedDesh", 'D', "gemDiamond", 'E', Items.ENDER_EYE });
         RecipeHelper.addRecipe(new ItemStack(MPItems.SPACE_BOW), new Object[] { " XS", "X S", " XS", 'S', "string", 'X', "compressedDesh" });
-        RecipeHelper.addRecipe(new ItemStack(MPItems.SPACE_FISHING_ROD), new Object[] {"  S", " SX", "S X", 'S', "compressedDesh", 'X', "string"});
+        RecipeHelper.addRecipe(new ItemStack(MPItems.SPACE_FISHING_ROD), new Object[] { "  S", " SX", "S X", 'S', "compressedDesh", 'X', "string" });
         RecipeHelper.addRecipe(new ItemStack(MPItems.LASER_BULLET, 8), "laser_bullet", new Object[] { " R", "I ", 'I', "ingotIron", 'R', "dustRedstone" });
         RecipeHelper.addRecipe(new ItemStack(MPItems.INFECTED_PURLONITE_LASER_BULLET, 8), "laser_bullet", new Object[] { " R", "I ", 'I', "ingotIron", 'R', MPItems.INFECTED_PURLONITE_SHARD });
         RecipeHelper.addRecipe(new ItemStack(MPItems.LASER_GUN), new Object[] { "C  ", " DT", "  D", 'C', new ItemStack(AsteroidsItems.basicItem, 1, 8), 'D', "compressedDesh", 'T', "compressedTitanium" });
@@ -322,9 +322,9 @@ public class CraftingManagerMP
         RecipeHelper.addRecipe(new ItemStack(MPItems.CHEESE_SPORE_WOOD_SHOVEL), new Object[] { "X", "Y", "Y", 'X', MPBlocks.CHEESE_SPORE_PLANKS, 'Y', "stickWood" });
 
         RecipeHelper.addRecipe(new ItemStack(Items.PAPER, 3), null, "bread_from_infected_sugar_cane", "XXX", 'X', MPItems.INFECTED_SUGAR_CANE);
-        RecipeHelper.addRecipe(new ItemStack(MPItems.INFECTED_GOLDEN_APPLE), new Object[] {"XXX", "XAX", "XXX", 'X', "ingotGold", 'A', MPItems.INFECTED_APPLE});
-        RecipeHelper.addRecipe(new ItemStack(MPItems.ENCHANTED_INFECTED_GOLDEN_APPLE), new Object[] {"XXX", "XAX", "XXX", 'X', "blockGold", 'A', MPItems.INFECTED_APPLE});
-        RecipeHelper.addRecipe(new ItemStack(MPItems.GOLDEN_ALIEN_BERRY), new Object[] {"XXX", "XAX", "XXX", 'X', "ingotGold", 'A', MPItems.ALIEN_BERRY});
+        RecipeHelper.addRecipe(new ItemStack(MPItems.INFECTED_GOLDEN_APPLE), new Object[] { "XXX", "XAX", "XXX", 'X', "ingotGold", 'A', MPItems.INFECTED_APPLE });
+        RecipeHelper.addRecipe(new ItemStack(MPItems.ENCHANTED_INFECTED_GOLDEN_APPLE), new Object[] { "XXX", "XAX", "XXX", 'X', "blockGold", 'A', MPItems.INFECTED_APPLE });
+        RecipeHelper.addRecipe(new ItemStack(MPItems.GOLDEN_ALIEN_BERRY), new Object[] { "XXX", "XAX", "XXX", 'X', "ingotGold", 'A', MPItems.ALIEN_BERRY });
         RecipeHelper.addRecipe(new ItemStack(Items.BREAD), null, "bread_from_infected_wheat", "XXX", 'X', MPItems.INFECTED_WHEAT);
         RecipeHelper.addRecipe(new ItemStack(MPItems.VEIN_EYE), new Object[] { " V ", "VXV", " V ", 'X', Items.ENDER_EYE, 'V', MPBlocks.INFECTED_VINES });
         RecipeHelper.addRecipe(new ItemStack(MPItems.INFECTED_OAK_DOOR, 3), "wooden_door", new Object[] { "XX", "XX", "XX", 'X', MPBlocks.INFECTED_OAK_PLANKS });

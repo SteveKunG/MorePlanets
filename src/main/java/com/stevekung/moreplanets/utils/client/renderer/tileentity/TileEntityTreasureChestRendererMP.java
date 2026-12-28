@@ -48,7 +48,7 @@ public class TileEntityTreasureChestRendererMP extends TileEntitySpecialRenderer
         GlStateManager.pushMatrix();
         GlStateManager.enableRescaleNormal();
 
-        GlStateManager.translate((float)x, (float)y + 1.0F, (float)z + 1.0F);
+        GlStateManager.translate((float) x, (float) y + 1.0F, (float) z + 1.0F);
         GlStateManager.scale(1.0F, -1.0F, -1.0F);
         GlStateManager.translate(0.5F, 0.5F, 0.5F);
         short short1 = 0;
@@ -75,7 +75,7 @@ public class TileEntityTreasureChestRendererMP extends TileEntitySpecialRenderer
         float f1 = tile.prevLidAngle + (tile.lidAngle - tile.prevLidAngle) * partialTicks;
         f1 = 1.0F - f1;
         f1 = 1.0F - f1 * f1 * f1;
-        this.model.chestLid.rotateAngleX = -(f1 * (float)Math.PI / 2.0F);
+        this.model.chestLid.rotateAngleX = -(f1 * (float) Math.PI / 2.0F);
         this.model.renderAll(!tile.locked);
 
         GlStateManager.disableRescaleNormal();

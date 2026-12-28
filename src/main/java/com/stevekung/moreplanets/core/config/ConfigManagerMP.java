@@ -34,14 +34,14 @@ public class ConfigManagerMP
     public static class General
     {
         @Config.Name(value = "Enable Debug Logging")
-        public boolean enableDebug = false;
+        public boolean enableDebug;
 
         @Config.Name(value = "Enable Version Checker")
         @Config.RequiresMcRestart
         public boolean enableVersionChecker = true;
 
         @Config.Name(value = "Enable Night Vision Effect while boss fight")
-        public boolean enableNightVisionEffect = false;
+        public boolean enableNightVisionEffect;
 
         @Config.Name(value = "Enable Black Hole Explosion")
         public boolean enableBlackHoleExplosion = true;
@@ -53,7 +53,7 @@ public class ConfigManagerMP
 
         @Config.Name(value = "Enable Survival Planet Selection")
         @Config.RequiresMcRestart
-        public boolean enableSurvivalPlanetSelection = false;
+        public boolean enableSurvivalPlanetSelection;
 
         @Config.Name(value = "Use Colored Star in the Sky")
         public boolean useColoredStar = true;
@@ -142,6 +142,6 @@ public class ConfigManagerMP
         public int idBaseSchematicGui = 550;
 
         @Config.Name(value = "Enable Description in Waila Tooltip")
-        public boolean enableDescriptionInWaila = false;
+        public boolean enableDescriptionInWaila;
     }
 }

@@ -54,7 +54,7 @@ public class WorldGenInfectedJungleTrees extends WorldGenAbstractTree
                     {
                         if (j >= 0 && j < 256)
                         {
-                            if (!this.isReplaceable(world,blockpos$mutableblockpos.setPos(l, j, i1)))
+                            if (!this.isReplaceable(world, blockpos$mutableblockpos.setPos(l, j, i1)))
                             {
                                 flag = false;
                             }
@@ -209,7 +209,7 @@ public class WorldGenInfectedJungleTrees extends WorldGenAbstractTree
         this.addVine(world, pos, property);
         int i = 4;
 
-        for (pos = pos.down(); world.getBlockState(pos).getBlock().isAir(world.getBlockState(pos), world,pos) && i > 0; --i)
+        for (pos = pos.down(); world.getBlockState(pos).getBlock().isAir(world.getBlockState(pos), world, pos) && i > 0; --i)
         {
             this.addVine(world, pos, property);
             pos = pos.down();

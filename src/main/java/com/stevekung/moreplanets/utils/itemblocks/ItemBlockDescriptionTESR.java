@@ -36,7 +36,7 @@ public class ItemBlockDescriptionTESR extends ItemBlockTESRMP
         {
             if (ClientUtils.isShiftKeyDown())
             {
-                ((IDescription)this.block).getDescription().addDescription(itemStack, list);
+                ((IDescription) this.block).getDescription().addDescription(itemStack, list);
             }
             else
             {

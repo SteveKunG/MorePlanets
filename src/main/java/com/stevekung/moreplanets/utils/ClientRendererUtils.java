@@ -102,24 +102,24 @@ public class ClientRendererUtils
     private static void putColorRGB_F(BufferBuilder vertexbuffer, float red, float green, float blue, int vertexIndex)
     {
         int i = vertexbuffer.getColorIndex(vertexIndex);
-        int j = MathHelper.clamp((int)(red * 255.0F), 0, 255);
-        int k = MathHelper.clamp((int)(green * 255.0F), 0, 255);
-        int l = MathHelper.clamp((int)(blue * 255.0F), 0, 255);
+        int j = MathHelper.clamp((int) (red * 255.0F), 0, 255);
+        int k = MathHelper.clamp((int) (green * 255.0F), 0, 255);
+        int l = MathHelper.clamp((int) (blue * 255.0F), 0, 255);
         vertexbuffer.putColorRGBA(i, j, k, l, 127);
     }
 
     public static void renderBeam(double x, double y, double z, float partialTicks, double prevX, double prevY, double prevZ, int ticksExisted, double targetX, double targetY, double targetZ)
     {
-        float f = (float)(targetX - prevX);
-        float f1 = (float)(targetY - 1.0D - prevY);
-        float f2 = (float)(targetZ - prevZ);
+        float f = (float) (targetX - prevX);
+        float f1 = (float) (targetY - 1.0D - prevY);
+        float f2 = (float) (targetZ - prevZ);
         float f3 = MathHelper.sqrt(f * f + f2 * f2);
         float f33 = f * f + f1 * f1 + f2 * f2;
         float f4 = MathHelper.sqrt(f33);
         GlStateManager.pushMatrix();
-        GlStateManager.translate((float)x, (float)y + 2.0F, (float)z);
-        GlStateManager.rotate((float)-Math.atan2(f2, f) * (180F / (float)Math.PI) - 90.0F, 0.0F, 1.0F, 0.0F);
-        GlStateManager.rotate((float)-Math.atan2(f3, f1) * (180F / (float)Math.PI) - 90.0F, 1.0F, 0.0F, 0.0F);
+        GlStateManager.translate((float) x, (float) y + 2.0F, (float) z);
+        GlStateManager.rotate((float) -Math.atan2(f2, f) * (180F / (float) Math.PI) - 90.0F, 0.0F, 1.0F, 0.0F);
+        GlStateManager.rotate((float) -Math.atan2(f3, f1) * (180F / (float) Math.PI) - 90.0F, 1.0F, 0.0F, 0.0F);
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder vertexbuffer = tessellator.getBuffer();
         RenderUtils.disableLighting();
@@ -131,8 +131,8 @@ public class ClientRendererUtils
 
         for (int j = 0; j <= 8; ++j)
         {
-            float f7 = MathHelper.sin(j % 8 * ((float)Math.PI * 2F) / 8.0F) * 0.75F;
-            float f8 = MathHelper.cos(j % 8 * ((float)Math.PI * 2F) / 8.0F) * 0.75F;
+            float f7 = MathHelper.sin(j % 8 * ((float) Math.PI * 2F) / 8.0F) * 0.75F;
+            float f8 = MathHelper.cos(j % 8 * ((float) Math.PI * 2F) / 8.0F) * 0.75F;
             float f9 = j % 8 / 8.0F;
             vertexbuffer.pos(f7 * 0.2F, f8 * 0.2F, 0.0D).tex(f9, f5).color(0, 0, 0, 255).endVertex();
             vertexbuffer.pos(f7, f8, f4).tex(f9, f6).color(255, 255, 255, 255).endVertex();

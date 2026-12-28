@@ -116,7 +116,7 @@ public class ModelGiantBlueberry extends ModelBase
     @Override
     public void setLivingAnimations(EntityLivingBase entity, float limbSwing, float limbSwingAmount, float partialTicks)
     {
-        EntityGiantBlueberry berry = (EntityGiantBlueberry)entity;
+        EntityGiantBlueberry berry = (EntityGiantBlueberry) entity;
 
         if (berry.isSitting())
         {
@@ -146,6 +146,6 @@ public class ModelGiantBlueberry extends ModelBase
     public void setRotationAngles(float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scale, Entity entity)
     {
         this.leg1.rotateAngleX = MathHelper.cos(limbSwing * 0.6662F) * 1.85F * limbSwingAmount;
-        this.leg2.rotateAngleX = MathHelper.cos(limbSwing * 0.6662F + (float)Math.PI) * 1.85F * limbSwingAmount;
+        this.leg2.rotateAngleX = MathHelper.cos(limbSwing * 0.6662F + (float) Math.PI) * 1.85F * limbSwingAmount;
     }
 }

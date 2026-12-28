@@ -29,7 +29,7 @@ public class TileEntityDarkEnergyCoreRenderer extends TileEntitySpecialRenderer<
         float lightMapSaveY = OpenGlHelper.lastBrightnessY;
         GlStateManager.pushMatrix();
         GlStateManager.enableRescaleNormal();
-        GlStateManager.translate((float)x + 0.5F, (float)y + 1.5F, (float)z + 0.5F);
+        GlStateManager.translate((float) x + 0.5F, (float) y + 1.5F, (float) z + 0.5F);
         GlStateManager.scale(-1.0F, -1.0F, 1.0F);
         this.bindTexture(TileEntityDarkEnergyCoreRenderer.TEXTURE);
         this.model.renderAll(tile.hasWorld() ? ticks * 0.2F : ticks * 0.225F);

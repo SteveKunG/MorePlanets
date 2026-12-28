@@ -59,7 +59,7 @@ public class EntityCheeseCubeEyeBoss extends EntityFlyingBossMP implements IEnti
 {
     private TileEntityDungeonSpawner<?> spawner;
     private Entity targetedEntity;
-    public int deathTicks = 0;
+    public int deathTicks;
     private int entitiesWithinLast;
     private int spawnCount = 10;
     private final BossInfoServer bossInfo = new BossInfoServer(this.getDisplayName(), BossInfo.Color.BLUE, BossInfo.Overlay.PROGRESS);
@@ -166,7 +166,7 @@ public class EntityCheeseCubeEyeBoss extends EntityFlyingBossMP implements IEnti
         {
             if (this.deathTicks >= 180 && this.deathTicks % 5 == 0)
             {
-                GalacticraftCore.packetPipeline.sendToAllAround(new PacketSimple(EnumSimplePacket.C_PLAY_SOUND_EXPLODE, GCCoreUtil.getDimensionID(this.world), new Object[] { }), new TargetPoint(GCCoreUtil.getDimensionID(this.world), this.posX, this.posY, this.posZ, 40.0D));
+                GalacticraftCore.packetPipeline.sendToAllAround(new PacketSimple(EnumSimplePacket.C_PLAY_SOUND_EXPLODE, GCCoreUtil.getDimensionID(this.world), new Object[] {}), new TargetPoint(GCCoreUtil.getDimensionID(this.world), this.posX, this.posY, this.posZ, 40.0D));
             }
             if (this.deathTicks > 150 && this.deathTicks % 5 == 0)
             {
@@ -357,7 +357,7 @@ public class EntityCheeseCubeEyeBoss extends EntityFlyingBossMP implements IEnti
             {
                 for (int i = 0; i < 16; i++)
                 {
-                    ((WorldServer)this.world).spawnParticle(EnumParticleTypes.BLOCK_DUST, this.posX, this.posY + 1.0D, this.posZ, 10, this.width / 4.0F, this.height / 4.0F, this.width / 4.0F, 0.05D, Block.getStateId(MPBlocks.CHEESE_SLIME_BLOCK.getDefaultState()));
+                    ((WorldServer) this.world).spawnParticle(EnumParticleTypes.BLOCK_DUST, this.posX, this.posY + 1.0D, this.posZ, 10, this.width / 4.0F, this.height / 4.0F, this.width / 4.0F, 0.05D, Block.getStateId(MPBlocks.CHEESE_SLIME_BLOCK.getDefaultState()));
                 }
             }
 
@@ -538,7 +538,7 @@ public class EntityCheeseCubeEyeBoss extends EntityFlyingBossMP implements IEnti
         {
             if (this.entity.getAttackTarget() == null)
             {
-                this.entity.rotationYaw = -((float)MathHelper.atan2(this.entity.motionX, this.entity.motionZ)) * (180F / (float)Math.PI);
+                this.entity.rotationYaw = -((float) MathHelper.atan2(this.entity.motionX, this.entity.motionZ)) * (180F / (float) Math.PI);
                 this.entity.renderYawOffset = this.entity.rotationYaw;
             }
             else
@@ -549,7 +549,7 @@ public class EntityCheeseCubeEyeBoss extends EntityFlyingBossMP implements IEnti
                 {
                     double d1 = entitylivingbase.posX - this.entity.posX;
                     double d2 = entitylivingbase.posZ - this.entity.posZ;
-                    this.entity.rotationYaw = -((float)MathHelper.atan2(d1, d2)) * (180F / (float)Math.PI);
+                    this.entity.rotationYaw = -((float) MathHelper.atan2(d1, d2)) * (180F / (float) Math.PI);
                     this.entity.renderYawOffset = this.entity.rotationYaw;
                 }
             }

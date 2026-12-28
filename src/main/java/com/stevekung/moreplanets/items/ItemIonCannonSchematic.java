@@ -14,7 +14,7 @@ import java.util.List;
 
 public class ItemIonCannonSchematic extends ItemSchematicMP
 {
-    public static int SCHEMATIC_INDEX = 0;
+    public static int SCHEMATIC_INDEX;
 
     public ItemIonCannonSchematic(String name)
     {

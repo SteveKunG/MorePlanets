@@ -226,7 +226,7 @@ public class EntityInfectedWorm extends EntityMob implements IEntityBreathable, 
                     BlockPos blockpos = new BlockPos(this.entity.posX, this.entity.posY + 0.5D, this.entity.posZ).offset(this.facing);
                     IBlockState iblockstate = this.entity.world.getBlockState(blockpos);
 
-                    if (((EntityInfectedWorm)this.entity).canContainSilverfish(iblockstate))
+                    if (((EntityInfectedWorm) this.entity).canContainSilverfish(iblockstate))
                     {
                         this.doMerge = true;
                         return true;
@@ -256,7 +256,7 @@ public class EntityInfectedWorm extends EntityMob implements IEntityBreathable, 
                 BlockPos blockpos = new BlockPos(this.entity.posX, this.entity.posY + 0.5D, this.entity.posZ).offset(this.facing);
                 IBlockState state = world.getBlockState(blockpos);
 
-                if (((EntityInfectedWorm)this.entity).canContainSilverfish(state))
+                if (((EntityInfectedWorm) this.entity).canContainSilverfish(state))
                 {
                     world.setBlockState(blockpos, BlockNibiruInfested.getInfested(state.getBlock()).getDefaultState(), 3);
                     this.entity.spawnExplosionParticle();

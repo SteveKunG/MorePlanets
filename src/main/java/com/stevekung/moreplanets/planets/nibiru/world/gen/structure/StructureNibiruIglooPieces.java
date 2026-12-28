@@ -120,7 +120,7 @@ public class StructureNibiruIglooPieces extends StructureComponent
 
                         if (tile instanceof TileEntityChestMP)
                         {
-                            ((TileEntityChestMP)tile).setLootTable(MPLootTables.COMMON_SPACE_DUNGEON, rand.nextLong());
+                            ((TileEntityChestMP) tile).setLootTable(MPLootTables.COMMON_SPACE_DUNGEON, rand.nextLong());
                         }
                     }
                 }

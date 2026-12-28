@@ -54,7 +54,7 @@ import java.util.UUID;
 public class EntityInfectedPurloniteSlimeBoss extends EntitySlimeBaseMP implements IMorePlanetsBoss
 {
     private TileEntityDungeonSpawner<?> spawner;
-    public int deathTicks = 0;
+    public int deathTicks;
     private int entitiesWithinLast;
     private static final DataParameter<Boolean> BARRIER = EntityDataManager.createKey(EntityInfectedPurloniteSlimeBoss.class, DataSerializers.BOOLEAN);
     public EntityInfectedPurloniteTentacle tentacle;
@@ -167,7 +167,7 @@ public class EntityInfectedPurloniteSlimeBoss extends EntitySlimeBaseMP implemen
         {
             if (this.deathTicks >= 180 && this.deathTicks % 5 == 0)
             {
-                GalacticraftCore.packetPipeline.sendToAllAround(new PacketSimple(EnumSimplePacket.C_PLAY_SOUND_EXPLODE, GCCoreUtil.getDimensionID(this.world), new Object[] { }), new TargetPoint(GCCoreUtil.getDimensionID(this.world), this.posX, this.posY, this.posZ, 40.0D));
+                GalacticraftCore.packetPipeline.sendToAllAround(new PacketSimple(EnumSimplePacket.C_PLAY_SOUND_EXPLODE, GCCoreUtil.getDimensionID(this.world), new Object[] {}), new TargetPoint(GCCoreUtil.getDimensionID(this.world), this.posX, this.posY, this.posZ, 40.0D));
             }
             if (this.deathTicks > 150 && this.deathTicks % 5 == 0)
             {
@@ -416,7 +416,7 @@ public class EntityInfectedPurloniteSlimeBoss extends EntitySlimeBaseMP implemen
 
         for (int j = 0; j < i * 50; ++j)
         {
-            float f = this.rand.nextFloat() * (float)Math.PI * 2.5F;
+            float f = this.rand.nextFloat() * (float) Math.PI * 2.5F;
             float f1 = this.rand.nextFloat() * 0.65F + 0.65F;
             float f2 = MathHelper.sin(f) * i * 0.65F * f1;
             float f3 = MathHelper.cos(f) * i * 0.65F * f1;

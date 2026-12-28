@@ -22,7 +22,7 @@ public class EntityFishBasic extends EntityWaterMob
     protected boolean isAttacking;
     protected float swimRadius = 4.0F;
     protected float swimRadiusHeight = 4.0F;
-    protected boolean isAgressive = false;
+    protected boolean isAgressive;
     protected int attackDamage = 2;
     protected int attackInterval = 50;
     protected float attackSpeed = 1.2F;
@@ -115,10 +115,10 @@ public class EntityFishBasic extends EntityWaterMob
                     this.isAttacking = true;
                 }
             }
-            this.renderYawOffset += (-(float)Math.atan2(this.motionX, this.motionZ) * 180.0F / 3.1415927F - this.renderYawOffset) * 0.5F;
+            this.renderYawOffset += (-(float) Math.atan2(this.motionX, this.motionZ) * 180.0F / 3.1415927F - this.renderYawOffset) * 0.5F;
             this.rotationYaw = this.renderYawOffset;
             float f = MathHelper.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
-            this.rotationPitch += ((float)Math.atan2(this.motionY, f) * 180.0F / 3.1415927F - this.rotationPitch) * 0.5F;
+            this.rotationPitch += ((float) Math.atan2(this.motionY, f) * 180.0F / 3.1415927F - this.rotationPitch) * 0.5F;
         }
         else if (this.jumpOnLand && this.onGround && this.rand.nextInt(30) == 0)
         {
@@ -154,7 +154,7 @@ public class EntityFishBasic extends EntityWaterMob
     @Override
     public boolean attackEntityAsMob(Entity entity)
     {
-        float f = (float)this.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue();
+        float f = (float) this.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue();
         return entity.attackEntityFrom(DamageSource.causeMobDamage(this), f);
     }
 

@@ -34,7 +34,7 @@ public class BlockFluidInfectedWater extends BlockFluidBaseMP implements IFishab
     @Override
     public void onEntityCollision(World world, BlockPos pos, IBlockState state, Entity entity)
     {
-        if (entity instanceof EntityLivingBase && !EntityEffectUtils.isGalacticraftMob(entity) && !(entity instanceof ISpaceMob && ((ISpaceMob)entity).getMobType() == EnumMobType.NIBIRU))
+        if (entity instanceof EntityLivingBase && !EntityEffectUtils.isGalacticraftMob(entity) && !(entity instanceof ISpaceMob && ((ISpaceMob) entity).getMobType() == EnumMobType.NIBIRU))
         {
             EntityLivingBase living = (EntityLivingBase) entity;
 

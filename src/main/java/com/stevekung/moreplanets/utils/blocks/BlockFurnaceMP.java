@@ -46,7 +46,7 @@ public class BlockFurnaceMP extends BlockContainerMP
     @Override
     public int getLightValue(IBlockState state, IBlockAccess world, BlockPos pos)
     {
-        return state.getValue(LIT) ? (int)(15.0F * 0.875F) : 0;
+        return state.getValue(LIT) ? (int) (15.0F * 0.875F) : 0;
     }
 
     @Override
@@ -76,23 +76,23 @@ public class BlockFurnaceMP extends BlockContainerMP
 
             switch (enumfacing)
             {
-            case WEST:
-                world.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, d0 - d3, d1, d2 + d4, 0.0D, 0.0D, 0.0D);
-                world.spawnParticle(EnumParticleTypes.FLAME, d0 - d3, d1, d2 + d4, 0.0D, 0.0D, 0.0D);
-                break;
-            case EAST:
-                world.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, d0 + d3, d1, d2 + d4, 0.0D, 0.0D, 0.0D);
-                world.spawnParticle(EnumParticleTypes.FLAME, d0 + d3, d1, d2 + d4, 0.0D, 0.0D, 0.0D);
-                break;
-            case NORTH:
-                world.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, d0 + d4, d1, d2 - d3, 0.0D, 0.0D, 0.0D);
-                world.spawnParticle(EnumParticleTypes.FLAME, d0 + d4, d1, d2 - d3, 0.0D, 0.0D, 0.0D);
-                break;
-            case SOUTH:
-                world.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, d0 + d4, d1, d2 + d3, 0.0D, 0.0D, 0.0D);
-                world.spawnParticle(EnumParticleTypes.FLAME, d0 + d4, d1, d2 + d3, 0.0D, 0.0D, 0.0D);
-            default:
-                break;
+                case WEST:
+                    world.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, d0 - d3, d1, d2 + d4, 0.0D, 0.0D, 0.0D);
+                    world.spawnParticle(EnumParticleTypes.FLAME, d0 - d3, d1, d2 + d4, 0.0D, 0.0D, 0.0D);
+                    break;
+                case EAST:
+                    world.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, d0 + d3, d1, d2 + d4, 0.0D, 0.0D, 0.0D);
+                    world.spawnParticle(EnumParticleTypes.FLAME, d0 + d3, d1, d2 + d4, 0.0D, 0.0D, 0.0D);
+                    break;
+                case NORTH:
+                    world.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, d0 + d4, d1, d2 - d3, 0.0D, 0.0D, 0.0D);
+                    world.spawnParticle(EnumParticleTypes.FLAME, d0 + d4, d1, d2 - d3, 0.0D, 0.0D, 0.0D);
+                    break;
+                case SOUTH:
+                    world.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, d0 + d4, d1, d2 + d3, 0.0D, 0.0D, 0.0D);
+                    world.spawnParticle(EnumParticleTypes.FLAME, d0 + d4, d1, d2 + d3, 0.0D, 0.0D, 0.0D);
+                default:
+                    break;
             }
         }
     }
@@ -135,7 +135,7 @@ public class BlockFurnaceMP extends BlockContainerMP
 
             if (tileentity instanceof TileEntityFurnaceMP)
             {
-                ((TileEntityFurnaceMP)tileentity).setCustomInventoryName(itemStack.getDisplayName());
+                ((TileEntityFurnaceMP) tileentity).setCustomInventoryName(itemStack.getDisplayName());
             }
         }
     }
@@ -149,7 +149,7 @@ public class BlockFurnaceMP extends BlockContainerMP
 
             if (tileentity instanceof TileEntityFurnaceMP)
             {
-                InventoryHelper.dropInventoryItems(world, pos, (TileEntityFurnaceMP)tileentity);
+                InventoryHelper.dropInventoryItems(world, pos, (TileEntityFurnaceMP) tileentity);
                 world.updateComparatorOutputLevel(pos, this);
             }
         }

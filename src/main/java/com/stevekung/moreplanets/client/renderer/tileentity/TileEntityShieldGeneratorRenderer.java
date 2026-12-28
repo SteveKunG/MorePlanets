@@ -47,18 +47,18 @@ public class TileEntityShieldGeneratorRenderer extends TileEntitySpecialRenderer
 
         switch (meta)
         {
-        case 0:
-            GlStateManager.rotate(180.0F, 0.0F, 1.0F, 0.0F);
-            break;
-        case 1:
-            GlStateManager.rotate(-90.0F, 0.0F, 1.0F, 0.0F);
-            break;
-        case 2:
-            GlStateManager.rotate(-360.0F, 0.0F, 1.0F, 0.0F);
-            break;
-        case 3:
-            GlStateManager.rotate(90.0F, 0.0F, 1.0F, 0.0F);
-            break;
+            case 0:
+                GlStateManager.rotate(180.0F, 0.0F, 1.0F, 0.0F);
+                break;
+            case 1:
+                GlStateManager.rotate(-90.0F, 0.0F, 1.0F, 0.0F);
+                break;
+            case 2:
+                GlStateManager.rotate(-360.0F, 0.0F, 1.0F, 0.0F);
+                break;
+            case 3:
+                GlStateManager.rotate(90.0F, 0.0F, 1.0F, 0.0F);
+                break;
         }
 
         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240F, 240F);

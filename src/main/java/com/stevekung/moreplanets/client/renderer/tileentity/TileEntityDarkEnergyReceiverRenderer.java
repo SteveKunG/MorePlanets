@@ -56,24 +56,24 @@ public class TileEntityDarkEnergyReceiverRenderer extends TileEntitySpecialRende
         GlStateManager.pushMatrix();
         GlStateManager.enableRescaleNormal();
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-        GlStateManager.translate((float)x, (float)y, (float)z);
+        GlStateManager.translate((float) x, (float) y, (float) z);
         GlStateManager.translate(0.5F, 1.5F, 0.5F);
         GlStateManager.scale(-1.0F, -1.0F, 1.0F);
 
         switch (meta)
         {
-        case 0:
-            GlStateManager.rotate(180.0F, 0.0F, 1.0F, 0.0F);
-            break;
-        case 1:
-            GlStateManager.rotate(-90.0F, 0.0F, 1.0F, 0.0F);
-            break;
-        case 2:
-            GlStateManager.rotate(-360.0F, 0.0F, 1.0F, 0.0F);
-            break;
-        case 3:
-            GlStateManager.rotate(90.0F, 0.0F, 1.0F, 0.0F);
-            break;
+            case 0:
+                GlStateManager.rotate(180.0F, 0.0F, 1.0F, 0.0F);
+                break;
+            case 1:
+                GlStateManager.rotate(-90.0F, 0.0F, 1.0F, 0.0F);
+                break;
+            case 2:
+                GlStateManager.rotate(-360.0F, 0.0F, 1.0F, 0.0F);
+                break;
+            case 3:
+                GlStateManager.rotate(90.0F, 0.0F, 1.0F, 0.0F);
+                break;
         }
 
         if (destroyStage < 0)
@@ -161,7 +161,7 @@ public class TileEntityDarkEnergyReceiverRenderer extends TileEntitySpecialRende
             GlStateManager.disableBlend();
             GlStateManager.depthMask(true);
             GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
-            double d0 = (double)tile.getWorld().getTotalWorldTime() + partialTicks;
+            double d0 = (double) tile.getWorld().getTotalWorldTime() + partialTicks;
             double d1 = MathHelper.frac(-d0 * 0.2D - MathHelper.floor(-d0 * 0.1D));
             float f1 = tile.failedTick > 0 ? 0.1F : tile.successful ? 0.1F : 0.3F;
             float f2 = tile.failedTick > 0 ? 0.08F : tile.successful ? 0.1F : 0.2F;

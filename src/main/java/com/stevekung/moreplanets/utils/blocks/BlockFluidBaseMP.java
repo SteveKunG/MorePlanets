@@ -108,7 +108,7 @@ public abstract class BlockFluidBaseMP extends BlockFluidClassic implements Mode
                 }
                 else if (rand.nextInt(10) == 0)
                 {
-                    world.spawnParticle(EnumParticleTypes.SUSPENDED, pos.getX() + (double)rand.nextFloat(), pos.getY() + (double)rand.nextFloat(), pos.getZ() + (double)rand.nextFloat(), 0.0D, 0.0D, 0.0D);
+                    world.spawnParticle(EnumParticleTypes.SUSPENDED, pos.getX() + (double) rand.nextFloat(), pos.getY() + (double) rand.nextFloat(), pos.getZ() + (double) rand.nextFloat(), 0.0D, 0.0D, 0.0D);
                 }
             }
         }
@@ -167,7 +167,7 @@ public abstract class BlockFluidBaseMP extends BlockFluidClassic implements Mode
 
         if (!world.isRemote && world instanceof WorldServer)
         {
-            ((WorldServer)world).spawnParticle(EnumParticleTypes.SMOKE_LARGE, pos.getX() + Math.random(), pos.getY() + 1.2D, pos.getZ() + Math.random(), 8, 0.0D, 0.0D, 0.0D, 0.0D);
+            ((WorldServer) world).spawnParticle(EnumParticleTypes.SMOKE_LARGE, pos.getX() + Math.random(), pos.getY() + 1.2D, pos.getZ() + Math.random(), 8, 0.0D, 0.0D, 0.0D, 0.0D);
         }
     }
 }

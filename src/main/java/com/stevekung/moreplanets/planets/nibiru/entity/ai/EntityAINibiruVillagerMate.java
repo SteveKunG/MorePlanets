@@ -103,7 +103,7 @@ public class EntityAINibiruVillagerMate extends EntityAIBase
 
         if (this.entity.getRNG().nextInt(35) == 0)
         {
-            this.world.setEntityState(this.entity, (byte)12);
+            this.world.setEntityState(this.entity, (byte) 12);
         }
     }
 
@@ -115,7 +115,7 @@ public class EntityAINibiruVillagerMate extends EntityAIBase
         }
         else
         {
-            int i = (int)(this.village.getNumVillageDoors() * 0.35D);
+            int i = (int) (this.village.getNumVillageDoors() * 0.35D);
             return this.village.getNumVillagers() < i;
         }
     }
@@ -137,6 +137,6 @@ public class EntityAINibiruVillagerMate extends EntityAIBase
         entity.setGrowingAge(-24000);
         entity.setLocationAndAngles(this.entity.posX, this.entity.posY, this.entity.posZ, 0.0F, 0.0F);
         this.world.spawnEntity(entity);
-        this.world.setEntityState(entity, (byte)12);
+        this.world.setEntityState(entity, (byte) 12);
     }
 }

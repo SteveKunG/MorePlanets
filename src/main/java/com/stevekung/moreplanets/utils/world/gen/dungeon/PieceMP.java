@@ -44,31 +44,31 @@ public abstract class PieceMP extends StructureComponent
 
         switch (direction)
         {
-        case NORTH:
-            sizeX = width;
-            sizeZ = length;
-            blockX = this.boundingBox.minX + (this.boundingBox.maxX - this.boundingBox.minX) / 2 - sizeX / 2;
-            blockZ = this.boundingBox.minZ - sizeZ;
-            break;
-        case EAST:
-            sizeX = length;
-            sizeZ = width;
-            blockX = this.boundingBox.maxX;
-            blockZ = this.boundingBox.minZ + (this.boundingBox.maxZ - this.boundingBox.minZ) / 2 - sizeZ / 2;
-            break;
-        case SOUTH:
-            sizeX = width;
-            sizeZ = length;
-            blockX = this.boundingBox.minX + (this.boundingBox.maxX - this.boundingBox.minX) / 2 - sizeX / 2;
-            blockZ = this.boundingBox.maxZ;
-            break;
-        case WEST:
-        default:
-            sizeX = length;
-            sizeZ = width;
-            blockX = this.boundingBox.minX - sizeX;
-            blockZ = this.boundingBox.minZ + (this.boundingBox.maxZ - this.boundingBox.minZ) / 2 - sizeZ / 2;
-            break;
+            case NORTH:
+                sizeX = width;
+                sizeZ = length;
+                blockX = this.boundingBox.minX + (this.boundingBox.maxX - this.boundingBox.minX) / 2 - sizeX / 2;
+                blockZ = this.boundingBox.minZ - sizeZ;
+                break;
+            case EAST:
+                sizeX = length;
+                sizeZ = width;
+                blockX = this.boundingBox.maxX;
+                blockZ = this.boundingBox.minZ + (this.boundingBox.maxZ - this.boundingBox.minZ) / 2 - sizeZ / 2;
+                break;
+            case SOUTH:
+                sizeX = width;
+                sizeZ = length;
+                blockX = this.boundingBox.minX + (this.boundingBox.maxX - this.boundingBox.minX) / 2 - sizeX / 2;
+                blockZ = this.boundingBox.maxZ;
+                break;
+            case WEST:
+            default:
+                sizeX = length;
+                sizeZ = width;
+                blockX = this.boundingBox.minX - sizeX;
+                blockZ = this.boundingBox.minZ + (this.boundingBox.maxZ - this.boundingBox.minZ) / 2 - sizeZ / 2;
+                break;
         }
         return new StructureBoundingBox(blockX, this.configuration.getYPosition(), blockZ, blockX + sizeX, this.configuration.getYPosition() + this.configuration.getHallwayHeight(), blockZ + sizeZ);
     }

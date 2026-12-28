@@ -55,7 +55,7 @@ public class BlockDionaAncientChest extends BlockChestMP
         }
         else
         {
-            ILockableContainer ilockablecontainer = (TileEntityDionaAncientChest)tile;
+            ILockableContainer ilockablecontainer = (TileEntityDionaAncientChest) tile;
 
             if (!allowBlocking && this.isBlocked(world, pos))
             {
@@ -81,11 +81,11 @@ public class BlockDionaAncientChest extends BlockChestMP
                         {
                             if (facing != EnumFacing.WEST && facing != EnumFacing.NORTH)
                             {
-                                ilockablecontainer = new InventoryLargeChest(LangUtils.translate("container.diona.ancientchest.name"), ilockablecontainer, (TileEntityDionaAncientChest)tileentity1);
+                                ilockablecontainer = new InventoryLargeChest(LangUtils.translate("container.diona.ancientchest.name"), ilockablecontainer, (TileEntityDionaAncientChest) tileentity1);
                             }
                             else
                             {
-                                ilockablecontainer = new InventoryLargeChest(LangUtils.translate("container.diona.ancientchest.name"), (TileEntityDionaAncientChest)tileentity1, ilockablecontainer);
+                                ilockablecontainer = new InventoryLargeChest(LangUtils.translate("container.diona.ancientchest.name"), (TileEntityDionaAncientChest) tileentity1, ilockablecontainer);
                             }
                         }
                     }

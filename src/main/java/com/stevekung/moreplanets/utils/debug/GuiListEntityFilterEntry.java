@@ -45,10 +45,10 @@ public class GuiListEntityFilterEntry implements GuiListExtended.IGuiListEntry
         GlStateManager.rotate(135.0F, 0.0F, 1.0F, 0.0F);
         RenderHelper.enableStandardItemLighting();
         GlStateManager.rotate(-135.0F, 0.0F, 1.0F, 0.0F);
-        GlStateManager.rotate(-((float)Math.atan(mouseY / 40.0F)) * 20.0F, 1.0F, 0.0F, 0.0F);
+        GlStateManager.rotate(-((float) Math.atan(mouseY / 40.0F)) * 20.0F, 1.0F, 0.0F, 0.0F);
         //        ent.renderYawOffset = (float)Math.atan((double)(mouseX / 40.0F)) * 20.0F;
-        entity.rotationYaw = (float)Math.atan(mouseX / 40.0F) * 40.0F;
-        entity.rotationPitch = -((float)Math.atan(mouseY / 40.0F)) * 20.0F;
+        entity.rotationYaw = (float) Math.atan(mouseX / 40.0F) * 40.0F;
+        entity.rotationPitch = -((float) Math.atan(mouseY / 40.0F)) * 20.0F;
         //        ent.rotationYawHead = ent.rotationYaw;
         //        ent.prevRotationYawHead = ent.rotationYaw;
         GlStateManager.translate(0.0F, 0.0F, 0.0F);

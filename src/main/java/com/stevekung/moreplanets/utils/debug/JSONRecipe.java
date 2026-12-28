@@ -29,8 +29,8 @@ public class JSONRecipe
     //Credit 1: https://gist.github.com/P3pp3rF1y/ea85fa337c9082e95336b1b61d1c3cb5 - for NBT recipe support
     //Credit 2: https://gist.github.com/Draco18s/6398d3b94a4c07ded26eb641639a2ce2 - for Advancements (recipes unlocked)
 
-    private static File RECIPE_DIR = null;
-    private static File ADVANCE_DIR = null;
+    private static File RECIPE_DIR;
+    private static File ADVANCE_DIR;
     private static final Set<String> USED_OD_NAMES = Sets.newTreeSet();
     public static final boolean ENABLE = false;
 
